@@ -4,9 +4,9 @@
 
 \subsection{Retrieval}
 For each query the retriever returns a pool of $K=100$ tickets from the allowed
-history $H$, and the generator receives the top $k=5$. The generator is called
-through the Hugging Face Transformers library \cite{b29}. The primary retriever is
-the frozen dense MiniLM bi-encoder \cite{b2,b28} over a FAISS index \cite{b3}; BM25
+history $H$, and the generator receives the top $k=5$. The generator is served through the OpenRouter API; the retriever and encoder use
+the Hugging Face Transformers library \cite{b29}. The primary retriever is the
+frozen dense MiniLM bi-encoder \cite{b2,b28,b44} over a FAISS index \cite{b3}; BM25
 \cite{b4} and hybrid reciprocal-rank fusion \cite{b5} are used in the matched
 comparison of Section~\ref{sec:repair}. All retrievers return pools of the same
 size. We do not compare retriever strength under different lift configurations,
@@ -52,7 +52,7 @@ the pool and $\lambda=1$ in the pool-scaled cells. The finalist uses absolute
 scaling, so Eq.~\ref{eq:pool} is applied only in the ablation. The clamp is applied
 before scaling. The parameters $\kappa$ and $\lambda$ were selected on dev over
 $\{2,5,10,20,50\}$ and $\{0.25,0.5,1,2,4\}$, respectively; the per-cell values are
-in the provenance table. The inherited legacy cell ($m=0.80$, $c=0.20$) is one
+in Table~\ref{tab:provenance}. The inherited legacy cell ($m=0.80$, $c=0.20$) is one
 cell in the same sweep, not a special default.
 
 \subsection{Scopes}
@@ -100,7 +100,6 @@ conditional effect; unchanged pairs have a difference of zero by construction.
 The automatic metric compares a generated reply with one recorded reply. It
 rewards similarity, not resolution success, and a ticket may admit several valid
 replies. BGE cosine \cite{b25} and BERTScore \cite{b26} were computed for the
-familiar-split evaluation; they are not recomputed for every history-only panel because the
-offline encoder is slow on CPU and the independent check in this article is the
-expert assessment. The Appendix states the difference in coverage. This is a
+familiar-split evaluation; they are not recomputed for every history-only panel.
+The independent check in this article is the expert assessment. The Appendix states the difference in coverage. This is a
 limitation of the measurement, not a claim that cosine is a complete criterion.

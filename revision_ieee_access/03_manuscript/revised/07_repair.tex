@@ -10,7 +10,8 @@ every cell. Table~\ref{tab:ablation} reports the retrieval-level top-1 proxy; th
 generated panels confirm the selected finalist, not every cell.
 
 \Table[!btp](width=\textwidth){Controlled one-factor-at-a-time ablation on dev
-(retrieval-level top-1 proxy, 319 duplicate-panel and 312 prefix-panel queries).
+with conditioned feedback (retrieval-level top-1 proxy, 319 duplicate-panel and
+312 prefix-panel queries).
 Every cell uses the same history-only candidate pools, allowed feedback rows and
 selection metric. ``Ratio'' is $\mathrm{SD}(\text{lift})/\mathrm{SD}(\text{retrieval
 score})$ within the pool. Tuned Laplace uses $m=0.60$, cap $=0.15$ on the duplicate
@@ -49,9 +50,13 @@ ratio from 2.30 to 0.50 on duplicate and from 0.95 to 0.21 on strict. Scale is
 therefore a major cause of the baseline behaviour, and the prior alone is not. On
 the duplicate panel the empirical-Bayes absolute cell reaches $+0.0497$, but the
 scope change to Team costs about half of that ($+0.0238$ to $+0.0132$) and the
-backoff does not recover it ($+0.0217$). On the strict panel every cell is at or
-below zero. This is why we describe the repair as harm removal, not as
-a gain mechanism.
+backoff does not recover it ($+0.0217$). On the strict panel every conditioned cell is at or below zero. The blind proxy
+tells a different story: on the strict panel the legacy, tuned, pool-scaled,
+EB-absolute, EB+pool and Team cells are negative (legacy $-0.0128$ to Team
+$-0.0017$), and Backoff is $+0.0017$ with an interval that includes zero. The
+proxy is not a sign certificate, and the finalist still harms blind on overlapping
+panels. We therefore describe the repair as configuration-dependent, not as a
+general harm removal.
 
 \subsection{Matched retrievers}
 Comparing retrievers under different lift configurations confounds retriever
@@ -111,7 +116,9 @@ votes the negative-cap share is 15.6\,\% (conditioned) and 7.0\,\% (blind), whil
 the positive-cap share is 0\,\%. The cap turns the bonus into a near-constant
 penalty for a large part of the pool. In the strict dev ablation, the
 empirical-Bayes negative-cap share is 7.9\,\% and the positive cap remains
-negligible.
+negligible. Saturation is therefore a mechanism for the harm where it occurs, not
+a sufficient condition for harm across regimes: the strict panel retains cap mass
+under the legacy lift (18.1\,\%) but does not show the same generated-answer loss.
 
 \begin{figure*}[!t]
 \centering

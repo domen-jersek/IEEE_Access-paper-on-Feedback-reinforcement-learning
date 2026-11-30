@@ -18,9 +18,13 @@ benefit of the automatic results.
 
 | Arm | n | Baseline | Feedback | Δ [95 % CI] | McNemar p | Discordant pairs |
 |---|---:|---:|---:|---|---:|---:|
-| random / blind | 34 | 0.647 | 0.794 | **+0.147** [0.000, +0.294] | .25 | 7 |
+| random / blind | 34 | 0.647 | 0.794 | **+0.147** [0.000, +0.294] | .125 | 7 |
 | strict / blind | 33 | 0.545 | 0.515 | −0.030 [−0.121, +0.061] | 1.00 | 3 |
 | strict / conditioned | 34 | 0.559 | 0.559 | 0.000 [−0.088, +0.088] | 1.00 | 2 |
+
+Of the 105 rated items, 101 had a usable strict-correctness pair; four did not.
+The two “cannot judge” entries in the preference table are separate from those four
+items.
 
 Lenient correctness: random 0.676 → 0.794 (+0.118 [0.000, +0.265]); strict blind
 0.576 → 0.545 (−0.030 [−0.091, 0.000]); strict conditioned 0.588 → 0.618
@@ -42,7 +46,7 @@ Across 105 items: 42 equal, 32 both incorrect, 2 cannot judge. A raw A/B prefere
 would have hidden a third of the sample as “both wrong”; this is why the per-reply
 correctness rating was collected.
 
-## 3. Answer length explains the only positive signal
+## 3. The only positive signal tracks answer length
 
 | Arm | Baseline chars | Feedback chars | Difference | Spearman(length, Δ) | Matched (≤100 chars) Δ | Unmatched Δ |
 |---|---:|---:|---:|---:|---:|---:|
@@ -88,7 +92,7 @@ capture at all.
    zero; the point estimates are within ±0.03. This matches the automatic effect,
    which was also small there.
 2. **The random-arm preference is length-driven.** Raw +0.147 becomes 0.000 when
-   lengths are comparable; 61 % of the variance in the expert delta is explained by
+   lengths are comparable; 61 % of the variance in the expert delta is associated with
    the length difference. It should not be reported as evidence that blind feedback
    improves procedures.
 3. **The automatic harm is not reproduced by the expert.** The expert does not

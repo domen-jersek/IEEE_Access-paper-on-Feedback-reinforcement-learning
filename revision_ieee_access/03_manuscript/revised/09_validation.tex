@@ -38,9 +38,13 @@ Table~\ref{tab:cost} reports end-to-end generation cost from the frozen runs.
 Generation takes 0.48--0.87 seconds per request on CPU, with two requests per ticket
 for baseline and feedback; a panel of 398--427 tickets takes 356--617 seconds. The
 calibrated lift adds no model call at inference; its cost is the offline feedback
-construction. Feedback-database preparation is a separate one-off cost and is not
-included. The cost is compatible with batch first-reply generation; it is not a
-real-time guarantee.
+construction. Feedback construction is a separate one-off cost: each protocol
+judged 175,600 pairs (878 queries $\times$ 200 candidates). The conditioned run
+took 17.2 hours and the blind run 17.0 hours wall-clock in the same hosted-API
+setup. Monetary cost depends on the provider's price at run time and was not
+recorded in the artifacts; the call count and wall-clock time are reported so that
+it can be recomputed. The generation cost is compatible with batch first-reply
+generation; it is not a real-time guarantee.
 
 \Table[!btp](width=\textwidth){End-to-end generation cost from the frozen runs
 (CPU, model loading and metric computation included). Each ticket uses two

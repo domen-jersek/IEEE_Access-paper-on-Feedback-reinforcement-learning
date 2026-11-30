@@ -9,36 +9,39 @@ ablation, the final compile with the IEEE Access fonts, and author approval.
 
 Recommended:
 
-> **When Feedback Gains Are Borrowed: Procedure Overlap, Calibration, and the Limits
-> of Similarity-Based Evaluation in RAG for IT Support**
+> **When Feedback Harms Are Borrowed: Procedure Overlap and the Limits of
+> Similarity-Based Evaluation in RAG for IT Support**
 
 Shorter alternative:
 
-> **Borrowed Gains: How Procedure Overlap Inflates Feedback Reranking in RAG for IT
+> **Borrowed Harm: How Procedure Overlap Inflates Feedback Reranking in RAG for IT
 > Support**
 
 Why not “The Same Reranking, the Opposite Sign”: the submitted title promises a
-causal effect of the judge. The revision shows the sign flip is confined to the
-legacy uncalibrated lift and is largely explained by procedure overlap.
+causal effect of the judge. The revision shows the blind harm is largely
+overlap-driven, while the conditioned gain is small and stable; the sign pattern is
+not confined to the legacy lift.
 
 ## Abstract (target, ~200 words)
 
-> Feedback from earlier ticket–candidate pairs is widely used to rerank retrieval
+> Feedback from historical ticket–candidate pairs is widely used to rerank retrieval
 > candidates in retrieval-augmented generation for IT support. We show that the
-> measured benefit depends less on the judge than on whether evaluation tickets share
-> procedures with the historical base. Using 1,595 enterprise tickets, we rebuild the
-> evaluation so that retrieval, feedback and priors use only the training partition,
-> and compare familiar-procedure, exact-duplicate-removed and strict
-> procedure-disjoint regimes. Under strict disjointness, blind feedback no longer
-> harms (−0.044 to +0.001) and the conditioned effect is small (+0.009),
-> metric-dependent and not robust to multiplicity correction. A free reply-similarity
-> baseline matches the LLM judge only when procedures overlap. A blinded expert
-> assessment of 105 tickets finds no difference on new procedures; on familiar
-> procedures the expert’s apparent preference for feedback is explained by answer
-> length, and expert and cosine metric disagree. Gains reported on overlapping splits
-> are therefore partly borrowed from procedure overlap; calibration removes harm
-> without a confirmed gain; and similarity to one recorded reply is not procedural
-> correctness.
+> measured effect depends strongly on whether evaluation tickets share procedures or
+> reply templates with the historical base. Using 1,595 enterprise tickets, we rebuild
+> the evaluation so that retrieval, feedback and priors use only the training
+> partition, and compare familiar-procedure, duplicate-removed and strict
+> procedure-disjoint regimes. On the familiar panel, the frozen finalist harms
+> generated replies under blind feedback (−0.044); on strict history, the harm
+> disappears (+0.001). The conditioned gain is small and stable across regimes
+> (+0.009 to +0.015), not a borrowed gain. A reply-similarity baseline is competitive
+> only where procedures overlap. The frozen finalist still harms under blind feedback
+> when overlap remains; calibration is configuration-dependent, and the finalist is
+> not a general harm-removal configuration. A blinded expert assessment of 105
+> tickets does not confirm a difference on new procedures; on familiar procedures the
+> apparent preference for feedback is consistent with answer length, and expert and
+> cosine metric disagree. The blind harm and the reply-similarity advantage are
+> therefore partly borrowed from procedure overlap; similarity to one recorded reply
+> is not procedural correctness.
 
 ## Research questions
 

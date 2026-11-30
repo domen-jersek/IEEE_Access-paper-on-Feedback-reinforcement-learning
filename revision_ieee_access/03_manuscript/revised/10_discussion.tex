@@ -16,20 +16,20 @@ the cosine metric diverge on the familiar arm, and the expert's preference is
 itself sensitive to answer length. Evaluation protocols should state the evidence
 set, keep the prior aligned with it, and add an expert check with length control.
 
-The result also changes the interpretation of the random-split sign reversal. The
-reversal is real for the legacy Laplace lift on the familiar split: the same
-reranking helps under a resolution-informed judge and harms under a ticket-only
-judge. But the blind harm is not robust to the data boundary, and the conditioned
-gain is small on strict history. The accurate summary is narrower than ``the judge
-decides the sign'': an uncalibrated popularity lift can help under one judge and
-hurt under another on overlapping data, while a calibrated lift removes the harm
-without a confirmed gain on new procedures.
+The result also changes the interpretation of the random-split sign reversal. On
+overlapping data, the finalist shows the same pattern as the legacy lift:
+conditioned feedback helps and blind feedback harms. The blind harm is not robust to
+the data boundary, while the conditioned gain is small and stable. The accurate
+summary is narrower than ``the judge decides the sign'': the blind harm is
+overlap-driven, the conditioned gain is small and unconfirmed, and calibration is
+configuration-dependent rather than a general repair.
 
 \subsection{What we do not claim}
-We do not claim a deployable improvement. The calibrated blind gain is not
-significant and lies below its run-specific detection threshold; the conditioned
-protocol is a resolution-informed upper bound for historical pairs, not a claim that
-a new ticket's resolution is available. The feedback is simulated by an LLM judge,
+We do not claim a deployable improvement. The finalist still harms under blind
+feedback on overlapping panels and is neutral on strict history; no configuration
+produces a confirmed gain. The conditioned protocol uses historical resolutions and
+is a retrospective signal for historical pairs, not a claim that a new ticket's
+resolution is available. The feedback is simulated by an LLM judge,
 not collected from users. The findings come from one organizational corpus and one
 language; external validity is untested. The primary quality metric is similarity
 to one recorded reply, not verified resolution success, and per-ticket agreement

@@ -66,6 +66,25 @@ rows, with a global fallback. The repository includes the frozen run manifest, t
 table and figure generators, and a license file (MIT for code; CC BY 4.0 for
 documentation and aggregate tables; confidential data not released).
 
+\Table[!btp](width=\textwidth){Configuration parameters for the finalist and the
+ablation cells. $\pi_s$ is the mean judge score per scope over the allowed training
+rows, with a global fallback. All cells use top-5 context, a 100-candidate pool and
+the same allowed history. ``Dev-selected'' means the multiplier and cap were chosen
+on dev; the duplicate panel uses $m=0.60$, cap $=0.15$, and the prefix panel uses
+$m=1.00$, cap $=0.05$.\label{tab:provenance}}{
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Configuration & Scope & Lift & $\kappa$ & $\lambda$ & Scale & $m$ / cap \\
+\midrule
+Finalist              & Team$\cap$Class & EB      & 2 & --- & absolute & 0.80 / 0.20 \\
+EB + pool             & Team$\cap$Class & EB      & 2 & 1   & pool     & 0.80 / 0.20 \\
+EB + pool             & Team            & EB      & 2 & 1   & pool     & 0.80 / 0.20 \\
+Laplace + Backoff     & Backoff         & Laplace & --- & --- & absolute & 0.80 / 0.20 \\
+Legacy Laplace        & Team$\cap$Class & Laplace & --- & --- & absolute & 0.80 / 0.20 \\
+Tuned Laplace         & Team$\cap$Class & Laplace & --- & --- & absolute & dev-selected \\
+\bottomrule
+\end{tabular}}
+
 \subsection{Exploratory analyses}
 The Appendix also records the analyses that are not used for confirmation. The
 scope grid shows that broad pooling harms under both protocols while fine scopes

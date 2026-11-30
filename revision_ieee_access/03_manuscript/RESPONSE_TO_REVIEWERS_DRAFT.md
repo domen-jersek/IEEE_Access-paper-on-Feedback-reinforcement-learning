@@ -3,8 +3,8 @@
 **Manuscript:** Access-2026-52910
 **Submitted title:** The Same Reranking, the Opposite Sign: When Feedback Helps
 Retrieval-Augmented Generation for IT Support and When It Harms
-**Proposed revised title:** When Feedback Gains Are Borrowed: Procedure Overlap,
-Calibration, and the Limits of Similarity-Based Evaluation in RAG for IT Support
+**Proposed revised title:** When Feedback Harms Are Borrowed: Procedure Overlap and
+the Limits of Similarity-Based Evaluation in RAG for IT Support
 **Date:** [date of resubmission]
 
 **Status:** working draft. It follows the IEEE Access three-part template:
@@ -17,8 +17,9 @@ We thank both reviewers for a detailed and technically engaged reading. The
 revision is a restructure rather than a patch. The main change is that the data
 regime becomes the experimental variable: the submitted "procedure-disjoint"
 split is shown not to be procedure-disjoint, and the headline reversal is
-re-evaluated on history-only panels with group-aware splits. The calibrated
-result is reported as harm removal, not as a confirmed gain. We also add the
+re-evaluated on history-only panels with group-aware splits. The finalist is
+reported as still harmful under blind feedback on overlapping panels and neutral on
+strict history; calibration is configuration-dependent, not a general repair. We also add the
 controlled ablation, the reply-similarity baseline, the matched-retriever
 comparison, the statistical sensitivity analysis, and a blinded expert
 assessment of procedural correctness.
@@ -43,7 +44,8 @@ All values below come from frozen artifacts. The public provenance record is in
 4. **Measurement.** A free reply-similarity baseline; a matched feedback
    configuration across dense, BM25 and hybrid retrieval; a blinded expert
    assessment with length control.
-5. **Claims.** The calibrated gain is not confirmed; the strict protocol contrast
+5. **Claims.** No calibrated gain is confirmed; the finalist still harms under blind
+   feedback on overlapping panels; the strict protocol contrast
    is small and below its 80 % MDE; the retriever-strength conclusion is
    withdrawn; the gate is risk control, not a gain mechanism.
 
@@ -270,7 +272,7 @@ The expert does not confirm the automatic harm. Of the 105 items, 101 entered
 the paired strict-correctness analysis and four were cannot-judge. On the strict
 arms the differences are −0.030 [−0.121, +0.061] (blind) and 0.000 [−0.088,
 +0.088] (conditioned), with 3 and 2 discordant pairs. On the familiar arm the expert
-prefers feedback by +0.147 [0.000, +0.294] (7 discordant; McNemar p=.25), while
+prefers feedback by +0.147 [0.000, +0.294] (7 discordant; McNemar p=.125), while
 cosine penalises it (−0.088). The feedback replies there are 173 characters
 longer; the expert preference tracks length (Spearman +0.63), and among
 length-matched pairs the effect is exactly zero (n=13). Across the sample, 42
@@ -589,15 +591,17 @@ the magnitudes are corpus-specific.
 **Concern.** Clearly distinguish reducing degradation from demonstrating a
 positive benefit.
 
-**Response.** We agree and separate the two claims throughout. Calibration
-removes the blind harm: on the strict panel the effect is +0.0008 [−0.0063,
-+0.0084], p=.86. It does not demonstrate a gain: the submitted +0.0021 (p=.86)
-and the strict +0.0008 are far below the MDE. The paper calls calibration a risk
-fix, not an alpha generator, and the conclusion says no calibrated gain is
-confirmed.
+**Response.** We agree and separate the two claims throughout. The frozen finalist
+still harms under blind feedback on the familiar panel (−0.0444) and the duplicate
+panel (−0.0214); on strict history the effect is +0.0008 [−0.0063,+0.0084], p=.86.
+The finalist is therefore not a general harm-removal configuration, and the paper
+no longer says that calibration removes harm in general. No cell demonstrates a
+positive gain: the submitted +0.0021 and the strict +0.0008 are far below the MDE.
+The conclusion says that no calibrated gain is confirmed.
 
-**Action.** Abstract, Section 6, Section 11; the phrase "removes the harm for
-free" is deleted.
+**Action.** Abstract, Sections 5, 6 and 11; the phrase "removes the harm for free"
+is deleted, and the finalist is distinguished from the separate Backoff+EB
+development result.
 
 ### R2-6 — Confidence intervals, direct protocol tests, multiplicity
 
@@ -737,7 +741,7 @@ quality.
 
 **Response.** The expert study provides the direct evidence: on the familiar
 arm the expert prefers feedback (+0.147) while cosine penalises it (−0.088);
-Spearman −0.48, AUC 0.22. The expert's preference is explained by length
+Spearman −0.48, AUC 0.22. The expert's preference tracks length
 (+173 characters, Spearman +0.63, matched effect 0), so neither measure is a
 clean criterion. The revision discusses what each captures: cosine measures
 similarity to one recorded reply; the expert measures procedure but is sensitive
@@ -784,10 +788,11 @@ sample size and interval method.
 **Concern.** Reword the conclusions, especially the absence of a significant
 positive benefit of the calibrated method in the blind scenario.
 
-**Response.** The conclusion states: procedure overlap explains part of the
-measured gain; calibration removes harm without a confirmed gain; similarity to
-one recorded reply is not procedural correctness; the practical recipe is a set
-of hypotheses, not a general law. No positive calibrated benefit is claimed.
+**Response.** The conclusion states: the blind harm is overlap-driven; the
+conditioned gain is small and stable; calibration is configuration-dependent and
+does not produce a confirmed gain; similarity to one recorded reply is not
+procedural correctness; the practical recipe is a set of hypotheses, not a general
+law. No positive calibrated benefit is claimed.
 
 **Action.** Section 11.
 

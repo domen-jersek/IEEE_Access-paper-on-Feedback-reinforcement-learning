@@ -107,8 +107,8 @@ resolutions, so the conditioned votes can be precomputed and used for a new quer
 the judge never sees the new ticket's resolution. In the \emph{blind} protocol the
 judge receives only the training query and the candidate, which is the setting
 available for a new ticket at inference time. The contrast is therefore not between
-an unrealizable upper bound and a deployable setting: it is a resolution-informed
-judge on historical pairs versus a ticket-only judge.
+an unrealizable upper bound and a deployable setting: it is retrospective feedback
+on historical pairs versus live feedback on a new ticket.
 
 Each protocol scores 878 training queries $\times$ 200 candidates $=$ 175,600
 pairs at temperature 0 with a pinned model and run date. Each training query is

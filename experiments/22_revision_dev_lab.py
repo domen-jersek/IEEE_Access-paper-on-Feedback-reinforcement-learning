@@ -265,69 +265,72 @@ def main() -> None:
                           f"eval={stats['mean']:+.4f} [{stats['mean_ci_lower']:+.4f}, "
                           f"{stats['mean_ci_upper']:+.4f}]")
 
-    # One-factor-at-a-time contrasts on the two corrected panels, conditioned feedback.
+    # One-factor-at-a-time contrasts on the two corrected panels, both protocols.
     ablation_rows = []
     contrasts = []
-    for panel_name in [p for p in args.panels if p != "legacy_random"]:
-        tensor = tensors[(panel_name, "conditioned")]
-        base_metrics = tensor.metrics(tensor.baseline_top(args.top_k), "minilm")
-        tuned = selection[(selection.panel.eq(panel_name)) & (selection.source.eq("conditioned"))
-                          & (selection.family.eq("laplace_absolute"))
-                          & (selection.scope.eq("intersection"))].iloc[0]
-        variants = [
-            ("01_laplace_legacy", LiftConfig(name="laplace", multiplier=0.8, cap=0.2),
-             RoutingConfig.intersection()),
-            ("02_laplace_tuned", LiftConfig(name="laplace", multiplier=float(tuned.m),
-                                             cap=float(tuned.cap)), RoutingConfig.intersection()),
-            ("03_laplace_pool_std_lambda1", LiftConfig(name="laplace", multiplier=0.8, cap=0.2,
-                                                       scale_mode="pool_std", pool_lambda=1.0),
-             RoutingConfig.intersection()),
-            ("04_eb_k2_absolute", LiftConfig.laplace_eb(prior_strength=2.0),
-             RoutingConfig.intersection()),
-            ("05_eb_k2_pool_std_lambda1", LiftConfig.laplace_eb(prior_strength=2.0,
-                                                                scale_mode="pool_std",
-                                                                pool_lambda=1.0),
-             RoutingConfig.intersection()),
-            ("06_eb_k2_pool_std_team", LiftConfig.laplace_eb(prior_strength=2.0,
-                                                              scale_mode="pool_std",
-                                                              pool_lambda=1.0),
-             RoutingConfig.team_only()),
-            ("07_eb_k2_pool_std_backoff", LiftConfig.laplace_eb(prior_strength=2.0,
-                                                                 scale_mode="pool_std",
-                                                                 pool_lambda=1.0),
-             RoutingConfig.backoff()),
-        ]
-        for label, lift, routing in variants:
-            lift_values = tensor.routed_lift(lift, routing)
-            factor = tensor.scale_factor(lift)
-            top = tensor.rerank(lift_values, factor, args.top_k)
-            metrics = tensor.metrics(top, "minilm")
-            delta = metrics["proxy_top1"] - base_metrics["proxy_top1"]
-            stats = bootstrap(delta)
+    for source in ("conditioned", "blind"):
+        for panel_name in [p for p in args.panels if p != "legacy_random"]:
+            tensor = tensors[(panel_name, source)]
+            base_metrics = tensor.metrics(tensor.baseline_top(args.top_k), "minilm")
+            tuned = selection[(selection.panel.eq(panel_name)) & (selection.source.eq(source))
+                              & (selection.family.eq("laplace_absolute"))
+                              & (selection.scope.eq("intersection"))].iloc[0]
+            variants = [
+                ("01_laplace_legacy", LiftConfig(name="laplace", multiplier=0.8, cap=0.2),
+                 RoutingConfig.intersection()),
+                ("02_laplace_tuned", LiftConfig(name="laplace", multiplier=float(tuned.m),
+                                                 cap=float(tuned.cap)), RoutingConfig.intersection()),
+                ("03_laplace_pool_std_lambda1", LiftConfig(name="laplace", multiplier=0.8, cap=0.2,
+                                                           scale_mode="pool_std", pool_lambda=1.0),
+                 RoutingConfig.intersection()),
+                ("04_eb_k2_absolute", LiftConfig.laplace_eb(prior_strength=2.0),
+                 RoutingConfig.intersection()),
+                ("05_eb_k2_pool_std_lambda1", LiftConfig.laplace_eb(prior_strength=2.0,
+                                                                    scale_mode="pool_std",
+                                                                    pool_lambda=1.0),
+                 RoutingConfig.intersection()),
+                ("06_eb_k2_pool_std_team", LiftConfig.laplace_eb(prior_strength=2.0,
+                                                                  scale_mode="pool_std",
+                                                                  pool_lambda=1.0),
+                 RoutingConfig.team_only()),
+                ("07_eb_k2_pool_std_backoff", LiftConfig.laplace_eb(prior_strength=2.0,
+                                                                     scale_mode="pool_std",
+                                                                     pool_lambda=1.0),
+                 RoutingConfig.backoff()),
+            ]
+            for label, lift, routing in variants:
+                lift_values = tensor.routed_lift(lift, routing)
+                factor = tensor.scale_factor(lift)
+                top = tensor.rerank(lift_values, factor, args.top_k)
+                metrics = tensor.metrics(top, "minilm")
+                delta = metrics["proxy_top1"] - base_metrics["proxy_top1"]
+                stats = bootstrap(delta)
+                ablation_rows.append({
+                    "panel": panel_name, "source": source, "contrast": label,
+                    "scope": routing.name,
+                    "multiplier": lift.multiplier, "cap": lift.cap,
+                    "pool_lambda": lift.pool_lambda if lift.scale_mode == "pool_std" else None,
+                    "kappa": lift.prior_strength if lift.name == "laplace_eb" else None,
+                    "delta_top1": stats["mean"], "ci_lower": stats["mean_ci_lower"],
+                    "ci_upper": stats["mean_ci_upper"], "wilcoxon_p": p_value(delta),
+                    "n_queries": int(len(delta)),
+                    **saturation(tensor, lift, routing),
+                })
+                contrasts.append(label)
+            # Legacy cell rank inside the Laplace absolute sweep at intersection.
+            sweep = grid[(grid.panel.eq(panel_name)) & (grid.source.eq(source))
+                         & (grid.family.eq("laplace_absolute"))
+                         & (grid.scope.eq("intersection"))]
+            legacy = sweep[(sweep.m.eq(0.8)) & (sweep.cap.eq(0.2))].iloc[0]
+            rank = int((sweep.proxy_top1 > legacy.proxy_top1).sum()) + 1
             ablation_rows.append({
-                "panel": panel_name, "contrast": label, "scope": routing.name,
-                "multiplier": lift.multiplier, "cap": lift.cap,
-                "pool_lambda": lift.pool_lambda if lift.scale_mode == "pool_std" else None,
-                "kappa": lift.prior_strength if lift.name == "laplace_eb" else None,
-                "delta_top1": stats["mean"], "ci_lower": stats["mean_ci_lower"],
-                "ci_upper": stats["mean_ci_upper"], "wilcoxon_p": p_value(delta),
-                "n_queries": int(len(delta)),
-                **saturation(tensor, lift, routing),
+                "panel": panel_name, "source": source, "contrast": "08_legacy_cell_rank",
+                "scope": "intersection", "multiplier": 0.8, "cap": 0.2,
+                "pool_lambda": None, "kappa": None,
+                "delta_top1": float(legacy.proxy_top1), "ci_lower": None, "ci_upper": None,
+                "wilcoxon_p": None, "n_queries": len(sweep),
+                "legacy_rank_in_sweep": rank, "sweep_cells": int(len(sweep)),
             })
-            contrasts.append(label)
-        # Legacy cell rank inside the Laplace absolute sweep at intersection.
-        sweep = grid[(grid.panel.eq(panel_name)) & (grid.source.eq("conditioned"))
-                     & (grid.family.eq("laplace_absolute")) & (grid.scope.eq("intersection"))]
-        legacy = sweep[(sweep.m.eq(0.8)) & (sweep.cap.eq(0.2))].iloc[0]
-        rank = int((sweep.proxy_top1 > legacy.proxy_top1).sum()) + 1
-        ablation_rows.append({
-            "panel": panel_name, "contrast": "08_legacy_cell_rank",
-            "scope": "intersection", "multiplier": 0.8, "cap": 0.2,
-            "pool_lambda": None, "kappa": None,
-            "delta_top1": float(legacy.proxy_top1), "ci_lower": None, "ci_upper": None,
-            "wilcoxon_p": None, "n_queries": len(sweep),
-            "legacy_rank_in_sweep": rank, "sweep_cells": int(len(sweep)),
-        })
 
     run_id = make_run_id("dev_lab")
     out_dir = paths.results / "revision" / "dev_lab" / run_id

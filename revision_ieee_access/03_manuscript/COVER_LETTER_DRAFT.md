@@ -3,8 +3,8 @@
 **Manuscript:** Access-2026-52910
 **Title (submitted):** The Same Reranking, the Opposite Sign: When Feedback Helps
 Retrieval-Augmented Generation for IT Support and When It Harms
-**Title (revised):** When Feedback Gains Are Borrowed: Procedure Overlap,
-Calibration, and the Limits of Similarity-Based Evaluation in RAG for IT Support
+**Title (revised):** When Feedback Harms Are Borrowed: Procedure Overlap and
+the Limits of Similarity-Based Evaluation in RAG for IT Support
 **Journal:** IEEE Access
 **Date:** [date]
 
@@ -42,14 +42,14 @@ protocol contrasts with Holm correction and minimum detectable effects, and a
 blinded expert assessment of procedural correctness on 105 changed pairs. The
 expert study is reported as a validity check, not as confirmation: on new
 procedures it does not confirm a difference; on familiar procedures the apparent preference
-for feedback is explained by answer length, and expert and cosine judgement
+for feedback is consistent with answer length, and expert and cosine judgement
 diverge. One expert has completed the sample; the second is in progress, and inter-rater
 agreement will be added before publication.
 
 The revised claims are narrower and, we believe, more useful. Procedure overlap
-explains part of the gain reported on random splits; calibration removes harm
-without a confirmed benefit; and similarity to one recorded reply is not
-procedural correctness. The practical recipe is presented as a set of hypotheses
+accounts for the blind harm and the reply-similarity advantage on random splits;
+calibration is configuration-dependent and does not produce a confirmed benefit;
+and similarity to one recorded reply is not procedural correctness. The practical recipe is presented as a set of hypotheses
 to test on other corpora, not as a general law. We state the limits of the single
 enterprise corpus, the simulated feedback, the reference-based metric and the
 expert sample explicitly.

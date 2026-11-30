@@ -5,7 +5,7 @@
 restate problems that have been solved before. Retrieval-augmented generation
 (RAG) makes reuse natural: retrieve the most similar historical tickets and let a
 language model write the first reply from their resolutions
-\cite{b1,b31}. The implicit assumption is that textual similarity tracks
+\cite{b1,b2,b28}. The implicit assumption is that textual similarity tracks
 procedural similarity. It often does not.
 
 Enterprise ticket streams make this failure common and its measurement hard.
@@ -45,9 +45,16 @@ significant, and the effect lies below the study's 80\,\% minimum detectable
 effect (0.0103). A reply-similarity baseline that uses no LLM judge matches
 the conditioned judge on the familiar panel ($+0.0143$ versus $+0.0105$) but not
 on the strict panel ($+0.0026$ versus $+0.0093$). The pattern is consistent with a
-simple explanation: part of the measured benefit on overlapping data is borrowed
-from procedures and reply templates that the evaluation ticket shares with
-history.
+simple explanation: the blind harm and the reply-similarity advantage are partly
+borrowed from procedures and reply templates that the evaluation ticket shares
+with history, while the conditioned gain is small and stable across regimes.
+
+The frozen finalist is the empirical-Bayes configuration ($\kappa=2$,
+Team$\cap$Class, absolute scaling) used in Table~\ref{tab:generated} and in the
+expert study. It still harms under blind feedback when overlap remains; on strict
+history, the harm disappears. The finalist is not a general harm-removal configuration.
+Calibration is therefore configuration-dependent, and we do not claim that it
+removes harm in general.
 
 A blinded expert assessment of 105 changed pairs completes the picture. On new
 procedures the expert does not confirm a difference between baseline and feedback (strict
@@ -78,15 +85,15 @@ and backoff under a matched selection budget. The inherited legacy cell ranks 23
 of 25 Laplace configurations on the strict panel. With one feedback configuration,
 the gain is similar across dense, BM25 and hybrid retrieval; the claim that
 stronger retrieval reduces the benefit is a scaling artefact.
-\item \textbf{The calibrated outcome is a harm removal, not a confirmed gain.} On
-strict history, the blind harm disappears, the conditioned effect is small and
-metric-dependent, and no cell survives multiplicity correction with a magnitude
-above the design's detection threshold. A reply-similarity prior that uses no LLM
-judge is competitive only where procedure overlap remains.
+\item \textbf{The calibrated outcome is configuration-dependent.} The frozen
+finalist still harms under blind feedback on overlapping panels and becomes neutral
+on strict history. The finalist is not a general harm-removal configuration, and no configuration
+produces a confirmed gain. A reply-similarity prior that uses no LLM judge is
+competitive only where procedure overlap remains.
 \item \textbf{An expert validity check separates procedure from similarity.} The
-blinded assessment does not confirm a difference on new procedures; on familiar procedures
-the apparent preference for feedback is explained by answer length, and expert and
-cosine judgements diverge. This is direct evidence that the automatic metric and
+blinded assessment does not confirm a difference on new procedures; on familiar
+procedures the apparent preference for feedback is consistent with answer length,
+and expert and cosine judgements diverge. This is direct evidence that the automatic metric and
 the human judgement capture different things, and that neither is a clean
 criterion.
 \end{enumerate}

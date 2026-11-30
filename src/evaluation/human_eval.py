@@ -150,7 +150,8 @@ def mcnemar_exact(baseline_only: int, feedback_only: int) -> float:
     total = baseline_only + feedback_only
     if total == 0:
         return 1.0
-    return float(min(1.0, stats.binomtest(min(baseline_only, feedback_only), total, 0.5).pvalue * 2))
+    # binomtest returns a two-sided p-value; do not double it.
+    return float(min(1.0, stats.binomtest(min(baseline_only, feedback_only), total, 0.5).pvalue))
 
 
 def mde_proportion(n: int, discordant_rate: float) -> dict:

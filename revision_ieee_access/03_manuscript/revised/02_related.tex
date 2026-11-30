@@ -40,12 +40,13 @@ Large language models are increasingly used as relevance and quality judges
 \cite{b11,b12,b35,b36}. Their known failure modes include position bias, verbosity
 bias, and self-preference \cite{b13,b14}. Our protocols differ from ordinary LLM
 judging in one decisive respect: the conditioned judge receives the historical
-resolution of the training query, which makes it a \emph{resolution-informed}
-judge and an upper bound on what resolution-aware evidence can buy. It is
-deployable for historical pairs: both tickets in a historical pair have known
-resolutions, so the conditioned votes can be precomputed for the historical base.
-At inference on a new ticket, however, no resolution exists yet, so only blind
-votes can be generated for that ticket. We therefore report both protocols side by side, state exactly
+resolution of the training query, which makes it a \emph{retrospective} judge: it
+scores a historical pair using known resolutions. It is deployable for historical
+pairs, because both tickets in the pair have known resolutions; the conditioned
+votes can be precomputed for the historical base. At inference on a new ticket, no
+resolution exists yet, so only live (blind) feedback can be generated for that
+ticket. The conditioned protocol is therefore a retrospective upper bound on what
+resolution-aware evidence can buy, not a deployable signal for a new ticket. We therefore report both protocols side by side, state exactly
 what each judge and metric sees, and add an expert assessment of the generated
 answers (Section~\ref{sec:expert}). Judge agreement is usually reported in
 aggregate; the random-split analysis found low per-ticket agreement between its
@@ -85,28 +86,28 @@ cited background, and the connection is disclosed here as required for expanded
 conference versions.
 
 \Table[!btp](width=\textwidth){Relationship to the authors' prior conference
-papers and to the random-split baseline. This article shares the
-corpus and the base pipeline; the data-regime control, split audit, controlled
-repair, reply baseline, matched retrievers, statistical sensitivity analysis and
-expert evaluation are new.\label{tab:prior}}{
+papers. This article shares the corpus and the base pipeline; the data-regime
+control, split audit, controlled repair, reply baseline, matched retrievers,
+statistical sensitivity analysis and expert evaluation are
+new.\label{tab:prior}}{
 \scriptsize
-\begin{tabularx}{\textwidth}{@{}p{0.15\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
- & SIKDD 2025 & SIKDD 2026 & Random-split baseline & This article \\
+ & SIKDD 2025 & SIKDD 2026 & This article \\
 \midrule
-Role & Retrieval + generation pipeline & Exploratory feedback-aware retrieval & Protocol contrast on a random split & Data regime and measurement validity \\
-Corpus & Enterprise IT tickets & 1,596 tickets, 37 teams & 1,595 tickets, 37 teams, 17 classes & Same 1,595; canonical IDs unchanged \\
-Evaluation queries & --- & 250 leave-one-out & Random 878/319/398; 390 combined-hash eval & History-only 398/398/427 \\
-Judge & --- & gpt-4o-mini, conditioned only & gpt-5.6-luna, conditioned and blind & Same two protocols, restricted to history \\
-Feedback pairs & --- & 102,722 conditioned & 175,600 per protocol & 94,913 / 52,321 / 58,826 admissible \\
-Lift & --- & Laplace, $m=0.80$, cap $0.20$ & Legacy Laplace as the baseline & Tuned Laplace, EB, scaling, scope, backoff \\
-Procedure-disjoint & No & No & Combined hash, 390 eval; not disjoint & Versioned groups; duplicate and prefix panels; 5 seeds \\
-History-only evidence & No & No & No & Yes: index, BM25, feedback rows, priors \\
-Reply-similarity baseline & No & No & No & Exact and BGE reply similarity \\
-Matched retrievers & No & No & Different lift settings & One configuration; dense, BM25, hybrid \\
-Human evaluation & No & No & No & 105 blinded items; E1 complete, E2 pending \\
-Statistics & --- & Bootstrap CIs; no always-on significance & Dev-frozen thresholds; 39 runs; no multiplicity correction & Pre-specified families, Holm, MDE, exact McNemar \\
-Main finding & Pipeline works & Conditioned feedback helps weak baselines; gates fail & Same reranking helps conditioned, harms blind & Harm is overlap-driven; calibrated gain small and metric-dependent; expert and cosine diverge \\
+Role & Retrieval + generation pipeline & Exploratory feedback-aware retrieval & Data regime and measurement validity \\
+Corpus & Enterprise IT tickets & 1,596 tickets, 37 teams & 1,595 tickets, 37 teams, 17 classes; canonical IDs unchanged \\
+Evaluation queries & --- & 250 leave-one-out & History-only 398/398/427; random 878/319/398 \\
+Judge & --- & gpt-4o-mini, conditioned only & gpt-5.6-luna, conditioned and blind; history only \\
+Feedback pairs & --- & 102,722 conditioned & 94,913 / 52,321 / 58,826 admissible \\
+Lift & --- & Laplace, $m=0.80$, cap $0.20$ & Tuned Laplace, EB, scaling, scope, backoff \\
+Procedure-disjoint & No & No & Versioned groups; duplicate and prefix panels; 5 seeds; combined-hash audit \\
+History-only evidence & No & No & Yes: index, BM25, feedback rows, priors \\
+Reply-similarity baseline & No & No & Exact and BGE reply similarity \\
+Matched retrievers & No & No & One configuration; dense, BM25, hybrid \\
+Human evaluation & No & No & 105 blinded items; E1 complete, E2 pending \\
+Statistics & --- & Bootstrap CIs; no always-on significance & Pre-specified families, Holm, MDE, exact McNemar \\
+Main finding & Pipeline works & Conditioned feedback helps weak baselines; gates fail & Blind harm is overlap-driven; conditioned gain small and stable; expert and cosine diverge \\
 \bottomrule
 \end{tabularx}}
 

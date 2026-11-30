@@ -1,6 +1,10 @@
 # Generated ablation — plan and cost (R1-M2, R2-13)
 
-**Status: not run. Requires approval for paid generation calls.**
+**Status: not run. Requires a valid API key and approval for paid generation
+calls.** An attempt on 2026-11-30 reached the provider but the key in `.env`
+returned `401 User not found`; no generation completed and the partial output
+folders were removed. The six runs are ready to execute once a valid
+`OPENROUTER_API_KEY` is available.
 
 The reviewers asked for generated-answer confirmation of the factor isolation, not
 only the retrieval-level proxy. The revision currently has:
