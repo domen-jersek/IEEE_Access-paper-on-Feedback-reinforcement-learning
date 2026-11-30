@@ -603,8 +603,8 @@ positive gain: the submitted +0.0021 and the strict +0.0008 are far below the MD
 The conclusion says that no calibrated gain is confirmed.
 
 **Action.** Abstract, Sections 5, 6 and 11; the phrase "removes the harm for free"
-is deleted, and the finalist is distinguished from the separate Backoff+EB
-development result.
+is deleted, and the finalist is distinguished from the repair ablation cells in
+Section 7.
 
 ### R2-6 — Confidence intervals, direct protocol tests, multiplicity
 
