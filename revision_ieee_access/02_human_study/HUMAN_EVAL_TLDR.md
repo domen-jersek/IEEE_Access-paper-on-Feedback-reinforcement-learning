@@ -80,7 +80,7 @@ main number below; the lenient version also counts *partially correct*.
 - The paper's claim that blind feedback **harms** replies is **not supported** by the
   expert.
 - The paper cannot claim that feedback **helps** either: on new procedures the
-  difference is zero, and on familiar procedures it is explained by reply length.
+  difference is zero, and on familiar procedures it tracks reply length.
 - Similarity to one recorded reply and expert judgement measure different things.
   The paper must say this explicitly and must not treat either as ground truth.
 
