@@ -62,20 +62,23 @@ summary is that an uncalibrated popularity lift helps under one judge and hurts
 under another, while a calibrated lift does nothing under either.
 
 **Response.** We agree. The submitted framing attributes to the judge a
-difference that belongs mostly to the interaction between the legacy lift and
-procedure overlap. The revision keeps the legacy reversal as a documented
-result, but no longer presents it as the paper's causal claim. The new question
-is whether any benefit survives when evaluation tickets do not share a procedure
-or reply template with the historical base. On the strict panel, blind harm
-disappears (+0.0008, p=.86), the conditioned effect is small (+0.0093), its
-cosine interval excludes zero but the rank test is marginal (p=.066), ROUGE-L is
-not significant, and the effect is below the 80 % MDE (0.0103). The calibrated
-gain is therefore not confirmed. The title, abstract, RQ1 and conclusion are
-rewritten around this result.
+difference that belongs mostly to procedure overlap. The revision keeps the
+random-split reversal as a documented result for the frozen finalist, but no
+longer presents it as the paper's causal claim. The new question is whether the
+effect survives when evaluation tickets do not share a procedure or reply
+template with the historical base. On the strict panel, blind harm disappears
+(+0.0008, p=.86), the conditioned effect is small (+0.0093), its cosine interval
+excludes zero but the rank test is marginal (p=.066), ROUGE-L is not significant,
+and the effect is below the 80 % MDE (0.0103). The finalist still harms under
+blind feedback on the familiar and duplicate panels; on strict history, the harm
+disappears. We therefore no longer claim that calibration removes harm in
+general, and no calibrated gain is confirmed. The title, abstract, RQ1 and
+conclusion are rewritten around this result.
 
-**Action.** New title and abstract; new RQ1; Section 5 documents the random-split
-baseline and its scope; Section 6 makes the strict panel primary; Section 10
-states that no calibrated gain is claimed. The words "opposite sign" and
+**Action.** New title (“When Feedback Harms Are Borrowed”) and abstract; new RQ1;
+Section 5 documents the random-split baseline and its scope; Section 6 makes the
+strict panel primary; Section 10 states that no calibrated gain is claimed and
+that the finalist is not a general harm-removal configuration. The words "opposite sign" and
 "for free" are removed where they imply a causal or confirmed benefit.
 
 ### R1-M2 — The repair is not a controlled comparison
