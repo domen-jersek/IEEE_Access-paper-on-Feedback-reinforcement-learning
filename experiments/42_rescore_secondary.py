@@ -43,11 +43,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bertscore", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--panels", nargs="+", default=list(PANELS),
+                        choices=list(PANELS))
+    parser.add_argument("--sources", nargs="+", default=list(SOURCES),
+                        choices=list(SOURCES))
     args = parser.parse_args()
 
     paths = ProjectPaths()
-    for panel, tag in PANELS.items():
-        for source in SOURCES:
+    for panel in args.panels:
+        tag = PANELS[panel]
+        for source in args.sources:
             folder = paths.results / f"M4_intersection_eval_{source}_rev_{tag}"
             details = _latest_details(folder)
             out = folder / f"{details.stem}_secondary.csv"

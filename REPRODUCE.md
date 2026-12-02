@@ -97,9 +97,10 @@ python experiments/37_flatten_submission.py
 python experiments/40_reorder_bibliography.py
 python experiments/38_generated_ablation.py --panels legacy_random disjoint_prefix
 python experiments/43_format_generated_table.py
-# independent answer metrics (BGE and BERTScore; CPU, no API calls):
-python experiments/42_rescore_secondary.py --bertscore
-python experiments/41_secondary_metrics.py
+# independent answer metric (BGE cosine; CPU, no API calls):
+python experiments/42_rescore_secondary.py --panels familiar strict
+python experiments/41_secondary_metrics.py --panels familiar strict
+# BERTScore was not computed for the revision panels; add --bertscore if needed.
 ```
 
 `28_` runs one feedback configuration across dense, BM25 and hybrid retrieval.

@@ -282,14 +282,21 @@ with equal, both incorrect and cannot judge as explicit options. One GFT expert
 (E1) has completed all 105 items; the second is in progress. We report E1
 descriptively and will add agreement when E2 finishes.
 
+We also rescored the generated panels with BGE cosine, an encoder that is not used
+for retrieval. The direction is unchanged: familiar conditioned +0.0065 [+0.0014,
++0.0119], familiar blind −0.0225 [−0.0302, −0.0148], strict conditioned +0.0041
+[+0.0004, +0.0080] and strict blind +0.0006 [−0.0028, +0.0042]. The magnitudes are
+about half of the MiniLM values, so the MiniLM metric is not creating the sign.
+BERTScore was not recomputed for the revision panels; we state that limitation.
+
 The expert does not confirm the automatic harm. Of the 105 items, 101 entered
 the paired strict-correctness analysis and four were cannot-judge. On the strict
 arms the differences are −0.030 [−0.121, +0.061] (blind) and 0.000 [−0.088,
 +0.088] (conditioned), with 3 and 2 discordant pairs. On the familiar arm the expert
 prefers feedback by +0.147 [0.000, +0.294] (7 discordant; McNemar p=.125), while
 cosine penalises it (−0.088). The feedback replies there are 173 characters
-longer; the expert preference tracks length (Spearman +0.63), and among
-length-matched pairs the effect is exactly zero (n=13). Across the sample, 42
+longer; the expert preference tracks length (Spearman +0.63), and the effect is
+zero in the 13 length-matched pairs. Across the sample, 42
 items were rated equal, 32 both incorrect, and 2 cannot judge. With 2–7
 discordant pairs per arm, this is a validity check, not a confirmatory test; we
 do not claim that the expert confirms either harm or benefit.
@@ -828,6 +835,7 @@ law. No positive calibrated benefit is claimed.
 | Holm and MDE | `.../tables/power_multiplicity.csv` |
 | Dev ablation | `.../tables/dev_ablation.csv` |
 | Generated ablation | `.../tables/generated_ablation.csv` and `.../tables/generated_ablation_contrast.csv` |
+| BGE secondary metric | `.../tables/secondary_metrics.csv` |
 | Matched retrievers | `.../tables/matched_retrievers.csv` |
 | Decision headroom | `.../tables/decision_headroom.csv` |
 | Cost | `.../tables/generation_cost.csv` |

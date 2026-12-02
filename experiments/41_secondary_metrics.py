@@ -47,13 +47,21 @@ def _p_value(values: np.ndarray) -> float:
 
 
 def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--panels", nargs="+", default=["familiar", "strict"],
+                        choices=list(PANELS))
+    args = parser.parse_args()
+
     paths = ProjectPaths()
     run_id = make_run_id("secondary_metrics")
     out_dir = paths.results / "revision" / "secondary_metrics" / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
     rows, inputs = [], []
-    for panel, tag in PANELS.items():
+    for panel in args.panels:
+        tag = PANELS[panel]
         for source in SOURCES:
             folder = paths.results / f"M4_intersection_eval_{source}_rev_{tag}"
             files = sorted(folder.glob("*_secondary.csv"))

@@ -10,6 +10,16 @@ $p=.47$), and on the strict blind panel it is $+0.0020$ $[-0.0049,+0.0093]$
 confirmation. The strict conditioned cosine interval excludes zero, but the lexical
 metric does not; this is one reason we call the effect metric-dependent.
 
+An independent encoder gives the same ordering. Under BGE cosine, the familiar
+conditioned effect is $+0.0065$ $[+0.0014,+0.0119]$ and the familiar blind effect is
+$-0.0225$ $[-0.0302,-0.0148]$; both are about half the MiniLM values but remain
+significant and in the same direction. On strict history the BGE conditioned effect
+is $+0.0041$ $[+0.0004,+0.0080]$ and the blind effect is $+0.0006$
+$[-0.0028,+0.0042]$. The BGE interval excludes zero for the strict conditioned cell,
+but its rank test is marginal ($p=.056$), so we do not treat it as a second
+confirmation. It does remove the concern that the sign is an artefact of using
+MiniLM for both retrieval and evaluation.
+
 Five group-aware splits were generated for each structural rule. On the strict
 panel the legacy Laplace blind proxy is negative and significant in 4 of 5 splits,
 while the calibrated blind proxy is significant in 0 of 5; the calibrated point
@@ -73,9 +83,10 @@ Strict / reply sim.       & 427 & 611 & 436.5 & 0.71 \\
 
 \subsection{What is not validated}
 This article does not have an external corpus, a second organization, real user
-feedback, or a completed second expert. BGE and BERTScore are secondary metrics on
-the same generated answers; neither is a procedural ground truth, and the independent
-check is the expert assessment, which is one rater at the time of writing. The automatic metric compares to one recorded reply,
+feedback, or a completed second expert. BGE cosine is a secondary metric on the same
+generated answers; it is not a procedural ground truth. BERTScore was not computed
+for the revision panels. The independent check is the expert assessment, which is
+one rater at the time of writing. The automatic metric compares to one recorded reply,
 and the routing labels are recorded outcomes rather than predictions. Hosted models
 can drift; the generation regime and hashes are pinned, but bit-level
 reproducibility is not claimed. These are limits on generalization and measurement,

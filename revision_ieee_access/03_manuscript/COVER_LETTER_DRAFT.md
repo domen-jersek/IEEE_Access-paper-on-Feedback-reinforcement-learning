@@ -39,7 +39,7 @@ competitive only where procedure overlap remains.
 We also add the controlled one-factor ablation, a generated-answer check of the
 four main configurations on both protocols and both panels, the tuned Laplace
 baseline, the matched feedback configuration across dense, BM25 and hybrid
-retrieval, independent BGE and BERTScore rescorings, direct protocol contrasts with
+retrieval, an independent BGE rescoring, direct protocol contrasts with
 Holm correction and minimum detectable effects, and a blinded expert assessment of
 procedural correctness on 105 changed pairs. The
 expert study is reported as a validity check, not as confirmation: on new

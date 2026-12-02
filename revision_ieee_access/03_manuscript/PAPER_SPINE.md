@@ -92,18 +92,24 @@ not confined to the legacy lift.
 
 ## Tables and figures
 
-- **Table 1 — data and overlap.** Submitted random, submitted disjoint, duplicate
+- **Table 1 — prior work.** Corpus, evaluation size, judge, protocols, methods,
+  results (SIKDD 2025, SIKDD 2026, this article).
+- **Table 2 — data and overlap.** Submitted random, submitted disjoint, duplicate
   panel, prefix panel; full-reply / prefix / title-subcategory / union overlap.
-- **Table 2 — generated effects.** Three regimes × three evidence sources, strict
+- **Table 3 — generated effects.** Three regimes × three evidence sources, strict
   cosine effect with intervals; protocol contrast.
-- **Table 3 — controlled repair.** Dev ablation: legacy Laplace, tuned Laplace,
-  Laplace + pool scaling, EB absolute, EB + pool scaling, scope and backoff; plus
-  matched retrievers.
-- **Table 4 — expert evaluation.** Per arm: baseline/feedback strict correctness,
+- **Table 4 — controlled repair.** Dev ablation: legacy Laplace, tuned Laplace,
+  Laplace + pool scaling, EB absolute, EB + pool scaling, scope and backoff.
+- **Table 5 — generated check.** Four configurations × two protocols × familiar and
+  strict panels.
+- **Table 6 — matched retrievers.** One feedback configuration across dense, BM25
+  and hybrid retrieval.
+- **Table 7 — expert evaluation.** Per arm: baseline/feedback strict correctness,
   interval, McNemar, discordant pairs; preferences; length-matched effect. Agreement
   column added when the second expert completes.
-- **Table 5 — prior work.** Corpus, evaluation size, judge, protocols, methods,
-  results (SIKDD 2025, SIKDD 2026, submitted, revised).
+- **Table 8 — cost.** Requests, wall-clock and amortized time per regime.
+- **Table 9 — seed robustness.** Strict-panel retrieval proxy across five splits.
+- **Table 10 — provenance.** Finalist and ablation configuration parameters.
 - **Figure 1 — data regime.** Schematic of allowed history, candidates, feedback rows
   and priors.
 - **Figure 2 — generated effects.** Forest plot by regime and source.
