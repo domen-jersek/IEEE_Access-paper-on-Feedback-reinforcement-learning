@@ -36,10 +36,12 @@ panel shares neither. Under that control, blind harm disappears, the conditioned
 effect is small and metric-dependent, and a reply-similarity baseline that uses no LLM judge is
 competitive only where procedure overlap remains.
 
-We also add the controlled one-factor ablation, the tuned Laplace baseline, the
-matched feedback configuration across dense, BM25 and hybrid retrieval, direct
-protocol contrasts with Holm correction and minimum detectable effects, and a
-blinded expert assessment of procedural correctness on 105 changed pairs. The
+We also add the controlled one-factor ablation, a generated-answer check of the
+four main configurations on both protocols and both panels, the tuned Laplace
+baseline, the matched feedback configuration across dense, BM25 and hybrid
+retrieval, independent BGE and BERTScore rescorings, direct protocol contrasts with
+Holm correction and minimum detectable effects, and a blinded expert assessment of
+procedural correctness on 105 changed pairs. The
 expert study is reported as a validity check, not as confirmation: on new
 procedures it does not confirm a difference; on familiar procedures the apparent preference
 for feedback is consistent with answer length, and expert and cosine judgement
@@ -58,7 +60,7 @@ The manuscript is an expanded version of two conference papers by the authors.
 The relationship is disclosed in Section 2 and in the prior-work table: the
 earlier papers introduced the pipeline and an exploratory conditioned-only
 analysis; the present article contributes the data-regime control, the split
-audit, the controlled repair, the reply-similarity baseline, the matched-retriever
+audit, the controlled ablation, the reply-similarity baseline, the matched-retriever
 comparison, the statistical sensitivity analysis and the expert evaluation. No
 text, tables or figures are reused.
 

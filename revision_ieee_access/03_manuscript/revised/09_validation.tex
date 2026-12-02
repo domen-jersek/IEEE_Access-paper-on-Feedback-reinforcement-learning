@@ -35,8 +35,11 @@ above its MDE.
 
 \subsection{Cost}
 Table~\ref{tab:cost} reports end-to-end generation cost from the frozen runs.
-Generation takes 0.48--0.87 seconds per request on CPU, with two requests per ticket
-for baseline and feedback; a panel of 398--427 tickets takes 356--617 seconds. The
+Generation completed at 0.48--0.87 seconds per request of wall-clock time with six
+concurrent requests, with up to two requests per ticket for baseline and feedback;
+a panel of 398--427 tickets takes 356--617 seconds. The request count can be below
+twice the ticket count because identical prompts shared across methods hit the
+response cache. The
 calibrated lift adds no model call at inference; its cost is the offline feedback
 construction. Feedback construction is a separate one-off cost: each protocol
 judged 175,600 pairs (878 queries $\times$ 200 candidates). The conditioned run
@@ -46,10 +49,12 @@ recorded in the artifacts; the call count and wall-clock time are reported so th
 it can be recomputed. The generation cost is compatible with batch first-reply
 generation; it is not a real-time guarantee.
 
-\Table[!btp](width=\textwidth){End-to-end generation cost from the frozen runs
-(CPU, model loading and metric computation included). Each ticket uses two
-requests, baseline and feedback. Feedback-database preparation is a separate
-one-off cost.\label{tab:cost}}{
+\Table[!btp](width=\textwidth){End-to-end generation cost from the frozen runs.
+Seconds is wall-clock over the whole run with six concurrent requests; s/request is
+the amortized value. Local model loading and metric computation are included. Each
+ticket uses up to two requests, baseline and feedback; identical prompts shared
+across methods are served from the response cache. Feedback-database preparation is
+a separate one-off cost.\label{tab:cost}}{
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Regime / source & Queries & Requests & Seconds & s/request \\
@@ -68,9 +73,9 @@ Strict / reply sim.       & 427 & 611 & 436.5 & 0.71 \\
 
 \subsection{What is not validated}
 This article does not have an external corpus, a second organization, real user
-feedback, or a completed second expert. BGE and BERTScore are not recomputed for
-every history-only panel; the independent check is the expert assessment, and it is one
-rater at the time of writing. The automatic metric compares to one recorded reply,
+feedback, or a completed second expert. BGE and BERTScore are secondary metrics on
+the same generated answers; neither is a procedural ground truth, and the independent
+check is the expert assessment, which is one rater at the time of writing. The automatic metric compares to one recorded reply,
 and the routing labels are recorded outcomes rather than predictions. Hosted models
 can drift; the generation regime and hashes are pinned, but bit-level
 reproducibility is not claimed. These are limits on generalization and measurement,

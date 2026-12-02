@@ -58,8 +58,9 @@ API calls: generation and judging can be repeated, but hosted models may drift; 
 generation regime and hashes are pinned rather than claiming bit-level
 reproducibility. The generator and judge are the \texttt{gpt-5.6-luna} model at
 temperature 0; the full API identifier is \mbox{\texttt{openai/gpt-5.6-luna}}.
-The generation regime is \texttt{51fd9f4b37e900bb}; the system
-prompt hash is \texttt{524098066b407de3}. The finalist uses $\kappa=2$, absolute
+The generation regime is \texttt{51fd9f4b37e900bb}; the generator system-prompt
+hash is \texttt{524098066b407de3}, and the judge uses the protocol-specific
+\texttt{v1} templates listed in Section~\ref{sec:data}. The finalist uses $\kappa=2$, absolute
 scaling, Team$\cap$Class scope, top-5 context, and a 100-candidate pool. The
 scope base rate $\pi_s$ is the mean judge score per scope over the allowed training
 rows, with a global fallback. The repository includes the frozen run manifest, the

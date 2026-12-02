@@ -28,7 +28,7 @@ often leaves implicit are the ones we make explicit: \emph{what the feedback sou
 knows}, and \emph{how its evidence is converted into a score}. Feedback in
 recommender systems, for instance, is known to carry popularity and base-rate bias
 \cite{b10}; we show an analogous pathology in judge-driven ticket feedback,
-identify its arithmetic cause, and repair it without labels. A second strand studies
+identify its arithmetic cause, and reduce it without additional human labels. A second strand studies
 implicit feedback and click models, where exposure and position bias must be
 corrected before interactions can be treated as relevance \cite{b34,b37}. Our
 setting removes exposure bias by judging every candidate in a pool, but it
@@ -46,12 +46,14 @@ pairs, because both tickets in the pair have known resolutions; the conditioned
 votes can be precomputed for the historical base. At inference on a new ticket, no
 resolution exists yet, so only live (blind) feedback can be generated for that
 ticket. The conditioned protocol is therefore a retrospective upper bound on what
-resolution-aware evidence can buy, not a deployable signal for a new ticket. We therefore report both protocols side by side, state exactly
+resolution-aware evidence can buy for historical pairs. A new ticket's lift can use
+the precomputed historical votes; what is unavailable is a resolution-aware vote
+about the new ticket itself. We therefore report both protocols side by side, state exactly
 what each judge and metric sees, and add an expert assessment of the generated
 answers (Section~\ref{sec:expert}). Judge agreement is usually reported in
-aggregate; the random-split analysis found low per-ticket agreement between its
-independent judge and the automatic metric, which we treat as a limitation of the
-measurement rather than as evidence against the aggregate signal.
+aggregate; per-ticket agreement between an independent judge and the automatic
+metric can be low, which we treat as a limitation of the measurement rather than as
+evidence against the aggregate signal.
 
 \subsection{Calibration, selective prediction, and abstention}
 Converting scores into calibrated quantities is a classical problem
@@ -64,8 +66,8 @@ over tickets. Bayesian smoothing with a Beta or Dirichlet prior is standard in
 language modelling and information retrieval \cite{b18,b19}; our empirical-Bayes
 lift is a direct application of that idea to a per-candidate rate estimated from
 very few votes. We do not claim the smoother as a methodological contribution; the
-contribution is the demonstration that it removes harm without creating a confirmed
-gain once procedure overlap is controlled.
+contribution is the demonstration that calibration is configuration-dependent and
+does not create a confirmed gain once procedure overlap is controlled.
 
 \subsection{Relationship to prior work}
 \label{sec:prior}
@@ -78,7 +80,7 @@ gates were indistinguishable from always-on. The present article re-uses the
 pipeline and the legacy lift formula as fixed components. Its contribution is
 different: it treats the data regime as the experimental variable, audits the
 combined-hash split, restricts retrieval, feedback and priors to an allowed history,
-isolates the components of the calibration repair, adds a reply-similarity
+isolates the components of the candidate repairs, adds a reply-similarity
 baseline that uses no LLM judge and a matched-retriever comparison, and reports a blinded expert
 assessment of procedural correctness. Table~\ref{tab:prior} compares the studies
 side by side. No text, tables or figures are reused; the overlap is limited to the

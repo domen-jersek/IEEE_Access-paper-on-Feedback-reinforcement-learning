@@ -75,10 +75,9 @@ evidence (coverage and maximum lift per scope). It is trained with grouped
 cross-validation by ticket and frozen on dev. We report it as risk
 control, not as a source of gain. The hindsight bound applies feedback only when it
 helps on the observed outcome and therefore uses information no deployable policy
-has; it bounds the headroom, not the performance of a feasible gate. The gate
-numbers reported below are from the familiar-split analysis; the
-strict panel supplies the always-on and hindsight-bound values, not a separately
-trained gate. The expected-value analysis is exploratory and is confined to the
+has; it bounds the headroom, not the performance of a feasible gate. The gate was
+trained on the familiar split and applied without retraining; the strict panel
+supplies the always-on and hindsight-bound values, not a separately trained gate. The expected-value analysis is exploratory and is confined to the
 Appendix because its rows are two per ticket and are not independent.
 
 \subsection{Evaluation}
@@ -99,7 +98,7 @@ conditional effect; unchanged pairs have a difference of zero by construction.
 
 The automatic metric compares a generated reply with one recorded reply. It
 rewards similarity, not resolution success, and a ticket may admit several valid
-replies. BGE cosine \cite{b25} and BERTScore \cite{b26} were computed for the
-familiar-split evaluation; they are not recomputed for every history-only panel.
-The independent check in this article is the expert assessment. The Appendix states the difference in coverage. This is a
+replies. BGE cosine \cite{b25} and BERTScore \cite{b26} are reported for all three
+panels as secondary metrics; neither is used for selection. The independent check
+in this article is the expert assessment. The Appendix states the difference in coverage. This is a
 limitation of the measurement, not a claim that cosine is a complete criterion.

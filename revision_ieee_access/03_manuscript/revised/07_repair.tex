@@ -6,8 +6,9 @@
 A comparison that changes scope, prior, scaling and the backoff fallback at once
 cannot isolate the cause. We use a one-factor-at-a-time ablation on dev, with the
 same history-only candidate pools, allowed feedback rows and selection metric for
-every cell. Table~\ref{tab:ablation} reports the retrieval-level top-1 proxy; the
-generated panels confirm the selected finalist, not every cell.
+every cell. Table~\ref{tab:ablation} reports the retrieval-level top-1 proxy for
+every cell; Table~\ref{tab:generated_ablation} repeats the four main configurations
+with generated answers.
 
 \Table[!btp](width=\textwidth){Controlled one-factor-at-a-time ablation on dev
 with conditioned feedback (retrieval-level top-1 proxy, 319 duplicate-panel and
@@ -55,8 +56,57 @@ tells a different story: on the strict panel the legacy, tuned, pool-scaled,
 EB-absolute, EB+pool and Team cells are negative (legacy $-0.0128$ to Team
 $-0.0017$), and Backoff is $+0.0017$ with an interval that includes zero. The
 proxy is not a sign certificate, and the finalist still harms blind on overlapping
-panels. We therefore describe the repair as configuration-dependent, not as a
-general harm removal.
+panels. We therefore describe the candidate repairs as configuration-dependent, not
+as a general harm removal.
+
+\subsection{Generated check}
+Table~\ref{tab:generated_ablation} repeats four configurations with generated
+answers on the familiar and strict panels. The comparison is descriptive: the
+finalist was frozen before these runs, and no cell is used for selection or for a
+confirmatory claim.
+
+On the familiar panel every configuration harms under blind feedback, but the size
+depends on the configuration: from $-0.0491$ for the inherited legacy cell to
+$-0.0137$ for EB with pool-relative scaling. The finalist is not the safest blind
+configuration; its blind effect is $-0.0444$. Tuned Laplace and EB+pool reduce the
+blind harm by $+0.0215$ $[+0.0110,+0.0321]$ and $+0.0307$ $[+0.0164,+0.0453]$
+relative to the finalist on the same tickets. The reduction is a trade-off: on the
+strict panel, tuned Laplace and EB+pool have conditioned effects that are $0.0107$
+and $0.0079$ lower than the finalist, and both differences exclude zero. The finalist
+therefore gives the largest conditioned effect on strict history, while the
+pool-scaled variant gives the smallest blind harm on familiar history. No
+configuration achieves both. The share of tickets whose answer is unchanged rises
+from 12.3\,\% for the finalist to 24.6\,\% for EB+pool, so the reduction in harm is
+also a reduction in intervention size.
+
+On strict history every blind effect is within $\pm0.003$ of zero. The conditioned
+point estimate is largest for the finalist ($+0.0093$), smaller for legacy
+($+0.0053$), and near zero for tuned Laplace ($-0.0014$) and EB+pool ($+0.0014$). The
+generated grid therefore reproduces the finalist's conditioned advantage and shows
+that the choice of configuration changes which failure mode is reduced, not that any
+configuration removes both.
+
+\Table[!btp](width=\textwidth){Generated-answer check of the four main
+configurations on the familiar and strict panels. Entries are paired mean change
+in cosine [95\,\% ticket-level bootstrap CI] against the no-feedback
+baseline. The familiar panel has 398 tickets and the strict panel 427. The
+finalist was frozen before these runs; the other cells are descriptive and are
+not used for selection.\label{tab:generated_ablation}}{
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Panel & Configuration & Conditioned & Blind \\
+\midrule
+Familiar & Legacy Laplace         & $+0.0069$ $[-0.0052, +0.0188]$ & $-0.0491$ $[-0.0666, -0.0325]$ \\
+Familiar & Tuned Laplace          & $+0.0055$ $[-0.0063, +0.0174]$ & $-0.0229$ $[-0.0364, -0.0099]$ \\
+Familiar & EB absolute (finalist) & $+0.0105$ $[+0.0005, +0.0212]$ & $-0.0444$ $[-0.0606, -0.0285]$ \\
+Familiar & EB + pool              & $+0.0069$ $[-0.0023, +0.0165]$ & $-0.0137$ $[-0.0258, -0.0019]$ \\
+\midrule
+Strict   & Legacy Laplace         & $+0.0053$ $[-0.0024, +0.0137]$ & $-0.0024$ $[-0.0089, +0.0042]$ \\
+Strict   & Tuned Laplace          & $-0.0014$ $[-0.0068, +0.0042]$ & $+0.0014$ $[-0.0046, +0.0079]$ \\
+Strict   & EB absolute (finalist) & $+0.0093$ $[+0.0026, +0.0169]$ & $+0.0008$ $[-0.0063, +0.0084]$ \\
+Strict   & EB + pool              & $+0.0014$ $[-0.0046, +0.0078]$ & $+0.0007$ $[-0.0046, +0.0063]$ \\
+\bottomrule
+\end{tabular}}
 
 \subsection{Matched retrievers}
 Comparing retrievers under different lift configurations confounds retriever
@@ -89,16 +139,16 @@ supported once the lift configuration is held fixed.}
 \label{fig:matched}
 \end{figure*}
 
-The feedback gain is similar across retrieval families: on the familiar panel
-$+0.0334$, $+0.0641$ and $+0.0595$; on the strict panel $+0.0078$, $+0.0088$ and
-$+0.0063$. The conclusion that stronger retrieval reduces the benefit is a scaling artefact:
-absolute lift units are cosine units and are not meaningful on BM25 scores. We
-withdraw that conclusion. This article does not claim that retriever choice is
-irrelevant; it claims that the confounded comparison could not separate retriever
-strength from lift scale.
+The feedback gain remains positive across retrieval families and does not decrease
+with retriever strength: on the familiar panel $+0.0334$, $+0.0641$ and $+0.0595$;
+on the strict panel $+0.0078$, $+0.0088$ and $+0.0063$. The apparent dependence on
+retriever strength in a comparison that changes lift configuration comes from the
+lift scale: absolute lift units are cosine units and are not meaningful on BM25
+scores. This article does not claim that retriever choice is irrelevant; it claims
+that retriever strength and lift scale must be separated.
 
 \subsection{Mechanism}
-The blind failure is arithmetic before it is statistical. The judge is
+The blind failure has an arithmetic component. The judge is
 negative-heavy: on the allowed strict rows, 62.9\,\% of conditioned and 57.3\,\% of
 blind scores are negative, against 12.1\,\% and 7.8\,\% positive. With zero
 positive and two negative votes, Eq.~\ref{eq:legacy} gives $p=0.25$ and
@@ -137,14 +187,13 @@ harm and becomes mostly redundant once the prior is repaired. On the strict blin
 panel, always-on is $+0.0008$ and the hindsight upper bound is $+0.0190$, so the
 maximum headroom is 0.0182. On the familiar blind panel, always-on is $-0.0444$ and
 the hindsight bound is $+0.0258$, headroom 0.0701. A feasible gate can capture only a
-fraction of that headroom, and we do not claim that it recovers the ceiling. In the
-familiar-split analysis, the gate was trained once across signals and protocols with
-grouped cross-validation by ticket; its dev out-of-fold AUC was 0.699
-$[0.676,0.721]$, and eval AUC ranged from 0.56 to 0.74. The feature-family
-ablation showed that intervention shape carried the signal (AUC 0.681), while
-baseline quality (0.553), semantic cosine (0.548) and scope evidence (0.548) added
-little. This is consistent with the mechanism: the gate
-predicts pool reshaping, not similarity.
+fraction of that headroom, and we do not claim that it recovers the ceiling. The
+gate was trained once on the familiar split with grouped cross-validation by ticket
+and applied without retraining. Its out-of-fold discrimination is modest, and the
+feature-family ablation attributes most of it to intervention shape rather than to
+semantic similarity. Full gate diagnostics and per-fold results are released with
+the aggregate tables. This is consistent with the mechanism: the gate predicts pool
+reshaping, not similarity.
 
 The exploratory expected-value analysis pooled conditioned and blind
 rows, which are two per ticket and not independent. We do not use that analysis for

@@ -18,8 +18,13 @@ set, keep the prior aligned with it, and add an expert check with length control
 
 The result also changes the interpretation of the random-split sign reversal. On
 overlapping data, the finalist shows the same pattern as the legacy lift:
-conditioned feedback helps and blind feedback harms. The blind harm is not robust to
-the data boundary, while the conditioned gain is small and stable. The accurate
+conditioned feedback helps and blind feedback harms. The generated grid also shows
+that the finalist was selected for conditioned gain, not for blind safety: on the
+familiar panel, EB+pool reduces the blind harm to $-0.0137$ and tuned Laplace to
+$-0.0229$, against $-0.0444$ for the finalist; on strict history the finalist keeps
+the largest conditioned effect ($+0.0093$ versus $+0.0014$ for EB+pool and $-0.0014$
+for tuned Laplace). No configuration dominates. The blind harm is not robust to the
+data boundary, while the conditioned gain is small and stable. The accurate
 summary is narrower than ``the judge decides the sign'': the blind harm is
 overlap-driven, the conditioned gain is small and unconfirmed, and calibration is
 configuration-dependent rather than a general repair.
@@ -51,9 +56,9 @@ to one recorded reply. Feedback is simulated by an LLM judge, not collected from
 users. Routing labels are the recorded resolving team and the reply-derived intent
 class, so the results are label-conditional; a production system would need a
 predictor or a human routing step. Hosted-model drift is bounded by a frozen
-generation regime and hashed artifacts, not eliminated. BGE and BERTScore are not
-recomputed for every history-only panel; the independent check is the expert
-assessment.
+generation regime and hashed artifacts, not eliminated. BGE and BERTScore are
+secondary metrics on the same generated answers, not independent procedural labels;
+the independent check is the expert assessment.
 
 \subsection{Threats to validity}
 \textbf{Construct validity.} Cosine similarity to a single reference reply is a

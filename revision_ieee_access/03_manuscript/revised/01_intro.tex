@@ -61,9 +61,9 @@ procedures the expert does not confirm a difference between baseline and feedbac
 blind $-0.030$ $[-0.121,+0.061]$; strict conditioned $0.000$
 $[-0.088,+0.088]$). On familiar procedures the expert prefers feedback by $+0.147$
 $[0.000,+0.294]$, but the feedback replies are 173 characters longer, the
-preference tracks length (Spearman $+0.63$), and among length-matched pairs the
-effect is exactly zero. On that arm the expert and the cosine metric point in
-opposite directions (expert $+0.147$, automatic $-0.088$), which is direct
+preference tracks length (Spearman $+0.63$), and the length-matched difference is
+zero in our sample. On that arm the expert and the cosine metric point in
+opposite directions (expert $+0.147$, automatic $-0.088$), which is suggestive
 evidence that similarity to one recorded reply is not procedural correctness. The
 study is a validity check, not a confirmatory trial: one expert has completed the
 sample, the second is in progress, and the arms contain only 2--7 discordant pairs.
@@ -79,21 +79,24 @@ allowed history. A combined-hash split is shown not to be procedure-disjoint:
 12.8\,\% of its evaluation tickets share an identical full reply and 53.3\,\%
 share a 300-character reply opening with training. Five
 group-aware splits are generated for each rule.
-\item \textbf{The repair is decomposed.} A one-factor-at-a-time dev ablation varies
+\item \textbf{The candidate repairs are decomposed.} A one-factor-at-a-time dev ablation varies
 the tuned Laplace baseline, empirical-Bayes centering, pool-relative scaling, scope
 and backoff under a matched selection budget. The inherited legacy cell ranks 23rd
 of 25 Laplace configurations on the strict panel. With one feedback configuration,
-the gain is similar across dense, BM25 and hybrid retrieval; the claim that
-stronger retrieval reduces the benefit is a scaling artefact.
+the gain does not decrease across dense, BM25 and hybrid retrieval; the claim that
+stronger retrieval reduces the benefit is not supported once the lift configuration
+is held fixed.
 \item \textbf{The calibrated outcome is configuration-dependent.} The frozen
 finalist still harms under blind feedback on overlapping panels and becomes neutral
-on strict history. The finalist is not a general harm-removal configuration, and no configuration
-produces a confirmed gain. A reply-similarity prior that uses no LLM judge is
-competitive only where procedure overlap remains.
+on strict history. A generated grid shows that tuned Laplace and EB+pool reduce the
+blind harm on familiar data but also reduce the conditioned effect on strict data;
+no configuration removes both. The finalist is not a general harm-removal
+configuration, and no configuration produces a confirmed gain. A reply-similarity
+prior that uses no LLM judge is competitive only where procedure overlap remains.
 \item \textbf{An expert validity check separates procedure from similarity.} The
 blinded assessment does not confirm a difference on new procedures; on familiar
 procedures the apparent preference for feedback is consistent with answer length,
-and expert and cosine judgements diverge. This is direct evidence that the automatic metric and
+and expert and cosine judgements diverge. This is suggestive evidence that the automatic metric and
 the human judgement capture different things, and that neither is a clean
 criterion.
 \end{enumerate}

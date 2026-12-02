@@ -85,9 +85,9 @@ procedure-disjoint regimes. On the familiar panel, the frozen finalist harms
 generated replies under blind feedback ($-0.044$); on strict history, the harm
 disappears ($+0.001$). The conditioned gain is small and stable across regimes
 ($+0.009$ to $+0.015$), not a borrowed gain. A reply-similarity baseline is
-competitive only where procedures overlap. The frozen finalist still harms under
-blind feedback when overlap remains; calibration is configuration-dependent, and
-the finalist is not a general harm-removal configuration.
+competitive only where procedures overlap. A pool-scaled variant reduces the blind
+harm but also reduces the conditioned gain; the finalist is not a general
+harm-removal configuration.
 A blinded expert assessment of 105 tickets does not confirm a difference on new
 procedures; on familiar procedures the apparent preference for feedback is
 consistent with answer length, and expert and cosine metric disagree. The blind harm
@@ -168,9 +168,9 @@ procedures the expert does not confirm a difference between baseline and feedbac
 blind $-0.030$ $[-0.121,+0.061]$; strict conditioned $0.000$
 $[-0.088,+0.088]$). On familiar procedures the expert prefers feedback by $+0.147$
 $[0.000,+0.294]$, but the feedback replies are 173 characters longer, the
-preference tracks length (Spearman $+0.63$), and among length-matched pairs the
-effect is exactly zero. On that arm the expert and the cosine metric point in
-opposite directions (expert $+0.147$, automatic $-0.088$), which is direct
+preference tracks length (Spearman $+0.63$), and the length-matched difference is
+zero in our sample. On that arm the expert and the cosine metric point in
+opposite directions (expert $+0.147$, automatic $-0.088$), which is suggestive
 evidence that similarity to one recorded reply is not procedural correctness. The
 study is a validity check, not a confirmatory trial: one expert has completed the
 sample, the second is in progress, and the arms contain only 2--7 discordant pairs.
@@ -186,21 +186,24 @@ allowed history. A combined-hash split is shown not to be procedure-disjoint:
 12.8\,\% of its evaluation tickets share an identical full reply and 53.3\,\%
 share a 300-character reply opening with training. Five
 group-aware splits are generated for each rule.
-\item \textbf{The repair is decomposed.} A one-factor-at-a-time dev ablation varies
+\item \textbf{The candidate repairs are decomposed.} A one-factor-at-a-time dev ablation varies
 the tuned Laplace baseline, empirical-Bayes centering, pool-relative scaling, scope
 and backoff under a matched selection budget. The inherited legacy cell ranks 23rd
 of 25 Laplace configurations on the strict panel. With one feedback configuration,
-the gain is similar across dense, BM25 and hybrid retrieval; the claim that
-stronger retrieval reduces the benefit is a scaling artefact.
+the gain does not decrease across dense, BM25 and hybrid retrieval; the claim that
+stronger retrieval reduces the benefit is not supported once the lift configuration
+is held fixed.
 \item \textbf{The calibrated outcome is configuration-dependent.} The frozen
 finalist still harms under blind feedback on overlapping panels and becomes neutral
-on strict history. The finalist is not a general harm-removal configuration, and no configuration
-produces a confirmed gain. A reply-similarity prior that uses no LLM judge is
-competitive only where procedure overlap remains.
+on strict history. A generated grid shows that tuned Laplace and EB+pool reduce the
+blind harm on familiar data but also reduce the conditioned effect on strict data;
+no configuration removes both. The finalist is not a general harm-removal
+configuration, and no configuration produces a confirmed gain. A reply-similarity
+prior that uses no LLM judge is competitive only where procedure overlap remains.
 \item \textbf{An expert validity check separates procedure from similarity.} The
 blinded assessment does not confirm a difference on new procedures; on familiar
 procedures the apparent preference for feedback is consistent with answer length,
-and expert and cosine judgements diverge. This is direct evidence that the automatic metric and
+and expert and cosine judgements diverge. This is suggestive evidence that the automatic metric and
 the human judgement capture different things, and that neither is a clean
 criterion.
 \end{enumerate}
@@ -247,7 +250,7 @@ often leaves implicit are the ones we make explicit: \emph{what the feedback sou
 knows}, and \emph{how its evidence is converted into a score}. Feedback in
 recommender systems, for instance, is known to carry popularity and base-rate bias
 \cite{b10}; we show an analogous pathology in judge-driven ticket feedback,
-identify its arithmetic cause, and repair it without labels. A second strand studies
+identify its arithmetic cause, and reduce it without additional human labels. A second strand studies
 implicit feedback and click models, where exposure and position bias must be
 corrected before interactions can be treated as relevance \cite{b34,b37}. Our
 setting removes exposure bias by judging every candidate in a pool, but it
@@ -265,12 +268,14 @@ pairs, because both tickets in the pair have known resolutions; the conditioned
 votes can be precomputed for the historical base. At inference on a new ticket, no
 resolution exists yet, so only live (blind) feedback can be generated for that
 ticket. The conditioned protocol is therefore a retrospective upper bound on what
-resolution-aware evidence can buy, not a deployable signal for a new ticket. We therefore report both protocols side by side, state exactly
+resolution-aware evidence can buy for historical pairs. A new ticket's lift can use
+the precomputed historical votes; what is unavailable is a resolution-aware vote
+about the new ticket itself. We therefore report both protocols side by side, state exactly
 what each judge and metric sees, and add an expert assessment of the generated
 answers (Section~\ref{sec:expert}). Judge agreement is usually reported in
-aggregate; the random-split analysis found low per-ticket agreement between its
-independent judge and the automatic metric, which we treat as a limitation of the
-measurement rather than as evidence against the aggregate signal.
+aggregate; per-ticket agreement between an independent judge and the automatic
+metric can be low, which we treat as a limitation of the measurement rather than as
+evidence against the aggregate signal.
 
 \subsection{Calibration, selective prediction, and abstention}
 Converting scores into calibrated quantities is a classical problem
@@ -283,8 +288,8 @@ over tickets. Bayesian smoothing with a Beta or Dirichlet prior is standard in
 language modelling and information retrieval \cite{b18,b19}; our empirical-Bayes
 lift is a direct application of that idea to a per-candidate rate estimated from
 very few votes. We do not claim the smoother as a methodological contribution; the
-contribution is the demonstration that it removes harm without creating a confirmed
-gain once procedure overlap is controlled.
+contribution is the demonstration that calibration is configuration-dependent and
+does not create a confirmed gain once procedure overlap is controlled.
 
 \subsection{Relationship to prior work}
 \label{sec:prior}
@@ -297,7 +302,7 @@ gates were indistinguishable from always-on. The present article re-uses the
 pipeline and the legacy lift formula as fixed components. Its contribution is
 different: it treats the data regime as the experimental variable, audits the
 combined-hash split, restricts retrieval, feedback and priors to an allowed history,
-isolates the components of the calibration repair, adds a reply-similarity
+isolates the components of the candidate repairs, adds a reply-similarity
 baseline that uses no LLM judge and a matched-retriever comparison, and reports a blinded expert
 assessment of procedural correctness. Table~\ref{tab:prior} compares the studies
 side by side. No text, tables or figures are reused; the overlap is limited to the
@@ -471,9 +476,12 @@ Each protocol scores 878 training queries $\times$ 200 candidates $=$ 175,600
 pairs at temperature 0 with a pinned model and run date. Each training query is
 judged against 200 candidates, twice the evaluation pool, so that narrow scopes
 retain enough documented evidence. The judge is the \texttt{gpt-5.6-luna} model at
-temperature 0; the system prompt hash is \texttt{524098066b407de3}; the judging
-cache dates are 12--13 September 2026. The same model is used for both protocols,
-so the manipulation is what the judge sees, not which model judges.
+temperature 0, with protocol-specific templates (version \texttt{v1}) whose
+template hashes are \texttt{1058c626093e0866} (conditioned) and
+\texttt{5e0b8fb01848aba8} (blind). The conditioned template contains the reference
+resolution; the blind template does not. The judging cache dates are 12--13
+September 2026. The same model is used for both protocols, so the manipulation is
+what the judge sees, not which model judges.
 
 The score distribution is zero-inflated and negative-heavy. On the allowed strict
 rows, the conditioned judge assigns 62.9\,\% negative, 12.1\,\% positive and
@@ -518,11 +526,13 @@ the frozen artifact hashes are dated and archived.
 The enterprise tickets are confidential and anonymized and cannot be released.
 Organizational approval was obtained for research use. The code, judge prompts,
 frozen scores, run manifests, aggregate tables and figure generators are released in
-the project repository; the ticket text, feedback pairs and generated answers remain
+the project repository at
+\url{https://github.com/domen-jersek/IEEE_Access-paper-on-Feedback-reinforcement-learning};
+the ticket text, feedback pairs and generated answers remain
 closed because they contain confidential enterprise text. The repository includes a
 license file: code is released under MIT and documentation and aggregate tables
 under CC BY 4.0. The expert study used anonymized tickets, stored ratings without
-ticket text in any external service, and reports only aggregates. Section~\ref{sec:repro}
+ticket text in any external service, and reports only aggregates. The Appendix
 states exactly what a third party can rerun.
 
 
@@ -603,10 +613,9 @@ evidence (coverage and maximum lift per scope). It is trained with grouped
 cross-validation by ticket and frozen on dev. We report it as risk
 control, not as a source of gain. The hindsight bound applies feedback only when it
 helps on the observed outcome and therefore uses information no deployable policy
-has; it bounds the headroom, not the performance of a feasible gate. The gate
-numbers reported below are from the familiar-split analysis; the
-strict panel supplies the always-on and hindsight-bound values, not a separately
-trained gate. The expected-value analysis is exploratory and is confined to the
+has; it bounds the headroom, not the performance of a feasible gate. The gate was
+trained on the familiar split and applied without retraining; the strict panel
+supplies the always-on and hindsight-bound values, not a separately trained gate. The expected-value analysis is exploratory and is confined to the
 Appendix because its rows are two per ticket and are not independent.
 
 \subsection{Evaluation}
@@ -627,9 +636,9 @@ conditional effect; unchanged pairs have a difference of zero by construction.
 
 The automatic metric compares a generated reply with one recorded reply. It
 rewards similarity, not resolution success, and a ticket may admit several valid
-replies. BGE cosine \cite{b25} and BERTScore \cite{b26} were computed for the
-familiar-split evaluation; they are not recomputed for every history-only panel.
-The independent check in this article is the expert assessment. The Appendix states the difference in coverage. This is a
+replies. BGE cosine \cite{b25} and BERTScore \cite{b26} are reported for all three
+panels as secondary metrics; neither is used for selection. The independent check
+in this article is the expert assessment. The Appendix states the difference in coverage. This is a
 limitation of the measurement, not a claim that cosine is a complete criterion.
 
 
@@ -702,7 +711,7 @@ Strict    & 427 & $+0.0093$ $[+0.0026, +0.0169]$ & $+0.0008$ $[-0.0063, +0.0084]
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig2_generated_effects.pdf}
-\caption{Generated-answer effects by data regime. (a)~Mean $\Delta$ cosine against
+\caption{Generated-answer effects by data regime. (a)~Mean change in cosine against
 the no-feedback baseline for conditioned, blind and reply-similarity evidence; bars
 are 95\,\% ticket-level paired bootstrap intervals. (b)~Direct conditioned-minus-blind
 contrast on the same tickets. The blind harm on the familiar panel disappears on
@@ -742,10 +751,10 @@ At retrieval level the same pattern appears more strongly. The legacy Laplace
 conditioned top-1 proxy falls from $+0.034$ on the familiar panel to $+0.002$ on
 the strict panel and is significant in 0 of 5 group-aware splits; the calibrated
 lift keeps a small positive point estimate ($+0.009$, 2 of 5 splits). The retrieval
-proxy ranks configurations correctly but does not certify significance; the
-generated intervals and the expert assessment do. This is why every claim in the
-article is computed from generated answers, and the proxy is used only to select
-configurations cheaply.
+proxy ranks configurations but does not certify significance. The confirmatory
+claims rest on generated answers and the expert assessment; the proxy is used to
+select and decompose configurations, and Section~\ref{sec:repair} reports a
+generated check of the main cells.
 
 The interpretation is deliberately narrow. The conditioned gain is small and stable
 across regimes; it is not a borrowed gain, but it is below the design's MDE and
@@ -763,8 +772,9 @@ should treat the conditioned gain as small and unconfirmed.
 A comparison that changes scope, prior, scaling and the backoff fallback at once
 cannot isolate the cause. We use a one-factor-at-a-time ablation on dev, with the
 same history-only candidate pools, allowed feedback rows and selection metric for
-every cell. Table~\ref{tab:ablation} reports the retrieval-level top-1 proxy; the
-generated panels confirm the selected finalist, not every cell.
+every cell. Table~\ref{tab:ablation} reports the retrieval-level top-1 proxy for
+every cell; Table~\ref{tab:generated_ablation} repeats the four main configurations
+with generated answers.
 
 \Table[!btp](width=\textwidth){Controlled one-factor-at-a-time ablation on dev
 with conditioned feedback (retrieval-level top-1 proxy, 319 duplicate-panel and
@@ -812,8 +822,57 @@ tells a different story: on the strict panel the legacy, tuned, pool-scaled,
 EB-absolute, EB+pool and Team cells are negative (legacy $-0.0128$ to Team
 $-0.0017$), and Backoff is $+0.0017$ with an interval that includes zero. The
 proxy is not a sign certificate, and the finalist still harms blind on overlapping
-panels. We therefore describe the repair as configuration-dependent, not as a
-general harm removal.
+panels. We therefore describe the candidate repairs as configuration-dependent, not
+as a general harm removal.
+
+\subsection{Generated check}
+Table~\ref{tab:generated_ablation} repeats four configurations with generated
+answers on the familiar and strict panels. The comparison is descriptive: the
+finalist was frozen before these runs, and no cell is used for selection or for a
+confirmatory claim.
+
+On the familiar panel every configuration harms under blind feedback, but the size
+depends on the configuration: from $-0.0491$ for the inherited legacy cell to
+$-0.0137$ for EB with pool-relative scaling. The finalist is not the safest blind
+configuration; its blind effect is $-0.0444$. Tuned Laplace and EB+pool reduce the
+blind harm by $+0.0215$ $[+0.0110,+0.0321]$ and $+0.0307$ $[+0.0164,+0.0453]$
+relative to the finalist on the same tickets. The reduction is a trade-off: on the
+strict panel, tuned Laplace and EB+pool have conditioned effects that are $0.0107$
+and $0.0079$ lower than the finalist, and both differences exclude zero. The finalist
+therefore gives the largest conditioned effect on strict history, while the
+pool-scaled variant gives the smallest blind harm on familiar history. No
+configuration achieves both. The share of tickets whose answer is unchanged rises
+from 12.3\,\% for the finalist to 24.6\,\% for EB+pool, so the reduction in harm is
+also a reduction in intervention size.
+
+On strict history every blind effect is within $\pm0.003$ of zero. The conditioned
+point estimate is largest for the finalist ($+0.0093$), smaller for legacy
+($+0.0053$), and near zero for tuned Laplace ($-0.0014$) and EB+pool ($+0.0014$). The
+generated grid therefore reproduces the finalist's conditioned advantage and shows
+that the choice of configuration changes which failure mode is reduced, not that any
+configuration removes both.
+
+\Table[!btp](width=\textwidth){Generated-answer check of the four main
+configurations on the familiar and strict panels. Entries are paired mean change
+in cosine [95\,\% ticket-level bootstrap CI] against the no-feedback
+baseline. The familiar panel has 398 tickets and the strict panel 427. The
+finalist was frozen before these runs; the other cells are descriptive and are
+not used for selection.\label{tab:generated_ablation}}{
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Panel & Configuration & Conditioned & Blind \\
+\midrule
+Familiar & Legacy Laplace         & $+0.0069$ $[-0.0052, +0.0188]$ & $-0.0491$ $[-0.0666, -0.0325]$ \\
+Familiar & Tuned Laplace          & $+0.0055$ $[-0.0063, +0.0174]$ & $-0.0229$ $[-0.0364, -0.0099]$ \\
+Familiar & EB absolute (finalist) & $+0.0105$ $[+0.0005, +0.0212]$ & $-0.0444$ $[-0.0606, -0.0285]$ \\
+Familiar & EB + pool              & $+0.0069$ $[-0.0023, +0.0165]$ & $-0.0137$ $[-0.0258, -0.0019]$ \\
+\midrule
+Strict   & Legacy Laplace         & $+0.0053$ $[-0.0024, +0.0137]$ & $-0.0024$ $[-0.0089, +0.0042]$ \\
+Strict   & Tuned Laplace          & $-0.0014$ $[-0.0068, +0.0042]$ & $+0.0014$ $[-0.0046, +0.0079]$ \\
+Strict   & EB absolute (finalist) & $+0.0093$ $[+0.0026, +0.0169]$ & $+0.0008$ $[-0.0063, +0.0084]$ \\
+Strict   & EB + pool              & $+0.0014$ $[-0.0046, +0.0078]$ & $+0.0007$ $[-0.0046, +0.0063]$ \\
+\bottomrule
+\end{tabular}}
 
 \subsection{Matched retrievers}
 Comparing retrievers under different lift configurations confounds retriever
@@ -846,16 +905,16 @@ supported once the lift configuration is held fixed.}
 \label{fig:matched}
 \end{figure*}
 
-The feedback gain is similar across retrieval families: on the familiar panel
-$+0.0334$, $+0.0641$ and $+0.0595$; on the strict panel $+0.0078$, $+0.0088$ and
-$+0.0063$. The conclusion that stronger retrieval reduces the benefit is a scaling artefact:
-absolute lift units are cosine units and are not meaningful on BM25 scores. We
-withdraw that conclusion. This article does not claim that retriever choice is
-irrelevant; it claims that the confounded comparison could not separate retriever
-strength from lift scale.
+The feedback gain remains positive across retrieval families and does not decrease
+with retriever strength: on the familiar panel $+0.0334$, $+0.0641$ and $+0.0595$;
+on the strict panel $+0.0078$, $+0.0088$ and $+0.0063$. The apparent dependence on
+retriever strength in a comparison that changes lift configuration comes from the
+lift scale: absolute lift units are cosine units and are not meaningful on BM25
+scores. This article does not claim that retriever choice is irrelevant; it claims
+that retriever strength and lift scale must be separated.
 
 \subsection{Mechanism}
-The blind failure is arithmetic before it is statistical. The judge is
+The blind failure has an arithmetic component. The judge is
 negative-heavy: on the allowed strict rows, 62.9\,\% of conditioned and 57.3\,\% of
 blind scores are negative, against 12.1\,\% and 7.8\,\% positive. With zero
 positive and two negative votes, Eq.~\ref{eq:legacy} gives $p=0.25$ and
@@ -894,14 +953,13 @@ harm and becomes mostly redundant once the prior is repaired. On the strict blin
 panel, always-on is $+0.0008$ and the hindsight upper bound is $+0.0190$, so the
 maximum headroom is 0.0182. On the familiar blind panel, always-on is $-0.0444$ and
 the hindsight bound is $+0.0258$, headroom 0.0701. A feasible gate can capture only a
-fraction of that headroom, and we do not claim that it recovers the ceiling. In the
-familiar-split analysis, the gate was trained once across signals and protocols with
-grouped cross-validation by ticket; its dev out-of-fold AUC was 0.699
-$[0.676,0.721]$, and eval AUC ranged from 0.56 to 0.74. The feature-family
-ablation showed that intervention shape carried the signal (AUC 0.681), while
-baseline quality (0.553), semantic cosine (0.548) and scope evidence (0.548) added
-little. This is consistent with the mechanism: the gate
-predicts pool reshaping, not similarity.
+fraction of that headroom, and we do not claim that it recovers the ceiling. The
+gate was trained once on the familiar split with grouped cross-validation by ticket
+and applied without retraining. Its out-of-fold discrimination is modest, and the
+feature-family ablation attributes most of it to intervention shape rather than to
+semantic similarity. Full gate diagnostics and per-fold results are released with
+the aggregate tables. This is consistent with the mechanism: the gate predicts pool
+reshaping, not similarity.
 
 The exploratory expected-value analysis pooled conditioned and blind
 rows, which are two per ticket and not independent. We do not use that analysis for
@@ -940,8 +998,8 @@ discordant pairs. Of the 105 rated items, 101 had a usable strict-correctness
 pair; four did not. Discordant pairs: 7, 3 and 2. The preference choices across all
 105 items were 42 equal, 32 both incorrect, and 2 cannot judge. On the familiar arm the feedback replies are 173
 characters longer; the expert preference tracks length (Spearman $+0.63$) and is
-zero among length-matched pairs. The second expert is in progress; agreement is not
-yet reported.\label{tab:expert}}{
+zero in the 13 length-matched pairs. The second expert is in progress; agreement is
+not yet reported.\label{tab:expert}}{
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Arm & $n$ & Baseline & Feedback & Difference [95\,\% CI] & $p$ \\
@@ -969,7 +1027,7 @@ benefit or harm: both intervals include zero and the point estimates are within 
 matching the small automatic effects there. Second, the familiar arm shows a raw
 $+0.147$, but the feedback replies are 173 characters longer and the expert
 preference tracks that difference (Spearman $+0.63$); among pairs whose lengths
-differ by at most 100 characters the effect is exactly zero (n=13). The apparent
+differ by at most 100 characters the difference is zero in our sample (n=13). The apparent
 benefit on familiar procedures is a preference for longer, more detailed replies,
 not a demonstrated procedural improvement. Third, the expert and the cosine metric
 point in opposite directions on that arm (expert $+0.147$, automatic $-0.088$;
@@ -1033,8 +1091,11 @@ above its MDE.
 
 \subsection{Cost}
 Table~\ref{tab:cost} reports end-to-end generation cost from the frozen runs.
-Generation takes 0.48--0.87 seconds per request on CPU, with two requests per ticket
-for baseline and feedback; a panel of 398--427 tickets takes 356--617 seconds. The
+Generation completed at 0.48--0.87 seconds per request of wall-clock time with six
+concurrent requests, with up to two requests per ticket for baseline and feedback;
+a panel of 398--427 tickets takes 356--617 seconds. The request count can be below
+twice the ticket count because identical prompts shared across methods hit the
+response cache. The
 calibrated lift adds no model call at inference; its cost is the offline feedback
 construction. Feedback construction is a separate one-off cost: each protocol
 judged 175,600 pairs (878 queries $\times$ 200 candidates). The conditioned run
@@ -1044,10 +1105,12 @@ recorded in the artifacts; the call count and wall-clock time are reported so th
 it can be recomputed. The generation cost is compatible with batch first-reply
 generation; it is not a real-time guarantee.
 
-\Table[!btp](width=\textwidth){End-to-end generation cost from the frozen runs
-(CPU, model loading and metric computation included). Each ticket uses two
-requests, baseline and feedback. Feedback-database preparation is a separate
-one-off cost.\label{tab:cost}}{
+\Table[!btp](width=\textwidth){End-to-end generation cost from the frozen runs.
+Seconds is wall-clock over the whole run with six concurrent requests; s/request is
+the amortized value. Local model loading and metric computation are included. Each
+ticket uses up to two requests, baseline and feedback; identical prompts shared
+across methods are served from the response cache. Feedback-database preparation is
+a separate one-off cost.\label{tab:cost}}{
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Regime / source & Queries & Requests & Seconds & s/request \\
@@ -1066,9 +1129,9 @@ Strict / reply sim.       & 427 & 611 & 436.5 & 0.71 \\
 
 \subsection{What is not validated}
 This article does not have an external corpus, a second organization, real user
-feedback, or a completed second expert. BGE and BERTScore are not recomputed for
-every history-only panel; the independent check is the expert assessment, and it is one
-rater at the time of writing. The automatic metric compares to one recorded reply,
+feedback, or a completed second expert. BGE and BERTScore are secondary metrics on
+the same generated answers; neither is a procedural ground truth, and the independent
+check is the expert assessment, which is one rater at the time of writing. The automatic metric compares to one recorded reply,
 and the routing labels are recorded outcomes rather than predictions. Hosted models
 can drift; the generation regime and hashes are pinned, but bit-level
 reproducibility is not claimed. These are limits on generalization and measurement,
@@ -1095,8 +1158,13 @@ set, keep the prior aligned with it, and add an expert check with length control
 
 The result also changes the interpretation of the random-split sign reversal. On
 overlapping data, the finalist shows the same pattern as the legacy lift:
-conditioned feedback helps and blind feedback harms. The blind harm is not robust to
-the data boundary, while the conditioned gain is small and stable. The accurate
+conditioned feedback helps and blind feedback harms. The generated grid also shows
+that the finalist was selected for conditioned gain, not for blind safety: on the
+familiar panel, EB+pool reduces the blind harm to $-0.0137$ and tuned Laplace to
+$-0.0229$, against $-0.0444$ for the finalist; on strict history the finalist keeps
+the largest conditioned effect ($+0.0093$ versus $+0.0014$ for EB+pool and $-0.0014$
+for tuned Laplace). No configuration dominates. The blind harm is not robust to the
+data boundary, while the conditioned gain is small and stable. The accurate
 summary is narrower than ``the judge decides the sign'': the blind harm is
 overlap-driven, the conditioned gain is small and unconfirmed, and calibration is
 configuration-dependent rather than a general repair.
@@ -1128,9 +1196,9 @@ to one recorded reply. Feedback is simulated by an LLM judge, not collected from
 users. Routing labels are the recorded resolving team and the reply-derived intent
 class, so the results are label-conditional; a production system would need a
 predictor or a human routing step. Hosted-model drift is bounded by a frozen
-generation regime and hashed artifacts, not eliminated. BGE and BERTScore are not
-recomputed for every history-only panel; the independent check is the expert
-assessment.
+generation regime and hashed artifacts, not eliminated. BGE and BERTScore are
+secondary metrics on the same generated answers, not independent procedural labels;
+the independent check is the expert assessment.
 
 \subsection{Threats to validity}
 \textbf{Construct validity.} Cosine similarity to a single reference reply is a
@@ -1191,16 +1259,17 @@ procedures or reply templates with the historical base. The blind harm is
 concentrated on overlapping panels and disappears on strict history; the conditioned
 gain is small and stable across regimes, not a borrowed gain. A reply-similarity
 baseline is competitive only where procedures overlap. The frozen finalist still
-harms under blind feedback when overlap remains; calibration is
-configuration-dependent, and the finalist is not a general harm-removal
-configuration. The expert assessment does not confirm harm or benefit on new
+harms under blind feedback when overlap remains; a pool-scaled variant reduces that
+harm but also reduces the conditioned gain, so calibration is configuration-dependent
+and the finalist is not a general harm-removal configuration. The expert assessment
+does not confirm harm or benefit on new
 procedures and shows that the familiar-procedure preference tracks reply length. We
 conclude that blind harms reported on overlapping splits are partly borrowed from
 procedure overlap, that calibration does not produce a confirmed gain, and that
 similarity to one recorded reply is not procedural correctness. The practical recipe
 is a set of hypotheses to test in other corpora, not a general law. The open
 questions are how the findings transfer to a second organization, to real user
-feedback, and to expert ratings from a larger and fully overlapped sample; the
+feedback, and to expert ratings from a larger and fully paired sample; the
 released artifacts and the frozen protocol make those replications directly
 comparable.
 
@@ -1265,8 +1334,9 @@ API calls: generation and judging can be repeated, but hosted models may drift; 
 generation regime and hashes are pinned rather than claiming bit-level
 reproducibility. The generator and judge are the \texttt{gpt-5.6-luna} model at
 temperature 0; the full API identifier is \mbox{\texttt{openai/gpt-5.6-luna}}.
-The generation regime is \texttt{51fd9f4b37e900bb}; the system
-prompt hash is \texttt{524098066b407de3}. The finalist uses $\kappa=2$, absolute
+The generation regime is \texttt{51fd9f4b37e900bb}; the generator system-prompt
+hash is \texttt{524098066b407de3}, and the judge uses the protocol-specific
+\texttt{v1} templates listed in Section~\ref{sec:data}. The finalist uses $\kappa=2$, absolute
 scaling, Team$\cap$Class scope, top-5 context, and a 100-candidate pool. The
 scope base rate $\pi_s$ is the mean judge score per scope over the allowed training
 rows, with a global fallback. The repository includes the frozen run manifest, the
@@ -1413,48 +1483,32 @@ the authors' own.
 % when the optional photo argument is absent.
 \newpage
 
-\begin{IEEEbiography}{Domen Jer\v{s}ek} is currently completing an undergraduate degree in Applied
+\begin{IEEEbiography}{Domen Jer\v{s}ek} is completing an undergraduate degree in Applied
 Mathematics at the Faculty of Mathematics and Physics, University of Ljubljana,
-Slovenia, having enrolled in an additional year of study beyond the standard
-program to focus on his research and professional development, with expected
-completion in 2027.
-
-Since November 2024, he has worked in a student research capacity with the
-Artificial Intelligence Department (E3) at the Jo\v{z}ef Stefan Institute,
-Ljubljana, contributing to project work within the European Horizon project
-HumAIne. He is a co-author of two prior conference papers presented at the
-Information Society (SIKDD) conference. His research interests include
-retrieval-augmented generation, large language models as evaluators, and
+Slovenia, with expected completion in 2027. Since November 2024, he has worked in a
+student research capacity with the Artificial Intelligence Department (E3) at the
+Jo\v{z}ef Stefan Institute, Ljubljana, within the European Horizon project HumAIne.
+He is a co-author of two prior SIKDD conference papers. His research interests
+include retrieval-augmented generation, large language models as evaluators, and
 feedback-driven ranking for enterprise information systems.
 \end{IEEEbiography}
 
 
-\begin{IEEEbiography}{Blaž Kažič} is a researcher at the Artificial Intelligence Laboratory, Jožef Stefan Institute, Slovenia. He received a degree in electrical engineering from the University of Ljubljana and a Ph.D. in Information and Communication Technologies from the Jožef Stefan International Postgraduate School. His research spans machine learning, probabilistic modeling, and time series forecasting, with applications in human mobility, energy consumption, and manufacturing demand. His industry experience includes work on digital twins, manufacturing optimization, and anomaly detection for financial systems. His current work focuses on retrieval-augmented generation, knowledge-grounded language models, and the design and evaluation of agentic systems deployed in organizational workflows. He also investigates the safety and reliability of language models, particularly how changes to refusal behavior affect model capabilities and tool use.
+\begin{IEEEbiography}{Blaž Kažič} is a researcher at the Artificial Intelligence Department (E3), Jožef Stefan Institute, Slovenia. He received a degree in electrical engineering from the University of Ljubljana and a Ph.D. in Information and Communication Technologies from the Jožef Stefan International Postgraduate School. His research spans machine learning, probabilistic modeling, and time-series forecasting, with applications in mobility, energy, and manufacturing. His current work focuses on retrieval-augmented generation, knowledge-grounded language models, and the evaluation of agentic systems, including the safety and reliability of language models.
 \end{IEEEbiography}
 
 
 
 \begin{IEEEbiography}{Klemen Kenda} is a researcher at the Artificial
-Intelligence Department (E3), Jožef Stefan Institute. He received his PhD in Information and
-Communication Technologies from the Jožef
-Stefan International Postgraduate School in 2024,
-following a diploma in physics from the University
-of Ljubljana. His research focuses on machine
-learning for heterogeneous and streaming data,
-data fusion, contextual modelling, and evolutionary
-approaches to feature selection, with recent work
-spanning human-in-the-loop approaches,
-knowledge graphs, large language models, and
-human-AI collaboration. He has contributed to
-over a dozen European research projects since
-2011 as a researcher or work package leader
-across FP7, Horizon 2020, Horizon Europe, and
-Marie Skłodowska-Curie programmes. His work on
-human-in-the-loop machine learning has included
-applications in smart cities, IT, and healthcare.
-Alongside his academic work, he has worked in
-several companies in industry in roles including
-Lead Research Scientist and Data Scientist.
+Intelligence Department (E3), Jožef Stefan Institute. He received his PhD in
+Information and Communication Technologies from the Jožef Stefan International
+Postgraduate School in 2024, following a diploma in physics from the University of
+Ljubljana. His research focuses on machine learning for heterogeneous and streaming
+data, data fusion, contextual modelling, and evolutionary feature selection, with
+recent work on human-in-the-loop approaches, knowledge graphs, and large language
+models. He has contributed to over a dozen European research projects since 2011
+across FP7, Horizon 2020, Horizon Europe, and Marie Skłodowska-Curie programmes,
+with applications in smart cities, IT, and healthcare.
 \end{IEEEbiography}
 
 

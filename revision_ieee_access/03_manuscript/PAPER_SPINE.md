@@ -71,7 +71,7 @@ not confined to the legacy lift.
 4. **An expert validity check.** 105 blinded ratings from one GFT expert (second
    pending): no difference on new procedures; on familiar procedures the apparent
    preference for feedback is explained by reply length; expert and cosine metric
-   diverge. This is direct evidence that similarity is not procedural correctness.
+   diverge. This is suggestive evidence that similarity is not procedural correctness.
 
 ## Structure
 
@@ -115,12 +115,13 @@ not confined to the legacy lift.
 
 | Claim | Status | Evidence | Reviewer |
 |---|---|---|---|
-| Same reranking flips sign because of the judge | **Reinterpreted**: only legacy Laplace; mostly overlap | Table 2, seed robustness | R1-M1, R2-5 |
+| Same reranking flips sign because of the judge | **Reinterpreted**: the blind harm is overlap-driven; the conditioned gain is small and stable | Table 3, generated ablation | R1-M1, R2-5 |
 | Legacy Laplace harms blind feedback | **Supported on overlapping data**, disappears on disjoint | generated effects | R1-M7 |
-| EB + pool scaling repairs harm | **Supported for harm removal**; no confirmed gain | generated effects, ablation | R1-M2, R2-13 |
-| Retriever strength reduces the gain | **Retracted**: scaling artefact | matched retrievers | R1-m4, R2-10 |
+| Finalist removes blind harm | **Not supported**: still harmful on familiar and duplicate; neutral on strict | generated effects, generated ablation | R1-M2, R2-13 |
+| EB+pool repairs blind harm | **Partially**: reduces familiar harm to −0.0137 but lowers strict conditioned effect to +0.0014 | generated ablation | R1-M2, R2-13 |
+| Retriever strength reduces the gain | **Not supported** once lift configuration is fixed | matched retrievers | R1-m4, R2-10 |
 | 922 tickets in identical-reply groups | **Corrected**: 922 share an opening; 238 share a full reply | group audit | R1-M7, M5 |
-| Conditioned is an unrealizable oracle | **Reinterpreted**: deployable for historical pairs; resolution-informed upper bound | data-flow section | R1-M5, R2-2 |
+| Conditioned is an unrealizable oracle | **Reinterpreted**: retrospective and deployable for historical pairs; precomputed votes can serve a new ticket | data-flow section | R1-M5, R2-2 |
 | Gate recovers ceiling; EV beats sign | **Reduced**: oracle bound and blind-only table; EV not re-estimated | decision headroom | R1-M9, R2-11/12 |
 | Expert confirms harm | **Not supported** | human study | R1-M8, R2-1 |
 | Expert confirms benefit | **Not supported**; length-driven on familiar | human study | R1-M8, R2-16 |

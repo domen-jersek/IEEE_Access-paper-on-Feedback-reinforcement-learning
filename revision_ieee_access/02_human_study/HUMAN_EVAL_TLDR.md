@@ -61,7 +61,7 @@ main number below; the lenient version also counts *partially correct*.
 
 1. **On new procedures there is no difference.** Both intervals include zero. The
    expert does not confirm that feedback helps, and does not confirm that it harms.
-2. **The familiar-procedure gain is a length effect.** The feedback replies in that
+2. **The familiar-procedure gain tracks a length difference.** The feedback replies in that
    group were 173 characters longer on average, and the expert's preference tracked
    length (correlation +0.63). Among pairs whose lengths differ by at most 100
    characters, the difference is **exactly zero**. The expert was not instructed to

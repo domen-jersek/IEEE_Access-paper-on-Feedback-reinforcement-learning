@@ -114,9 +114,12 @@ Each protocol scores 878 training queries $\times$ 200 candidates $=$ 175,600
 pairs at temperature 0 with a pinned model and run date. Each training query is
 judged against 200 candidates, twice the evaluation pool, so that narrow scopes
 retain enough documented evidence. The judge is the \texttt{gpt-5.6-luna} model at
-temperature 0; the system prompt hash is \texttt{524098066b407de3}; the judging
-cache dates are 12--13 September 2026. The same model is used for both protocols,
-so the manipulation is what the judge sees, not which model judges.
+temperature 0, with protocol-specific templates (version \texttt{v1}) whose
+template hashes are \texttt{1058c626093e0866} (conditioned) and
+\texttt{5e0b8fb01848aba8} (blind). The conditioned template contains the reference
+resolution; the blind template does not. The judging cache dates are 12--13
+September 2026. The same model is used for both protocols, so the manipulation is
+what the judge sees, not which model judges.
 
 The score distribution is zero-inflated and negative-heavy. On the allowed strict
 rows, the conditioned judge assigns 62.9\,\% negative, 12.1\,\% positive and
@@ -161,9 +164,11 @@ the frozen artifact hashes are dated and archived.
 The enterprise tickets are confidential and anonymized and cannot be released.
 Organizational approval was obtained for research use. The code, judge prompts,
 frozen scores, run manifests, aggregate tables and figure generators are released in
-the project repository; the ticket text, feedback pairs and generated answers remain
+the project repository at
+\url{https://github.com/domen-jersek/IEEE_Access-paper-on-Feedback-reinforcement-learning};
+the ticket text, feedback pairs and generated answers remain
 closed because they contain confidential enterprise text. The repository includes a
 license file: code is released under MIT and documentation and aggregate tables
 under CC BY 4.0. The expert study used anonymized tickets, stored ratings without
-ticket text in any external service, and reports only aggregates. Section~\ref{sec:repro}
+ticket text in any external service, and reports only aggregates. The Appendix
 states exactly what a third party can rerun.

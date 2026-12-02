@@ -45,9 +45,10 @@ All values below come from frozen artifacts. The public provenance record is in
    configuration across dense, BM25 and hybrid retrieval; a blinded expert
    assessment with length control.
 5. **Claims.** No calibrated gain is confirmed; the finalist still harms under blind
-   feedback on overlapping panels; the strict protocol contrast
-   is small and below its 80 % MDE; the retriever-strength conclusion is
-   withdrawn; the gate is risk control, not a gain mechanism.
+   feedback on overlapping panels; a pool-scaled variant reduces that harm but also
+   reduces the conditioned gain; the strict protocol contrast is small and below its
+   80 % MDE; the retriever-strength conclusion is withdrawn; the gate is risk
+   control, not a gain mechanism.
 
 ---
 
@@ -98,16 +99,23 @@ panel the same sequence is −0.0083, −0.0023, −0.0042, −0.0008, −0.0002
 −0.0052. The scope change costs about half of the apparent duplicate-panel gain;
 backoff does not recover it; nothing is positive on the strict panel.
 
-We state the scope of this evidence explicitly: the ablation is a dev selection
-experiment at retrieval level, and the generated panels confirm the frozen
-finalist (EB κ=2, intersection, absolute scaling) on all three data regimes. We
-did not generate answers for every ablation cell: the retrieval-level ablation is
-the controlled selection experiment, and the generated panels confirm the selected
-finalist. This scope is stated explicitly in Section 7.1.
+To close the gap between proxy and generated evidence, we also generated answers
+for four configurations (legacy Laplace, tuned Laplace, EB absolute and EB+pool),
+both protocols, on the familiar and strict panels. On the familiar panel the blind
+effects are −0.0491, −0.0229, −0.0444 and −0.0137; EB+pool and tuned Laplace reduce
+the blind harm relative to the finalist by +0.0307 [+0.0164, +0.0453] and +0.0215
+[+0.0110, +0.0321] on the same tickets. The reduction is a trade-off: on the strict
+panel the conditioned effects are +0.0093 for the finalist, +0.0053 for legacy,
+−0.0014 for tuned and +0.0014 for EB+pool, and the differences from the finalist for
+the latter two exclude zero. Every strict blind effect is within ±0.003 of zero.
+The finalist therefore gives the largest conditioned effect, while the pool-scaled
+variant gives the smallest familiar blind harm; no configuration achieves both.
+This is the configuration-dependent result, and we no longer claim that calibration
+removes harm in general.
 
-**Action.** Section 7.1 and Table 4 report the full one-factor ablation; the
-generated panel is labelled as confirmation of the finalist, not as a factorial
-generation study. The text no longer credits "calibration" for the joint change.
+**Action.** Section 7.1 and Table 4 report the full one-factor ablation; Table 5
+reports the generated check of the four main configurations. The text no longer
+credits "calibration" for the joint change and states the trade-off explicitly.
 
 ### R1-M3 — The legacy baseline is a strawman
 
@@ -166,8 +174,9 @@ reply-similarity baseline and clarify what is available at deployment.
 only historical resolutions; it is deployable for historical pairs and is not an
 unrealizable upper bound. At inference on a new ticket, no resolution exists yet, so
 only blind votes can be generated for that ticket; conditioned votes for the
-historical base can be precomputed. We now call it a *resolution-informed*
-judge and state this in the data-flow figure and in the limitations. We also
+historical base can be precomputed and used by a new ticket's lift. We now call it
+a *retrospective* judge and state this in the data-flow figure and in the
+limitations. We also
 added exact and BGE reply-similarity baselines on exactly the same allowed pairs,
 scopes and lift. On the random panel, reply similarity is at least as large as
 conditioned feedback (+0.0143 [0.0047, 0.0242] versus +0.0105 [0.0005, 0.0212]).
@@ -246,8 +255,10 @@ On the strict panel, blind harm disappears (−0.0444 → +0.0008, p=.86), the
 protocol contrast shrinks six-fold (+0.0549 → +0.0085, Holm p=.0322), and the
 conditioned effect is +0.0093 [0.0026, 0.0169] with a marginal rank test
 (p=.066), non-significant ROUGE-L, and a value below the MDE. We also correct
-the submitted "922 identical-reply tickets" statement: 922 tickets share a
-300-character reply opening; 238 share an identical full reply.
+the submitted "922 identical-reply tickets" statement. The 922 was a shared
+300-character reply-opening count, not a count of identical full replies: 238
+tickets share an identical full reply. The earlier "identical replies" wording was
+incorrect.
 
 **Action.** New Section 3 (structural groups, splits, allowed history), Table 2
 (overlap audit) and Table 3 (generated effects by regime); the strict panel is
@@ -283,7 +294,7 @@ items were rated equal, 32 both incorrect, and 2 cannot judge. With 2–7
 discordant pairs per arm, this is a validity check, not a confirmatory test; we
 do not claim that the expert confirms either harm or benefit.
 
-**Action.** New Section 8, Table 6 and Figure 5; the abstract and conclusion say
+**Action.** New Section 8, Table 7 and Figure 5; the abstract and conclusion say
 that the expert does not confirm a difference on new procedures and that the
 familiar-procedure preference is length-driven. Inter-rater agreement will be
 added when the second expert completes; the analysis reports percent agreement,
@@ -342,10 +353,11 @@ dates.
 
 **Response.** We agree and add the missing provenance. The generator and judge
 are both `openai/gpt-5.6-luna` at temperature 0; the judge differs only in the
-protocol prompt. The generation regime is `51fd9f4b37e900bb`, the system prompt
-hash is `524098066b407de3`, and the run dates are September 2026 for the
-submitted cache and November 2026 for the revision panels. The judge cache dates
-are 12–13 September 2026. The finalist uses κ=2 and absolute scaling; λ=1 in the
+protocol prompt. The generation regime is `51fd9f4b37e900bb`, the generator
+system-prompt hash is `524098066b407de3`, and the judge uses protocol-specific
+`v1` templates (template hashes in Section III-B). The run dates are September
+2026 for the submitted cache and November 2026 for the revision panels. The judge
+cache dates are 12–13 September 2026. The finalist uses κ=2 and absolute scaling; λ=1 in the
 pool-scaled ablation cells. π_s is the mean judge score of the scope over the
 allowed training rows, with a global fallback when a scope has no rows. The per-cell values and the scope counts are in the
 provenance table.
@@ -415,12 +427,12 @@ configuration.
 
 **Response.** We ran one matched configuration (EB κ=2, pool-relative scaling
 λ=1) across dense MiniLM, BM25 and hybrid RRF. The feedback gain is random
-+0.033, +0.064, +0.060 and strict +0.008, +0.009, +0.006. The earlier conclusion
-that stronger retrieval reduces the benefit is a scaling artefact: absolute lift
-units are cosine units and are not meaningful on BM25 scores. We withdraw the
-conclusion and report the matched table.
++0.033, +0.064, +0.060 and strict +0.008, +0.009, +0.006. The apparent dependence
+on retriever strength in the earlier comparison comes from the lift scale:
+absolute lift units are cosine units and are not meaningful on BM25 scores. We no
+longer draw the retriever-strength conclusion and report the matched table.
 
-**Action.** Section 7.2 and Table 5; the retriever-strength sentence is removed
+**Action.** Section 7.2 and Table 6; the retriever-strength sentence is removed
 from the introduction and conclusion.
 
 ### R1-m5 — Citations do not support sentences
@@ -469,7 +481,7 @@ the submitted manuscript and the revision. The disclosure paragraph is expanded.
 ### R1-m8 — Repetition across sections
 
 **Concern.** Near-identical numbers repeat across Sections V, VII, VIII and
-Tables 2, 4, 5; Section IX restates the abstract and Section X.
+Tables 2, 4, 6; Section IX restates the abstract and Section X.
 
 **Response.** We consolidated the numbers into the main tables and removed repeated
 sentences. Section 9 now reports only validation, not a re-listing of the main
@@ -540,7 +552,7 @@ both-incorrect are reported separately. On new procedures the expert sees no
 difference; on familiar procedures the apparent preference is length-driven.
 We do not claim confirmation of either automatic effect.
 
-**Action.** Section 8, Table 6, Figure 5; agreement added when E2 completes.
+**Action.** Section 8, Table 7, Figure 5; agreement added when E2 completes.
 
 ### R2-2 — Conditioned judge and evaluation reference depend on each other
 
@@ -671,7 +683,7 @@ is random +0.033 (dense), +0.064 (BM25), +0.060 (hybrid); strict +0.008, +0.009,
 +0.006. The earlier retriever-strength conclusion is withdrawn as a scaling
 artefact.
 
-**Action.** Section 7.2, Table 5 and Figure 3.
+**Action.** Section 7.2, Table 6 and Figure 3.
 
 ### R2-11 — Evaluate the blind scenario separately
 
@@ -683,7 +695,7 @@ pools them. The decision table is blind-only. The expected-value analysis that
 pooled protocols is removed from the main claims and moved to an exploratory
 appendix with the non-independence caveat.
 
-**Action.** Tables 3-6; Section 7.4.
+**Action.** Tables 3-7; Section 7.4.
 
 ### R2-12 — Substitutability of calibration and control
 
@@ -705,11 +717,15 @@ pool-relative scaling and backoff.
 **Response.** Same one-factor dev ablation as R1-M2. On duplicate: legacy
 +0.0370, tuned Laplace +0.0423, Laplace+pool +0.0273, EB absolute +0.0497,
 EB+pool +0.0238, EB+pool Team +0.0132, EB+pool Backoff +0.0217. On strict:
-−0.0083, −0.0023, −0.0042, −0.0008, −0.0002, −0.0002, −0.0052. The table
-separates prior, scale, scope and fallback; the text states that the generated
-panels confirm the finalist, not every cell.
+-0.0083, -0.0023, -0.0042, -0.0008, -0.0002, -0.0002, -0.0052. The table
+separates prior, scale, scope and fallback. We also generated answers for the four
+main configurations on both panels and protocols. On familiar data, EB+pool reduces
+the blind harm to −0.0137 and tuned Laplace to −0.0229, against −0.0444 for the
+finalist; on strict data the finalist keeps the largest conditioned effect
+(+0.0093 versus +0.0014 and −0.0014). No configuration removes the blind harm and
+preserves the conditioned gain at the same time.
 
-**Action.** Section 7.1 and Table 4.
+**Action.** Section 7.1, Table 4 and Table 5.
 
 ### R2-14 — Complete documentation for reproducibility
 
@@ -735,14 +751,14 @@ database preparation is a separate one-off cost and is reported separately. The
 calibrated lift adds no model call at inference; its cost is the offline
 feedback construction.
 
-**Action.** Section 9.3 and Table 7.
+**Action.** Section 9.3 and Table 8.
 
 ### R2-16 — Semantic similarity versus procedural correctness
 
 **Concern.** Discuss why higher similarity does not guarantee better support
 quality.
 
-**Response.** The expert study provides the direct evidence: on the familiar
+**Response.** The expert study provides independent evidence: on the familiar
 arm the expert prefers feedback (+0.147) while cosine penalises it (−0.088);
 Spearman −0.48, AUC 0.22. The expert's preference tracks length
 (+173 characters, Spearman +0.63, matched effect 0), so neither measure is a
@@ -758,8 +774,9 @@ to answer length; neither measures resolution success.
 present insignificant results without overestimating them.
 
 **Response.** New ~200-word abstract with that structure; no "for free", no
-"opposite sign" causal claim, no ceiling recovery. It states that the calibrated
-gain is not confirmed.
+"opposite sign" causal claim, no ceiling recovery. It states that the blind harm is
+overlap-driven, that the conditioned gain is small and unconfirmed, and that
+calibration is configuration-dependent.
 
 **Action.** New abstract.
 
@@ -810,6 +827,7 @@ law. No positive calibrated benefit is claimed.
 | Protocol contrasts | `.../tables/generated_protocol_contrast.csv` |
 | Holm and MDE | `.../tables/power_multiplicity.csv` |
 | Dev ablation | `.../tables/dev_ablation.csv` |
+| Generated ablation | `.../tables/generated_ablation.csv` and `.../tables/generated_ablation_contrast.csv` |
 | Matched retrievers | `.../tables/matched_retrievers.csv` |
 | Decision headroom | `.../tables/decision_headroom.csv` |
 | Cost | `.../tables/generation_cost.csv` |
@@ -821,13 +839,13 @@ law. No positive calibrated benefit is claimed.
 
 1. **Second expert E2.** The first expert is complete; the second is in progress.
    Add percent agreement, κ and the combined estimate when the ratings arrive.
-2. **Generated ablation.** The retrieval-level ablation and the generated
-   finalist are reported; the eight generated factor cells are optional and would
-   strengthen R1-M2 further. The manuscript states the current scope explicitly.
+2. **Generated ablation.** Complete. The generated grid covers legacy, tuned
+   Laplace, EB absolute and EB with pool scaling, both protocols, on the familiar
+   and strict panels; it is Table 5 and is discussed in Section VII.
 3. **Final title approval.** The working title is the one in the manuscript.
-4. **Compile with the IEEE Access class.** The local check used a standard LaTeX
-   class because the Formata fonts are not installed; the final compile should be
-   done in Overleaf or with the IEEE Access class and fonts.
+4. **Compile with the IEEE Access class.** The manuscript compiles locally with the
+   official IEEE Access class and fonts (16 pages); the Overleaf package is the
+   submission build.
 5. **DOI and volume.** The manuscript sets volume 14 and year 2026; the DOI remains
    a placeholder assigned by IEEE Access production.
 6. **Author photos and biographies.** The biography text is in place; the photos
