@@ -27,25 +27,20 @@ Conditioned & EB $\kappa=2$, pool & $+0.0055$ & $[+0.0029, +0.0078]$ & 1/5 \\
 \bottomrule
 \end{tabular}}
 
-\subsection{Two concrete cases}
-The running ticket illustrates the blind failure. Ticket R-377 (``Connect to Client
-SW'') mentions a product name shared by a network appliance and a locally installed
-application. The baseline ranks a network-access reply first: the words match, the
-procedure does not. Under blind feedback, the correct software candidate carries
-sparse evidence and is pinned near the negative cap, while the wrong but popular
-network candidate keeps a small penalty; the blind reranking leaves the wrong
-candidate on top and the generated reply keeps the network procedure
-($\Delta=-0.03$). Under conditioned feedback, the judge that knows the resolution
-votes for the software candidate, the lift promotes it, and the generated reply
-moves to the software procedure ($\Delta=+0.540$). The contrast is the mechanism in
-one instance, not a representative effect size.
+\subsection{Overlap--evidence sensitivity}
+The two-by-two decomposition is stable to the evidence threshold. For thresholds of
+5, 10, 15 and 20 intersection-scope votes, the no-match/high-evidence cell has mean
+changes of $-0.202$, $-0.292$, $-0.283$ and $-0.291$; every other cell lies between
+$-0.037$ and $+0.004$. The threshold of 10 used in Table~\ref{tab:decomposition} is
+close to the familiar-panel median of 11.9 votes; the sensitivity check varies it
+after the fact, so the decomposition is descriptive rather than pre-registered.
 
-A second case illustrates a calibrated-neutral outcome. Ticket R-1130 has one
-intersection-scope observation (0.8 positive, 0.2 negative). The calibrated lift is
-bounded, the top-1 candidate is unchanged, and the generated reply is identical to
-the baseline ($\Delta=0$). Calibration does not force a change when the evidence
-does not justify one; this is the intended behaviour, and it is why the calibrated
-distribution has a large mass at zero rather than a uniform positive shift.
+\subsection{A concrete case}
+Ticket R-1130 has one intersection-scope observation (0.0 positive, 1.0 negative).
+The calibrated lift is bounded, the top-1 candidate is unchanged, and the generated
+reply is identical to the baseline ($\Delta=0$). Calibration does not force a change
+when the evidence does not justify one; this is why the calibrated distribution has
+a large mass at zero rather than a uniform positive shift.
 
 \subsection{Reproduction and artifacts}
 \label{sec:repro}
@@ -71,8 +66,10 @@ documentation and aggregate tables; confidential data not released).
 ablation cells. $\pi_s$ is the mean judge score per scope over the allowed training
 rows, with a global fallback. All cells use top-5 context, a 100-candidate pool and
 the same allowed history. ``Dev-selected'' means the multiplier and cap were chosen
-on dev; the duplicate panel uses $m=0.60$, cap $=0.15$, and the prefix panel uses
-$m=1.00$, cap $=0.05$.\label{tab:provenance}}{
+on dev. For the generated check, tuned Laplace uses familiar conditioned $m=0.60$,
+cap $=0.15$; familiar blind $m=1.00$, cap $=0.05$; strict conditioned $m=1.00$,
+cap $=0.05$; and strict blind $m=0.40$, cap $=0.10$. The duplicate-panel proxy uses
+$m=0.60$, cap $=0.15$ for conditioned feedback.\label{tab:provenance}}{
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
 Configuration & Scope & Lift & $\kappa$ & $\lambda$ & Scale & $m$ / cap \\
@@ -90,10 +87,8 @@ Tuned Laplace         & Team$\cap$Class & Laplace & --- & --- & absolute & dev-s
 The Appendix also records the analyses that are not used for confirmation. The
 scope grid shows that broad pooling harms under both protocols while fine scopes
 help; the formula ordering places empirical Bayes above tanh, Laplace and Bayesian
-LCB offline; the expected-value analysis uses gradient boosting \cite{b23} and a
-Ridge linear control \cite{b24}, pools conditioned and blind rows, and is therefore
-exploratory; and the negative-results map records a semantic relevance
-filter, a learned scope blend, a hybrid-transfer failure under a different lift
+LCB offline; and the negative-results map records a semantic relevance filter, a
+learned scope blend, a hybrid-transfer failure under a different lift
 configuration, and sign-based multi-action selection. These results map the
 boundaries of the method and are reported with their mechanisms in the repository.
 This article does not use them to support the main claim.

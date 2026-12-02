@@ -1,12 +1,29 @@
 % ============================================================================
-\section{The Random-Split Baseline and Its Scope}
+\section{The Random-Split Baseline and Its Heterogeneity}
 \label{sec:baseline}
 
 The familiar panel is the random-split baseline. Table~\ref{tab:generated} reports
-its generated effects for the same frozen finalist used in the strict comparison:
-conditioned $+0.0105$, blind $-0.0444$ and reply similarity $+0.0143$. The blind
-harm is the largest effect. The conditioned gain is small, and the reply-similarity
-baseline is at least as large as the conditioned judge on this panel.
+its generated effects for the frozen finalist: conditioned $+0.0105$, blind
+$-0.0444$ and reply similarity $+0.0143$. The blind harm is the largest average
+effect, and the conditioned gain is small.
+
+The average hides where the harm occurs. Table~\ref{tab:decomposition} crosses two
+properties of each evaluation ticket: whether it has a structural procedure match
+in the training partition (a shared 300-character reply opening under the prefix
+rule), and whether its top-5 candidate pool carries dense feedback evidence (at
+least 10 intersection-scope votes on average, close to the familiar-panel median
+of 11.9). Blind feedback is near neutral in the matched cells and in the
+low-evidence no-match cell. The harm is concentrated in the 53 tickets that have
+no structural match and dense evidence: $-0.2918$ $[-0.3556,-0.2270]$. The same
+decomposition for conditioned feedback shows no such interaction; its four cells
+range from $-0.0038$ to $+0.0271$ and overlap with zero. Thresholds of 5, 15 and
+20 votes give the same ordering (Appendix~\ref{sec:appendix}).
+
+The pattern changes the interpretation of the random-split number. Blind harm is
+not a uniform property of the method. It appears when the signal has enough
+evidence to intervene and no structural anchor to keep the intervention on the
+right procedure. A ticket with a close historical match is protected; a ticket
+with dense evidence but no match is where the average loss comes from.
 
 A random split lets evaluation tickets share procedures or reply templates with
 training. A natural control is to remove evaluation tickets that share a procedure
@@ -20,11 +37,11 @@ identical full reply, 53.3\,\% share a reply opening, and 22.6\,\% are in the sa
 duplicate-union component as training. The random split is similar (14.8\,\%,
 58.3\,\%, 29.1\,\%).
 
-The legacy Laplace lift is not the finalist. It is isolated in
+The strict panel removes the overlap, but it also removes most of the feedback
+evidence and most of the interventions. Section~\ref{sec:regime} separates the
+two. The legacy Laplace lift is not the finalist; it is isolated in
 Section~\ref{sec:repair} as a contrast cell, not as the baseline of the data-regime
 comparison. The finalist still harms under blind feedback on the familiar and
 duplicate panels and becomes neutral on strict history. Calibration is therefore
 configuration-dependent, and the finalist is not a general harm-removal
-configuration. Section~\ref{sec:regime} asks what survives when the overlap is
-removed; Section~\ref{sec:repair} isolates the lift factors; Section~\ref{sec:expert}
-adds the expert check.
+configuration.

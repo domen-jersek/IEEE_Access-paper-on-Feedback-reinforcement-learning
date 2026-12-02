@@ -60,38 +60,43 @@ panels. We therefore describe the candidate repairs as configuration-dependent, 
 as a general harm removal.
 
 \subsection{Generated check}
-Table~\ref{tab:generated_ablation} repeats four configurations with generated
+Table~\ref{tab:generated_ablation} repeats six configurations with generated
 answers on the familiar and strict panels. The comparison is descriptive: the
 finalist was frozen before these runs, and no cell is used for selection or for a
 confirmatory claim.
 
 On the familiar panel every configuration harms under blind feedback, but the size
-depends on the configuration: from $-0.0491$ for the inherited legacy cell to
-$-0.0137$ for EB with pool-relative scaling. The finalist is not the safest blind
-configuration; its blind effect is $-0.0444$. Tuned Laplace and EB+pool reduce the
-blind harm by $+0.0215$ $[+0.0110,+0.0321]$ and $+0.0307$ $[+0.0164,+0.0453]$
-relative to the finalist on the same tickets. The reduction is a trade-off: on the
-strict panel, tuned Laplace and EB+pool have conditioned effects that are $0.0107$
-and $0.0079$ lower than the finalist, and both differences exclude zero. The finalist
-therefore gives the largest conditioned effect on strict history, while the
-pool-scaled variant gives the smallest blind harm on familiar history. No
-configuration achieves both. The share of tickets whose answer is unchanged rises
-from 12.3\,\% for the finalist to 24.6\,\% for EB+pool, so the reduction in harm is
-also a reduction in intervention size.
+depends on the configuration: from $-0.0535$ for Laplace with Backoff to $-0.0118$
+for EB with pool scaling at Team. The finalist is not the safest blind
+configuration; its blind effect is $-0.0444$. EB+pool at intersection and Team
+reduce the blind harm by $+0.0307$ $[+0.0164,+0.0453]$ and $+0.0326$
+$[+0.0190,+0.0463]$ relative to the finalist on the same tickets; tuned Laplace
+reduces it by $+0.0215$ $[+0.0110,+0.0321]$, while Backoff makes it worse
+($-0.0091$ $[-0.0182,-0.0002]$). The reduction is a trade-off: on the strict panel
+the conditioned effects of EB+pool intersection, EB+pool Team, tuned Laplace and
+Backoff are $0.0079$, $0.0104$, $0.0107$ and $0.0194$ lower than the finalist, and
+all four differences exclude zero. The finalist therefore gives the largest
+conditioned effect on strict history, while the pool-scaled variants give the
+smallest blind harm on familiar history. No configuration achieves both. The share
+of tickets whose answer is unchanged rises from 12.3\,\% for the finalist to
+24.6\,\% for EB+pool at intersection, so the reduction in harm is also a reduction
+in intervention size.
 
-On strict history every blind effect is within $\pm0.003$ of zero. The conditioned
-point estimate is largest for the finalist ($+0.0093$), smaller for legacy
-($+0.0053$), and near zero for tuned Laplace ($-0.0014$) and EB+pool ($+0.0014$). The
-generated grid therefore reproduces the finalist's conditioned advantage and shows
-that the choice of configuration changes which failure mode is reduced, not that any
-configuration removes both.
+On strict history every blind effect lies between $-0.0083$ and $+0.0057$. The
+conditioned point estimate is largest for the finalist ($+0.0093$), smaller for
+legacy ($+0.0053$), and near zero or negative for EB+pool intersection
+($+0.0014$), EB+pool Team ($-0.0011$), tuned Laplace ($-0.0014$) and Backoff
+($-0.0101$). The generated grid therefore reproduces the finalist's conditioned
+advantage and shows that the choice of configuration changes which failure mode is
+reduced, not that any configuration removes both.
 
-\Table[!btp](width=\textwidth){Generated-answer check of the four main
+\Table[!btp](width=\textwidth){Generated-answer check of the six main
 configurations on the familiar and strict panels. Entries are paired mean change
 in cosine [95\,\% ticket-level bootstrap CI] against the no-feedback
 baseline. The familiar panel has 398 tickets and the strict panel 427. The
 finalist was frozen before these runs; the other cells are descriptive and are
 not used for selection.\label{tab:generated_ablation}}{
+\scriptsize
 \begin{tabular}{@{}llrr@{}}
 \toprule
 Panel & Configuration & Conditioned & Blind \\
@@ -99,12 +104,16 @@ Panel & Configuration & Conditioned & Blind \\
 Familiar & Legacy Laplace         & $+0.0069$ $[-0.0052, +0.0188]$ & $-0.0491$ $[-0.0666, -0.0325]$ \\
 Familiar & Tuned Laplace          & $+0.0055$ $[-0.0063, +0.0174]$ & $-0.0229$ $[-0.0364, -0.0099]$ \\
 Familiar & EB absolute (finalist) & $+0.0105$ $[+0.0005, +0.0212]$ & $-0.0444$ $[-0.0606, -0.0285]$ \\
-Familiar & EB + pool              & $+0.0069$ $[-0.0023, +0.0165]$ & $-0.0137$ $[-0.0258, -0.0019]$ \\
+Familiar & EB + pool (intersection) & $+0.0069$ $[-0.0023, +0.0165]$ & $-0.0137$ $[-0.0258, -0.0019]$ \\
+Familiar & EB + pool (Team)       & $+0.0050$ $[-0.0043, +0.0150]$ & $-0.0118$ $[-0.0233, -0.0005]$ \\
+Familiar & Laplace + Backoff      & $+0.0081$ $[-0.0030, +0.0195]$ & $-0.0535$ $[-0.0712, -0.0367]$ \\
 \midrule
 Strict   & Legacy Laplace         & $+0.0053$ $[-0.0024, +0.0137]$ & $-0.0024$ $[-0.0089, +0.0042]$ \\
 Strict   & Tuned Laplace          & $-0.0014$ $[-0.0068, +0.0042]$ & $+0.0014$ $[-0.0046, +0.0079]$ \\
 Strict   & EB absolute (finalist) & $+0.0093$ $[+0.0026, +0.0169]$ & $+0.0008$ $[-0.0063, +0.0084]$ \\
-Strict   & EB + pool              & $+0.0014$ $[-0.0046, +0.0078]$ & $+0.0007$ $[-0.0046, +0.0063]$ \\
+Strict   & EB + pool (intersection) & $+0.0014$ $[-0.0046, +0.0078]$ & $+0.0007$ $[-0.0046, +0.0063]$ \\
+Strict   & EB + pool (Team)       & $-0.0011$ $[-0.0086, +0.0065]$ & $+0.0057$ $[-0.0022, +0.0137]$ \\
+Strict   & Laplace + Backoff      & $-0.0101$ $[-0.0210, +0.0013]$ & $-0.0083$ $[-0.0189, +0.0023]$ \\
 \bottomrule
 \end{tabular}}
 
@@ -181,22 +190,4 @@ legacy ramp; the positive cap is negligible in both protocols.}
 \label{fig:saturation}
 \end{figure*}
 
-\subsection{Control as risk control}
-The gate is not a source of gain. It pays when the uncalibrated prior concentrates
-harm and becomes mostly redundant once the prior is repaired. On the strict blind
-panel, always-on is $+0.0008$ and the hindsight upper bound is $+0.0190$, so the
-maximum headroom is 0.0182. On the familiar blind panel, always-on is $-0.0444$ and
-the hindsight bound is $+0.0258$, headroom 0.0701. A feasible gate can capture only a
-fraction of that headroom, and we do not claim that it recovers the ceiling. The
-gate was trained once on the familiar split with grouped cross-validation by ticket
-and applied without retraining. Its out-of-fold discrimination is modest, and the
-feature-family ablation attributes most of it to intervention shape rather than to
-semantic similarity. Full gate diagnostics and per-fold results are released with
-the aggregate tables. This is consistent with the mechanism: the gate predicts pool
-reshaping, not similarity.
 
-The exploratory expected-value analysis pooled conditioned and blind
-rows, which are two per ticket and not independent. We do not use that analysis for
-a main claim. It is reported in the Appendix as exploratory, with the
-non-independence caveat, and it is not used to compare a protocol a deployed system
-cannot run with one it can.

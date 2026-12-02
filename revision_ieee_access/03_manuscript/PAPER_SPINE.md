@@ -9,39 +9,38 @@ ablation, the final compile with the IEEE Access fonts, and author approval.
 
 Recommended:
 
-> **When Feedback Harms Are Borrowed: Procedure Overlap and the Limits of
-> Similarity-Based Evaluation in RAG for IT Support**
+> **When Blind Feedback Harms: Evidence Density, Procedure Overlap, and the Data
+> Boundary in RAG for IT Support**
 
 Shorter alternative:
 
-> **Borrowed Harm: How Procedure Overlap Inflates Feedback Reranking in RAG for IT
-> Support**
+> **Dense but Unanchored: When Blind Feedback Harms Retrieval-Augmented Ticket
+> Resolution**
 
 Why not “The Same Reranking, the Opposite Sign”: the submitted title promises a
-causal effect of the judge. The revision shows the blind harm is largely
-overlap-driven, while the conditioned gain is small and stable; the sign pattern is
-not confined to the legacy lift.
+causal effect of the judge. The revision shows blind harm is concentrated in
+no-match, evidence-dense tickets; the strict panel also removes most feedback
+evidence, so the panel contrast does not isolate overlap.
 
 ## Abstract (target, ~200 words)
 
 > Feedback from historical ticket–candidate pairs is widely used to rerank retrieval
 > candidates in retrieval-augmented generation for IT support. We show that the
-> measured effect depends strongly on whether evaluation tickets share procedures or
-> reply templates with the historical base. Using 1,595 enterprise tickets, we rebuild
-> the evaluation so that retrieval, feedback and priors use only the training
-> partition, and compare familiar-procedure, duplicate-removed and strict
-> procedure-disjoint regimes. On the familiar panel, the frozen finalist harms
-> generated replies under blind feedback (−0.044); on strict history, the harm
-> disappears (+0.001). The conditioned gain is small and stable across regimes
-> (+0.009 to +0.015), not a borrowed gain. A reply-similarity baseline is competitive
-> only where procedures overlap. The frozen finalist still harms under blind feedback
-> when overlap remains; calibration is configuration-dependent, and the finalist is
-> not a general harm-removal configuration. A blinded expert assessment of 105
-> tickets does not confirm a difference on new procedures; on familiar procedures the
-> apparent preference for feedback is consistent with answer length, and expert and
-> cosine metric disagree. The blind harm and the reply-similarity advantage are
-> therefore partly borrowed from procedure overlap; similarity to one recorded reply
-> is not procedural correctness.
+> blind, ticket-only version of this signal does not have a single effect: its harm
+> depends on structural overlap with the historical base and on feedback evidence
+> density. Using 1,595 enterprise tickets, we rebuild the evaluation so that
+> retrieval, feedback and priors use only the training partition, and compare
+> familiar, duplicate-removed and strict procedure-disjoint regimes. On the familiar
+> panel, blind harm (−0.044) is concentrated in tickets with no structural match and
+> dense evidence (−0.292); matched tickets are near neutral (−0.004). The strict
+> panel removes the harm (+0.001), but it also reduces mean intersection evidence
+> from 20.1 to 3.9 votes and leaves 52 % of answers unchanged, so it is not a clean
+> overlap control. Conditioned feedback is positive in all panels but imprecise; a
+> common-ticket contrast includes zero. A pool-scaled variant reduces blind harm but
+> also reduces the conditioned gain, so calibration is a trade-off. A blinded expert
+> assessment does not confirm a difference on new procedures; on familiar procedures
+> the apparent preference for feedback is consistent with answer length, and expert
+> and cosine metric disagree.
 
 ## Research questions
 
@@ -98,18 +97,20 @@ not confined to the legacy lift.
   panel, prefix panel; full-reply / prefix / title-subcategory / union overlap.
 - **Table 3 — generated effects.** Three regimes × three evidence sources, strict
   cosine effect with intervals; protocol contrast.
-- **Table 4 — controlled repair.** Dev ablation: legacy Laplace, tuned Laplace,
+- **Table 4 — overlap–evidence decomposition.** Blind harm on the familiar panel by
+  structural match and feedback evidence (2×2).
+- **Table 5 — controlled repair.** Dev ablation: legacy Laplace, tuned Laplace,
   Laplace + pool scaling, EB absolute, EB + pool scaling, scope and backoff.
-- **Table 5 — generated check.** Four configurations × two protocols × familiar and
+- **Table 6 — generated check.** Six configurations × two protocols × familiar and
   strict panels.
-- **Table 6 — matched retrievers.** One feedback configuration across dense, BM25
+- **Table 7 — matched retrievers.** One feedback configuration across dense, BM25
   and hybrid retrieval.
-- **Table 7 — expert evaluation.** Per arm: baseline/feedback strict correctness,
+- **Table 8 — expert evaluation.** Per arm: baseline/feedback strict correctness,
   interval, McNemar, discordant pairs; preferences; length-matched effect. Agreement
   column added when the second expert completes.
-- **Table 8 — cost.** Requests, wall-clock and amortized time per regime.
-- **Table 9 — seed robustness.** Strict-panel retrieval proxy across five splits.
-- **Table 10 — provenance.** Finalist and ablation configuration parameters.
+- **Table 9 — cost.** Requests, wall-clock and amortized time per regime.
+- **Table 10 — seed robustness.** Strict-panel retrieval proxy across five splits.
+- **Table 11 — provenance.** Finalist and ablation configuration parameters.
 - **Figure 1 — data regime.** Schematic of allowed history, candidates, feedback rows
   and priors.
 - **Figure 2 — generated effects.** Forest plot by regime and source.
@@ -121,21 +122,25 @@ not confined to the legacy lift.
 
 | Claim | Status | Evidence | Reviewer |
 |---|---|---|---|
-| Same reranking flips sign because of the judge | **Reinterpreted**: the blind harm is overlap-driven; the conditioned gain is small and stable | Table 3, generated ablation | R1-M1, R2-5 |
-| Legacy Laplace harms blind feedback | **Supported on overlapping data**, disappears on disjoint | generated effects | R1-M7 |
+| Same reranking flips sign because of the judge | **Reinterpreted**: blind harm is concentrated in no-match, evidence-dense tickets; strict panel also changes evidence density; conditioned gain imprecise | Table 3, Table 4 | R1-M1, R2-5 |
+| Legacy Laplace harms blind feedback | **Supported on the familiar average**, concentrated in no-match/high-evidence tickets; disappears on strict but evidence density also falls | generated effects, Table 4 | R1-M7 |
 | Finalist removes blind harm | **Not supported**: still harmful on familiar and duplicate; neutral on strict | generated effects, generated ablation | R1-M2, R2-13 |
-| EB+pool repairs blind harm | **Partially**: reduces familiar harm to −0.0137 but lowers strict conditioned effect to +0.0014 | generated ablation | R1-M2, R2-13 |
+| EB+pool repairs blind harm | **Partially**: reduces familiar harm to −0.0137 at intersection and −0.0118 at Team, but strict conditioned is +0.0014 or −0.0011 | generated ablation | R1-M2, R2-13 |
+| Backoff repairs blind harm | **Not supported**: familiar blind −0.0535 and strict conditioned −0.0101 | generated ablation | R1-M2, R2-13 |
 | Retriever strength reduces the gain | **Not supported** once lift configuration is fixed | matched retrievers | R1-m4, R2-10 |
 | 922 tickets in identical-reply groups | **Corrected**: 922 share an opening; 238 share a full reply | group audit | R1-M7, M5 |
 | Conditioned is an unrealizable oracle | **Reinterpreted**: retrospective and deployable for historical pairs; precomputed votes can serve a new ticket | data-flow section | R1-M5, R2-2 |
-| Gate recovers ceiling; EV beats sign | **Reduced**: oracle bound and blind-only table; EV not re-estimated | decision headroom | R1-M9, R2-11/12 |
+| Gate recovers ceiling; EV beats sign | **Removed**: no feasible-gate or pooled EV claim in the revision | — | R1-M9, R2-11/12 |
 | Expert confirms harm | **Not supported** | human study | R1-M8, R2-1 |
-| Expert confirms benefit | **Not supported**; length-driven on familiar | human study | R1-M8, R2-16 |
+| Expert confirms benefit | **Not supported**; length-consistent on familiar, suggestive only | human study | R1-M8, R2-16 |
 | Similarity to one reply measures correctness | **Rejected** | expert-vs-cosine divergence | R1-M8, R2-16 |
 
 ## Limitations to state
 
 - One corpus, one organisation, one language.
+- The strict panel confounds overlap with evidence density and intervention rate;
+  the 2×2 decomposition is descriptive, not a causal identification.
+- No external saturation replication.
 - One expert so far; second pending; no agreement yet.
 - 105 items, 35 per arm, changed pairs only; underpowered for small effects.
 - Procedural correctness, not ticket resolution.

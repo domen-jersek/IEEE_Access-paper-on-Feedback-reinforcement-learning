@@ -2,22 +2,23 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-The same reranking can look helpful or harmful depending on what the judge knows,
-but the larger determinant in our data is whether evaluation tickets share
-procedures or reply templates with the historical base. The blind harm is
-concentrated on overlapping panels and disappears on strict history; the conditioned
-gain is small and stable across regimes, not a borrowed gain. A reply-similarity
-baseline is competitive only where procedures overlap. The frozen finalist still
-harms under blind feedback when overlap remains; a pool-scaled variant reduces that
-harm but also reduces the conditioned gain, so calibration is configuration-dependent
-and the finalist is not a general harm-removal configuration. The expert assessment
-does not confirm harm or benefit on new
-procedures and shows that the familiar-procedure preference tracks reply length. We
-conclude that blind harms reported on overlapping splits are partly borrowed from
-procedure overlap, that calibration does not produce a confirmed gain, and that
-similarity to one recorded reply is not procedural correctness. The practical recipe
-is a set of hypotheses to test in other corpora, not a general law. The open
-questions are how the findings transfer to a second organization, to real user
-feedback, and to expert ratings from a larger and fully paired sample; the
-released artifacts and the frozen protocol make those replications directly
-comparable.
+Blind feedback does not have a single effect on ticket resolution. On a random
+split it harms generated replies on average, but the harm is concentrated in
+evaluation tickets that have no structural procedure match in the historical base
+and whose candidate pools carry dense feedback evidence; matched tickets are near
+neutral. The strict procedure-disjoint panel removes the harm, but it also removes
+most of the feedback evidence and most of the interventions, so the panel contrast
+cannot attribute the improvement to overlap alone. The conditioned effect is
+positive in every panel but small and imprecise; on the tickets shared by the
+familiar and strict panels the paired contrast includes zero. A pool-scaled variant
+reduces blind harm but also reduces the conditioned gain, so calibration is a
+trade-off rather than a general repair. The expert assessment does not confirm harm
+or benefit on new procedures and shows that the familiar-procedure preference
+tracks reply length. We conclude that random-split feedback results should report
+evidence density and intervention rate alongside structural overlap, that no tested
+configuration produces a gain that replicates across regimes, and that similarity
+to one recorded reply is not procedural correctness. The practical recipe is a set
+of hypotheses to test in other corpora, not a general law. The open questions are
+how the findings transfer to a second organization, to real user feedback, and to
+expert ratings from a larger and fully paired sample; the released artifacts and
+the frozen protocol make those replications directly comparable.

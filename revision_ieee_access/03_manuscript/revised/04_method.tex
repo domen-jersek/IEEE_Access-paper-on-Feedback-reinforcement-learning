@@ -13,9 +13,17 @@ size. We do not compare retriever strength under different lift configurations,
 because absolute lift units are not comparable across score geometries.
 
 \subsection{Lift}
-Let $\mathrm{pos}$ and $\mathrm{neg}$ be the number of positive and negative judge
-scores for candidate $c$ in scope $s$, and $n=\mathrm{pos}+\mathrm{neg}$. The
-legacy Laplace lift (the formula inherited from the original pipeline) is
+Let $s_i\in[0,1]$ be the judge score for candidate $c$ from training query $i$.
+The evidence in scope $s$ is
+\begin{equation}
+\mathrm{pos}=\sum_{i=1}^{n}s_i,\qquad
+\mathrm{neg}=n-\mathrm{pos},
+\label{eq:votes}
+\end{equation}
+so a neutral score contributes fractionally to both sides rather than being
+discarded. The base rate $\pi_s$ is the mean score over the allowed training rows
+in scope $s$, including neutral rows. The legacy Laplace lift (the formula
+inherited from the original pipeline) is
 \begin{equation}
 \begin{aligned}
 p &= \frac{\mathrm{pos}+\alpha}{n+\alpha+\beta},\\
@@ -55,6 +63,15 @@ $\{2,5,10,20,50\}$ and $\{0.25,0.5,1,2,4\}$, respectively; the per-cell values a
 in Table~\ref{tab:provenance}. The inherited legacy cell ($m=0.80$, $c=0.20$) is one
 cell in the same sweep, not a special default.
 
+\subsection{Reply-similarity baseline}
+The no-judge baseline replaces the judge score $s_i$ with the similarity of the two
+recorded replies. The exact variant is 1 when the normalized full replies are
+identical and 0 otherwise; the BGE variant is the cosine of the two reply embeddings
+under BAAI/bge-base-en-v1.5, clipped to $[0,1]$. The baseline uses exactly the same
+allowed (query, candidate) pairs, scopes and lift parameters as the conditioned
+finalist; only the evidence source changes. It therefore answers whether an LLM
+judge adds anything beyond matching the recorded reply to the candidate reply.
+
 \subsection{Scopes}
 The candidate lift is routed by the recorded resolving team and the reply-derived
 intent class. Global counts all training queries; Team restricts to the ticket's
@@ -65,20 +82,6 @@ finalist is Team$\cap$Class. The labels are held fixed across panels so that the
 manipulated factor is the data boundary. They are recorded outcomes, not
 predictions from the incoming ticket; results are therefore conditional on them,
 and Section~\ref{sec:discussion} states this limitation.
-
-\subsection{Control}
-The gate is a logistic model over four feature families: intervention shape (how
-many candidates the lift would promote, by how much, and the lift dispersion),
-baseline quality (top-1 and top-5 scores and margin), semantic evidence
-(query--candidate cosine statistics and score--lift correlations), and scope
-evidence (coverage and maximum lift per scope). It is trained with grouped
-cross-validation by ticket and frozen on dev. We report it as risk
-control, not as a source of gain. The hindsight bound applies feedback only when it
-helps on the observed outcome and therefore uses information no deployable policy
-has; it bounds the headroom, not the performance of a feasible gate. The gate was
-trained on the familiar split and applied without retraining; the strict panel
-supplies the always-on and hindsight-bound values, not a separately trained gate. The expected-value analysis is exploratory and is confined to the
-Appendix because its rows are two per ticket and are not independent.
 
 \subsection{Evaluation}
 The primary outcome is the per-ticket change in cosine between the generated first
@@ -91,10 +94,11 @@ ticket $t$,
 \end{equation}
 where $\text{ref}_t$ is the recorded reference reply. ROUGE-L \cite{b27} is
 reported as a secondary lexical metric. The expert assessment of
-Section~\ref{sec:expert} is the independent check of procedural correctness.
-Because the study sample contains changed pairs only, we report the conditional
-effect and the population effect, the latter as the changed share times the
-conditional effect; unchanged pairs have a difference of zero by construction.
+Section~\ref{sec:expert} is the independent check of procedural correctness. The
+automatic evaluation includes every ticket in the panel; unchanged answers
+contribute a difference of zero. The expert study samples changed pairs only, so
+Section~\ref{sec:expert} reports its conditional effect and the implied population
+effect.
 
 The automatic metric compares a generated reply with one recorded reply. It
 rewards similarity, not resolution success, and a ticket may admit several valid

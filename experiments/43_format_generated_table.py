@@ -19,7 +19,9 @@ LABELS = {
     "legacy": "Legacy Laplace",
     "tuned": "Tuned Laplace",
     "eb_absolute": "EB absolute (finalist)",
-    "eb_pool": "EB + pool",
+    "eb_pool": "EB + pool (intersection)",
+    "eb_pool_team": "EB + pool (Team)",
+    "lap_backoff": "Laplace + Backoff",
 }
 PANELS = {"legacy_random": "Familiar", "disjoint_prefix": "Strict"}
 
@@ -37,7 +39,7 @@ def main() -> int:
         raise FileNotFoundError("No generated ablation summary yet")
     frame = pd.read_csv(files[-1])
     print(f"% source: {files[-1]}")
-    print(r"\Table[!btp](width=\textwidth){Generated-answer check of the four main")
+    print(r"\Table[!btp](width=\textwidth){Generated-answer check of the six main")
     print(r"configurations on the familiar and strict panels. Entries are paired mean")
     print(r"change in cosine [95\,\% ticket-level bootstrap CI] against the no-feedback")
     print(r"baseline. The familiar panel has 398 tickets and the strict panel 427. The")
@@ -52,7 +54,8 @@ def main() -> int:
         if not first:
             print(r"\midrule")
         first = False
-        for config in ("legacy", "tuned", "eb_absolute", "eb_pool"):
+        for config in ("legacy", "tuned", "eb_absolute", "eb_pool",
+                       "eb_pool_team", "lap_backoff"):
             rows = frame[(frame.panel == panel) & (frame.config == config)]
             values = {row.source: row for _, row in rows.iterrows()}
             if not {"conditioned", "blind"} <= set(values):

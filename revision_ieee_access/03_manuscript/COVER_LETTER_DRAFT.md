@@ -3,8 +3,8 @@
 **Manuscript:** Access-2026-52910
 **Title (submitted):** The Same Reranking, the Opposite Sign: When Feedback Helps
 Retrieval-Augmented Generation for IT Support and When It Harms
-**Title (revised):** When Feedback Harms Are Borrowed: Procedure Overlap and
-the Limits of Similarity-Based Evaluation in RAG for IT Support
+**Title (revised):** When Blind Feedback Harms: Evidence Density, Procedure Overlap,
+and the Data Boundary in RAG for IT Support
 **Journal:** IEEE Access
 **Date:** [date]
 
@@ -33,14 +33,22 @@ statistics, feedback rows and scope priors to the training partition. The
 submitted "procedure-disjoint" split shares an identical reply for 12.8 % and a
 reply opening for 53.3 % of its evaluation tickets with training; the new strict
 panel shares neither. Under that control, blind harm disappears, the conditioned
-effect is small and metric-dependent, and a reply-similarity baseline that uses no LLM judge is
-competitive only where procedure overlap remains.
+effect is small and metric-dependent, and a reply-similarity baseline that uses no
+LLM judge is competitive only where procedure overlap remains.
 
-We also add the controlled one-factor ablation, a generated-answer check of the
-four main configurations on both protocols and both panels, the tuned Laplace
-baseline, the matched feedback configuration across dense, BM25 and hybrid
-retrieval, an independent BGE rescoring, direct protocol contrasts with
-Holm correction and minimum detectable effects, and a blinded expert assessment of
+The revision also decomposes the blind harm rather than reporting only its average.
+On the familiar panel the harm is concentrated in tickets without a structural
+match in training and with dense feedback evidence; matched tickets are near
+neutral. The strict panel removes that subset, but it also reduces the mean
+feedback evidence from 20.1 to 3.9 votes and leaves 51.8 % of answers unchanged
+against 12.3 %. The panel contrast therefore cannot attribute the improvement to
+overlap alone, and the paper states this confound explicitly.
+
+We also add the controlled one-factor ablation, a generated-answer check of the six
+main configurations on both protocols and both panels, the tuned Laplace baseline,
+the matched feedback configuration across dense, BM25 and hybrid retrieval, an
+independent BGE rescoring, paired common-ticket protocol contrasts with Holm
+correction and minimum detectable effects, and a blinded expert assessment of
 procedural correctness on 105 changed pairs. The
 expert study is reported as a validity check, not as confirmation: on new
 procedures it does not confirm a difference; on familiar procedures the apparent preference
@@ -48,10 +56,13 @@ for feedback is consistent with answer length, and expert and cosine judgement
 diverge. One expert has completed the sample; the second is in progress, and inter-rater
 agreement will be added before publication.
 
-The revised claims are narrower and, we believe, more useful. Procedure overlap
-accounts for the blind harm and the reply-similarity advantage on random splits;
-calibration is configuration-dependent and does not produce a confirmed benefit;
-and similarity to one recorded reply is not procedural correctness. The practical recipe is presented as a set of hypotheses
+The revised claims are narrower and, we believe, more useful. Blind harm is
+concentrated in tickets without a structural anchor and with dense evidence; the
+strict panel removes the harm but also most of the evidence and most of the
+interventions, so it is not a clean overlap control. No configuration produces a
+gain that replicates across regimes; calibration is a trade-off rather than a
+general repair; and similarity to one recorded reply is not procedural correctness.
+The practical recipe is presented as a set of hypotheses
 to test on other corpora, not as a general law. We state the limits of the single
 enterprise corpus, the simulated feedback, the reference-based metric and the
 expert sample explicitly.

@@ -34,6 +34,8 @@ CONFIGS = {
     "tuned": "tuned_eval",
     "eb_absolute": None,
     "eb_pool": "ebpool_eval",
+    "eb_pool_team": "ebpool_team_eval",
+    "lap_backoff": "lap_backoff_eval",
 }
 SOURCES = ("conditioned", "blind")
 

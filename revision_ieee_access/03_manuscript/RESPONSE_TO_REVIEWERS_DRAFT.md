@@ -3,8 +3,8 @@
 **Manuscript:** Access-2026-52910
 **Submitted title:** The Same Reranking, the Opposite Sign: When Feedback Helps
 Retrieval-Augmented Generation for IT Support and When It Harms
-**Proposed revised title:** When Feedback Harms Are Borrowed: Procedure Overlap and
-the Limits of Similarity-Based Evaluation in RAG for IT Support
+**Proposed revised title:** When Blind Feedback Harms: Evidence Density, Procedure
+Overlap, and the Data Boundary in RAG for IT Support
 **Date:** [date of resubmission]
 
 **Status:** working draft. It follows the IEEE Access three-part template:
@@ -17,9 +17,8 @@ We thank both reviewers for a detailed and technically engaged reading. The
 revision is a restructure rather than a patch. The main change is that the data
 regime becomes the experimental variable: the submitted "procedure-disjoint"
 split is shown not to be procedure-disjoint, and the headline reversal is
-re-evaluated on history-only panels with group-aware splits. The finalist is
-reported as still harmful under blind feedback on overlapping panels and neutral on
-strict history; calibration is configuration-dependent, not a general repair. We also add the
+re-evaluated on history-only panels with group-aware splits. The blind harm is decomposed by structural overlap and evidence density; the strict
+panel is shown to change both factors, and calibration is reported as a trade-off. We also add the
 controlled ablation, the reply-similarity baseline, the matched-retriever
 comparison, the statistical sensitivity analysis, and a blinded expert
 assessment of procedural correctness.
@@ -44,11 +43,13 @@ All values below come from frozen artifacts. The public provenance record is in
 4. **Measurement.** A free reply-similarity baseline; a matched feedback
    configuration across dense, BM25 and hybrid retrieval; a blinded expert
    assessment with length control.
-5. **Claims.** No calibrated gain is confirmed; the finalist still harms under blind
-   feedback on overlapping panels; a pool-scaled variant reduces that harm but also
-   reduces the conditioned gain; the strict protocol contrast is small and below its
-   80 % MDE; the retriever-strength conclusion is withdrawn; the gate is risk
-   control, not a gain mechanism.
+5. **Claims.** Blind harm is concentrated in tickets without a structural match and
+   with dense feedback evidence; the strict panel also reduces evidence density and
+   the intervention rate, so it is not a clean overlap control. No configuration
+   produces a gain that replicates across regimes. A pool-scaled variant reduces
+   blind harm but also reduces the conditioned gain. The retriever-strength
+   conclusion is withdrawn, and the gate and expected-value analyses are removed
+   from the revision.
 
 ---
 
@@ -62,25 +63,26 @@ calibration, blind is +0.002 (p=.86) and conditioned is also null. The accurate
 summary is that an uncalibrated popularity lift helps under one judge and hurts
 under another, while a calibrated lift does nothing under either.
 
-**Response.** We agree. The submitted framing attributes to the judge a
-difference that belongs mostly to procedure overlap. The revision keeps the
-random-split reversal as a documented result for the frozen finalist, but no
-longer presents it as the paper's causal claim. The new question is whether the
-effect survives when evaluation tickets do not share a procedure or reply
-template with the historical base. On the strict panel, blind harm disappears
-(+0.0008, p=.86), the conditioned effect is small (+0.0093), its cosine interval
-excludes zero but the rank test is marginal (p=.066), ROUGE-L is not significant,
-and the effect is below the 80 % MDE (0.0103). The finalist still harms under
-blind feedback on the familiar and duplicate panels; on strict history, the harm
-disappears. We therefore no longer claim that calibration removes harm in
-general, and no calibrated gain is confirmed. The title, abstract, RQ1 and
-conclusion are rewritten around this result.
+**Response.** We agree, and the new analysis goes further than the submitted
+framing. On the familiar panel, blind harm is not uniform: it is concentrated in
+tickets without a structural match and with dense feedback evidence
+($-0.2918$ $[-0.3556,-0.2270]$, 53 tickets), while matched tickets are near neutral
+($-0.0037$ $[-0.0220,+0.0139]$). The strict panel removes the harm ($+0.0008$,
+p=.86), but it also reduces mean intersection evidence from 20.1 to 3.9 votes and
+raises the zero-evidence share from 7.1 % to 54.0 %. The panel contrast therefore
+cannot attribute the change to overlap alone. Conditioned feedback is positive in
+all panels (+0.0093 to +0.0149), but the common-ticket contrast is $-0.0188$
+$[-0.0440,+0.0054]$ and does not establish stability. Duplicate conditioned is
+significant and above its MDE; strict conditioned is not. We therefore claim no
+gain that replicates across regimes, not that no positive result exists. The title,
+abstract and conclusion are rewritten around the decomposition and the evidence
+confound.
 
-**Action.** New title (“When Feedback Harms Are Borrowed”) and abstract; new RQ1;
-Section 5 documents the random-split baseline and its scope; Section 6 makes the
-strict panel primary; Section 10 states that no calibrated gain is claimed and
-that the finalist is not a general harm-removal configuration. The words "opposite sign" and
-"for free" are removed where they imply a causal or confirmed benefit.
+**Action.** New title (“When Blind Feedback Harms”), abstract and RQ1; Section 5
+reports the overlap--evidence decomposition; Section 6 reports evidence density,
+changed-only effects and paired common-ticket contrasts; Section 10 states the
+narrowed claims. The words "opposite sign", "for free" and "stable gain" are
+removed where they imply a causal or confirmed benefit.
 
 ### R1-M2 — The repair is not a controlled comparison
 
@@ -99,22 +101,23 @@ panel the same sequence is −0.0083, −0.0023, −0.0042, −0.0008, −0.0002
 −0.0052. The scope change costs about half of the apparent duplicate-panel gain;
 backoff does not recover it; nothing is positive on the strict panel.
 
-To close the gap between proxy and generated evidence, we also generated answers
-for four configurations (legacy Laplace, tuned Laplace, EB absolute and EB+pool),
-both protocols, on the familiar and strict panels. On the familiar panel the blind
-effects are −0.0491, −0.0229, −0.0444 and −0.0137; EB+pool and tuned Laplace reduce
-the blind harm relative to the finalist by +0.0307 [+0.0164, +0.0453] and +0.0215
-[+0.0110, +0.0321] on the same tickets. The reduction is a trade-off: on the strict
-panel the conditioned effects are +0.0093 for the finalist, +0.0053 for legacy,
-−0.0014 for tuned and +0.0014 for EB+pool, and the differences from the finalist for
-the latter two exclude zero. Every strict blind effect is within ±0.003 of zero.
-The finalist therefore gives the largest conditioned effect, while the pool-scaled
-variant gives the smallest familiar blind harm; no configuration achieves both.
-This is the configuration-dependent result, and we no longer claim that calibration
-removes harm in general.
+To close the gap between proxy and generated evidence, we generated answers for
+six configurations (legacy Laplace, tuned Laplace, EB absolute, EB+pool at
+Team∩Class, EB+pool at Team, and Laplace at Backoff), both protocols, on the
+familiar and strict panels. On the familiar panel the blind effects are −0.0491,
+−0.0229, −0.0444, −0.0137, −0.0118 and −0.0535. EB+pool at both scopes and tuned
+Laplace reduce the blind harm relative to the finalist; Backoff does not. The
+reduction is a trade-off: on the strict panel the conditioned effects are +0.0093
+for the finalist, +0.0053 for legacy, +0.0014 for EB+pool at intersection, −0.0011
+for EB+pool at Team and −0.0014 for tuned Laplace; Backoff is −0.0101. Every strict
+blind effect lies between −0.0083 and +0.0057. The finalist therefore
+gives the largest conditioned effect, while the pool-scaled variants give the
+smallest familiar blind harm; no configuration achieves both. This is the
+configuration-dependent result, and we no longer claim that calibration removes
+harm in general.
 
-**Action.** Section 7.1 and Table 4 report the full one-factor ablation; Table 5
-reports the generated check of the four main configurations. The text no longer
+**Action.** Section 7.1 and Table 5 report the full one-factor ablation; Table 6
+reports the generated check of the main configurations. The text no longer
 credits "calibration" for the joint change and states the trade-off explicitly.
 
 ### R1-M3 — The legacy baseline is a strawman
@@ -135,7 +138,7 @@ and the prior alone is not. The legacy cell is now described as the inherited
 configuration of the submitted study, not as "standard practice"; the sentence
 and the missing citation are removed.
 
-**Action.** Section 7.1 and Table 4 report the sweep, the published cell's rank, and the
+**Action.** Section 7.1 and Table 5 report the sweep, the published cell's rank, and the
 tuned baseline; Section 4.2 removes "standard"; the abstract no longer implies
 that the legacy cell represents common practice.
 
@@ -148,7 +151,8 @@ symmetric positive statement.
 
 **Response.** We agree; the original sentence confused the formula with the data
 distribution. The revised text separates three facts. (i) The lift is
-antisymmetric in (pos, neg), and the symmetry table is now in the paper. (ii)
+antisymmetric in (pos, neg), and the text states the positive-cap counterpart
+explicitly. (ii)
 The judge is strongly negative-heavy: conditioned scores are 62.9 % negative,
 12.1 % positive and 25.0 % neutral; blind scores are 57.3 %, 7.8 % and 34.9 %.
 (iii) At two votes, 13.2 % of conditioned candidates sit at the negative cap and
@@ -158,7 +162,7 @@ The asymmetry is therefore a property of the evidence distribution interacting
 with the ramp, not of the prior alone.
 
 **Action.** Section 4.2 rewrites both equations with the clamp explicit and adds
-the symmetry table; the abstract says that two negative votes reach the cap
+the antisymmetry in the text; the abstract says that two negative votes reach the cap
 *and* that two positive votes do the same, while the data supply far more
 negatives.
 
@@ -172,11 +176,11 @@ reply-similarity baseline and clarify what is available at deployment.
 
 **Response.** We agree with the data-flow correction. The conditioned judge uses
 only historical resolutions; it is deployable for historical pairs and is not an
-unrealizable upper bound. At inference on a new ticket, no resolution exists yet, so
-only blind votes can be generated for that ticket; conditioned votes for the
-historical base can be precomputed and used by a new ticket's lift. We now call it
-a *retrospective* judge and state this in the data-flow figure and in the
-limitations. We also
+unrealizable upper bound. At inference on a new ticket, both protocols use
+precomputed votes on historical pairs; the conditioned judge also saw the historical
+query's resolution, the blind judge did not. No resolution-aware vote about the new
+ticket itself exists. We now call it a *retrospective* judge and state this in the
+data-flow figure and in the limitations. We also
 added exact and BGE reply-similarity baselines on exactly the same allowed pairs,
 scopes and lift. On the random panel, reply similarity is at least as large as
 conditioned feedback (+0.0143 [0.0047, 0.0242] versus +0.0105 [0.0005, 0.0212]).
@@ -223,8 +227,9 @@ prospectively pre-specified. The original study was not registered. The revision
 has a dated protocol (`PROTOCOL.md`) and frozen artifacts, but the eval split had
 already been used; the new analyses are revision-stage, not preregistered.
 
-**Action.** Section 9.2 and Table 3 report mean and median intervals, the share of
-unchanged tickets, direct contrasts, Holm-adjusted p-values and MDEs. Section 3
+**Action.** Section 9.2 and Table 3 report mean intervals and changed-only effects;
+median intervals are reported in the text, with the share of unchanged tickets,
+direct contrasts, Holm-adjusted p-values and MDEs. Section 3
 adds the provenance and pre-specification statement, including what cannot be
 verified retrospectively.
 
@@ -254,16 +259,29 @@ one.
 On the strict panel, blind harm disappears (−0.0444 → +0.0008, p=.86), the
 protocol contrast shrinks six-fold (+0.0549 → +0.0085, Holm p=.0322), and the
 conditioned effect is +0.0093 [0.0026, 0.0169] with a marginal rank test
-(p=.066), non-significant ROUGE-L, and a value below the MDE. We also correct
-the submitted "922 identical-reply tickets" statement. The 922 was a shared
-300-character reply-opening count, not a count of identical full replies: 238
-tickets share an identical full reply. The earlier "identical replies" wording was
-incorrect.
+(p=.066), non-significant ROUGE-L, and a value below the MDE.
+
+We also tested whether the panel contrast isolates overlap. It does not. Within
+the familiar panel, blind harm is concentrated in tickets without a structural
+match and with dense feedback evidence (−0.2918 [−0.3556, −0.2270]); matched
+tickets are near neutral (−0.0037 [−0.0220, +0.0139]). The strict panel removes
+that subset, but it also reduces mean intersection evidence from 20.1 to 3.9 votes,
+raises the zero-evidence share from 7.1 % to 54.0 %, and leaves 51.8 % of answers
+unchanged against 12.3 % on familiar. The strict panel is therefore the primary
+generalization test, but it is not a clean manipulation of overlap; we report the
+confound rather than attributing the change to overlap alone.
+
+We also correct the submitted "922 identical-reply tickets" statement. The 922 was
+a shared 300-character reply-opening count, not a count of identical full replies:
+238 tickets share an identical full reply. The earlier "identical replies" wording
+was incorrect.
 
 **Action.** New Section 3 (structural groups, splits, allowed history), Table 2
-(overlap audit) and Table 3 (generated effects by regime); the strict panel is
-the primary result; the earlier claim is corrected in the text and in the
-response to R1-M5.
+(overlap audit), Table 3 (generated effects by regime) and Table 4
+(overlap--evidence decomposition); Section 6 adds evidence density and
+changed-only effects. The strict panel remains the primary generalization test,
+but the text no longer treats it as a clean overlap control. The earlier 922 claim
+is corrected in the text and in the response to R1-M5.
 
 ### R1-M8 — Metric and judges are close to circular; add a human check
 
@@ -301,7 +319,7 @@ items were rated equal, 32 both incorrect, and 2 cannot judge. With 2–7
 discordant pairs per arm, this is a validity check, not a confirmatory test; we
 do not claim that the expert confirms either harm or benefit.
 
-**Action.** New Section 8, Table 7 and Figure 5; the abstract and conclusion say
+**Action.** New Section 8, Table 8 and Figure 5; the abstract and conclusion say
 that the expert does not confirm a difference on new procedures and that the
 familiar-procedure preference is length-driven. Inter-rater agreement will be
 added when the second expert completes; the analysis reports percent agreement,
@@ -315,23 +333,17 @@ The EV result is on 796 ticket-by-protocol rows, which are not independent, and
 pools conditioned and blind configurations. State whether the CI is clustered
 and why a deployed system would choose a protocol it cannot run.
 
-**Response.** We agree on all three points. The bookkeeping identity is removed
-from the main text; the control analysis is reduced to the hindsight bound. The
-gate is no longer presented as a general gain mechanism: it is
-risk control that pays only where the uncalibrated prior concentrates harm. On
-the strict blind panel, always-on is +0.0008 and the hindsight upper bound is
-+0.0190, so the maximum headroom is 0.0182; on the random blind panel,
-always-on is -0.0444 and the hindsight bound is +0.0258, headroom 0.0701. We do not
-claim that a feasible gate recovers the ceiling. The expected-value analysis is
-removed from the main claims and moved to an exploratory appendix; the text
-states that its rows are two per ticket and not independent, so the old interval
-cannot be read as a clustered CI. We do not compare a deployable protocol with
-one that cannot be run; the blind-only numbers are reported separately.
+**Response.** We agree on all three points and have removed the gate and
+expected-value analyses from the revision rather than restating them with weaker
+claims. The bookkeeping identity, the learned-gate description and the pooled EV
+table are deleted. The revised paper does not evaluate a feasible gate, does not
+claim that calibration and control are substitutes, and does not compare a
+deployable protocol with one a deployed system cannot run. The remaining control
+discussion is limited to the statement that no feasible-gate claim is made.
 
-**Action.** Section 7.4 reports the hindsight bound and the blind-only numbers;
-Section 10 states the limits; the EV numbers are removed from the abstract and
-conclusion; the "exact decomposition law" and "calibration and control are
-substitutes" sentences are deleted.
+**Action.** The gate subsection and the EV paragraph are removed; Section 10 states
+that no feasible-gate claim is made; the gate and EV numbers are removed from the
+abstract, tables and conclusion.
 
 ### R1-M10 — Single-corpus generalisation
 
@@ -399,7 +411,7 @@ and λ over {0.25,0.5,1,2,4} on dev; the finalist is κ=2 with absolute scaling,
 and the pool-scaled cells use λ=1. Pool-relative scaling multiplies L by
 λ·SD(pool)/c.
 
-**Action.** Section 4.2, Eqs. (1)-(3); Table 4 lists the selected values and the
+**Action.** Section 4.2, Eqs. (1)-(3); Table 11 lists the selected values and the
 sweep grid.
 
 ### R1-m2 — Abstract too long and dense
@@ -439,7 +451,7 @@ on retriever strength in the earlier comparison comes from the lift scale:
 absolute lift units are cosine units and are not meaningful on BM25 scores. We no
 longer draw the retriever-strength conclusion and report the matched table.
 
-**Action.** Section 7.2 and Table 6; the retriever-strength sentence is removed
+**Action.** Section 7.2 and Table 7; the retriever-strength sentence is removed
 from the introduction and conclusion.
 
 ### R1-m5 — Citations do not support sentences
@@ -488,7 +500,7 @@ the submitted manuscript and the revision. The disclosure paragraph is expanded.
 ### R1-m8 — Repetition across sections
 
 **Concern.** Near-identical numbers repeat across Sections V, VII, VIII and
-Tables 2, 4, 6; Section IX restates the abstract and Section X.
+Tables 2, 5, 7 and 8; Section IX restates the abstract and Section X.
 
 **Response.** We consolidated the numbers into the main tables and removed repeated
 sentences. Section 9 now reports only validation, not a re-listing of the main
@@ -559,7 +571,7 @@ both-incorrect are reported separately. On new procedures the expert sees no
 difference; on familiar procedures the apparent preference is length-driven.
 We do not claim confirmation of either automatic effect.
 
-**Action.** Section 8, Table 7, Figure 5; agreement added when E2 completes.
+**Action.** Section 8, Table 8, Figure 5; agreement added when E2 completes.
 
 ### R2-2 — Conditioned judge and evaluation reference depend on each other
 
@@ -690,7 +702,7 @@ is random +0.033 (dense), +0.064 (BM25), +0.060 (hybrid); strict +0.008, +0.009,
 +0.006. The earlier retriever-strength conclusion is withdrawn as a scaling
 artefact.
 
-**Action.** Section 7.2, Table 6 and Figure 3.
+**Action.** Section 7.2, Table 7 and Figure 3.
 
 ### R2-11 — Evaluate the blind scenario separately
 
@@ -702,7 +714,7 @@ pools them. The decision table is blind-only. The expected-value analysis that
 pooled protocols is removed from the main claims and moved to an exploratory
 appendix with the non-independence caveat.
 
-**Action.** Tables 3-7; Section 7.4.
+**Action.** Tables 3-8; Section 7.4.
 
 ### R2-12 — Substitutability of calibration and control
 
@@ -725,14 +737,15 @@ pool-relative scaling and backoff.
 +0.0370, tuned Laplace +0.0423, Laplace+pool +0.0273, EB absolute +0.0497,
 EB+pool +0.0238, EB+pool Team +0.0132, EB+pool Backoff +0.0217. On strict:
 -0.0083, -0.0023, -0.0042, -0.0008, -0.0002, -0.0002, -0.0052. The table
-separates prior, scale, scope and fallback. We also generated answers for the four
-main configurations on both panels and protocols. On familiar data, EB+pool reduces
-the blind harm to −0.0137 and tuned Laplace to −0.0229, against −0.0444 for the
-finalist; on strict data the finalist keeps the largest conditioned effect
-(+0.0093 versus +0.0014 and −0.0014). No configuration removes the blind harm and
+separates prior, scale, scope and fallback. We also generated answers for six
+configurations on both panels and protocols. On familiar data, EB+pool reduces the
+blind harm to −0.0137 at intersection and −0.0118 at Team, and tuned Laplace to
+−0.0229, against −0.0444 for the finalist; on strict data the finalist keeps the
+largest conditioned effect (+0.0093 versus +0.0014, −0.0011 and −0.0014). Backoff
+does not repair the blind harm. No configuration removes the blind harm and
 preserves the conditioned gain at the same time.
 
-**Action.** Section 7.1, Table 4 and Table 5.
+**Action.** Section 7.1, Table 5 and Table 6.
 
 ### R2-14 — Complete documentation for reproducibility
 
@@ -758,7 +771,7 @@ database preparation is a separate one-off cost and is reported separately. The
 calibrated lift adds no model call at inference; its cost is the offline
 feedback construction.
 
-**Action.** Section 9.3 and Table 8.
+**Action.** Section 9.3 and Table 9.
 
 ### R2-16 — Semantic similarity versus procedural correctness
 
@@ -766,10 +779,12 @@ feedback construction.
 quality.
 
 **Response.** The expert study provides independent evidence: on the familiar
-arm the expert prefers feedback (+0.147) while cosine penalises it (−0.088);
-Spearman −0.48, AUC 0.22. The expert's preference tracks length
-(+173 characters, Spearman +0.63, matched effect 0), so neither measure is a
-clean criterion. The revision discusses what each captures: cosine measures
+arm the expert prefers feedback (+0.147) while cosine penalises it (-0.088);
+Spearman -0.48, AUC 0.22. The expert's preference tracks length
+(+173 characters, Spearman +0.63; zero in the 13 length-matched pairs), so neither
+measure is a clean criterion. The revision treats the length result as suggestive,
+not decisive: 13 matched pairs cannot separate verbosity from genuinely useful
+additional detail. It discusses what each measure captures: cosine measures
 similarity to one recorded reply; the expert measures procedure but is sensitive
 to answer length; neither measures resolution success.
 
@@ -780,10 +795,11 @@ to answer length; neither measures resolution success.
 **Concern.** State objective, methodology, main results and limitations;
 present insignificant results without overestimating them.
 
-**Response.** New ~200-word abstract with that structure; no "for free", no
-"opposite sign" causal claim, no ceiling recovery. It states that the blind harm is
-overlap-driven, that the conditioned gain is small and unconfirmed, and that
-calibration is configuration-dependent.
+**Response.** New ~230-word abstract with that structure; no "for free", no
+"opposite sign" causal claim, no ceiling recovery. It states that blind harm is
+concentrated in no-match, evidence-dense tickets; that the strict panel also
+reduces evidence density and the intervention rate; that the conditioned gain is
+positive but imprecise; and that calibration is a trade-off.
 
 **Action.** New abstract.
 
@@ -815,11 +831,13 @@ sample size and interval method.
 **Concern.** Reword the conclusions, especially the absence of a significant
 positive benefit of the calibrated method in the blind scenario.
 
-**Response.** The conclusion states: the blind harm is overlap-driven; the
-conditioned gain is small and stable; calibration is configuration-dependent and
-does not produce a confirmed gain; similarity to one recorded reply is not
-procedural correctness; the practical recipe is a set of hypotheses, not a general
-law. No positive calibrated benefit is claimed.
+**Response.** The conclusion states: blind harm is concentrated in tickets without
+a structural anchor and with dense evidence; the strict panel also reduces evidence
+density and the intervention rate, so it does not isolate overlap; the conditioned
+gain is positive but imprecise; no configuration produces a gain that replicates
+across regimes; calibration is a trade-off; and similarity to one recorded reply is
+not procedural correctness. The practical recipe is a set of hypotheses, not a
+general law. No positive calibrated benefit is claimed.
 
 **Action.** Section 11.
 
@@ -832,6 +850,9 @@ law. No positive calibrated benefit is claimed.
 | Split overlap audit | `revision_ieee_access/01_data_protocol/tables/r1m7_split_overlap.csv` |
 | Generated effects | `.../tables/generated_deltas.csv` |
 | Protocol contrasts | `.../tables/generated_protocol_contrast.csv` |
+| Overlap--evidence decomposition | `.../tables/overlap_evidence.csv` |
+| Evidence density and changed-only | `.../tables/evidence_density.csv` |
+| Paired common-ticket contrasts | `.../tables/paired_panel_contrasts.csv` |
 | Holm and MDE | `.../tables/power_multiplicity.csv` |
 | Dev ablation | `.../tables/dev_ablation.csv` |
 | Generated ablation | `.../tables/generated_ablation.csv` and `.../tables/generated_ablation_contrast.csv` |
@@ -849,7 +870,7 @@ law. No positive calibrated benefit is claimed.
    Add percent agreement, κ and the combined estimate when the ratings arrive.
 2. **Generated ablation.** Complete. The generated grid covers legacy, tuned
    Laplace, EB absolute and EB with pool scaling, both protocols, on the familiar
-   and strict panels; it is Table 5 and is discussed in Section VII.
+   and strict panels; it is Table 6 and is discussed in Section VII.
 3. **Final title approval.** The working title is the one in the manuscript.
 4. **Compile with the IEEE Access class.** The manuscript compiles locally with the
    official IEEE Access class and fonts (16 pages); the Overleaf package is the

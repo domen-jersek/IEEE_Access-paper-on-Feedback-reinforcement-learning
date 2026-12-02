@@ -43,12 +43,12 @@ judging in one decisive respect: the conditioned judge receives the historical
 resolution of the training query, which makes it a \emph{retrospective} judge: it
 scores a historical pair using known resolutions. It is deployable for historical
 pairs, because both tickets in the pair have known resolutions; the conditioned
-votes can be precomputed for the historical base. At inference on a new ticket, no
-resolution exists yet, so only live (blind) feedback can be generated for that
-ticket. The conditioned protocol is therefore a retrospective upper bound on what
-resolution-aware evidence can buy for historical pairs. A new ticket's lift can use
-the precomputed historical votes; what is unavailable is a resolution-aware vote
-about the new ticket itself. We therefore report both protocols side by side, state exactly
+votes can be precomputed for the historical base. At inference on a new ticket,
+both protocols use those precomputed historical votes; the difference is that the
+conditioned judge also saw the historical query's resolution. The conditioned
+protocol is therefore a retrospective upper bound on what resolution-aware evidence
+can buy for historical pairs. What is unavailable is a resolution-aware vote about
+the new ticket itself. We therefore report both protocols side by side, state exactly
 what each judge and metric sees, and add an expert assessment of the generated
 answers (Section~\ref{sec:expert}). Judge agreement is usually reported in
 aggregate; per-ticket agreement between an independent judge and the automatic
@@ -61,13 +61,14 @@ Converting scores into calibrated quantities is a classical problem
 estimates built from few observations \cite{b18,b19,b38,b39}. Decision theory
 prescribes abstention when expected utility is negative \cite{b20}; selective
 prediction operationalizes this for classifiers \cite{b21}, and cost-sensitive
-learning makes the trade-off explicit \cite{b22}. Our gate is a selective predictor
-over tickets. Bayesian smoothing with a Beta or Dirichlet prior is standard in
+learning makes the trade-off explicit \cite{b22}. Selective prediction is the natural
+frame for risk control, but we do not evaluate a feasible gate here. Bayesian
+smoothing with a Beta or Dirichlet prior is standard in
 language modelling and information retrieval \cite{b18,b19}; our empirical-Bayes
 lift is a direct application of that idea to a per-candidate rate estimated from
 very few votes. We do not claim the smoother as a methodological contribution; the
 contribution is the demonstration that calibration is configuration-dependent and
-does not create a confirmed gain once procedure overlap is controlled.
+does not create a gain that replicates across regimes.
 
 \subsection{Relationship to prior work}
 \label{sec:prior}
@@ -109,7 +110,7 @@ Reply-similarity baseline & No & No & Exact and BGE reply similarity \\
 Matched retrievers & No & No & One configuration; dense, BM25, hybrid \\
 Human evaluation & No & No & 105 blinded items; E1 complete, E2 pending \\
 Statistics & --- & Bootstrap CIs; no always-on significance & Pre-specified families, Holm, MDE, exact McNemar \\
-Main finding & Pipeline works & Conditioned feedback helps weak baselines; gates fail & Blind harm is overlap-driven; conditioned gain small and stable; expert and cosine diverge \\
+Main finding & Pipeline works & Conditioned feedback helps weak baselines; gates fail & Blind harm concentrated in no-match, evidence-dense tickets; panel contrast confounded by evidence density; calibration trade-off; expert and cosine diverge \\
 \bottomrule
 \end{tabularx}}
 
@@ -117,7 +118,10 @@ Main finding & Pipeline works & Conditioned feedback helps weak baselines; gates
 Across these literatures, the information available to the feedback source is
 rarely separated from the mechanism that converts evidence into scores, and the
 overlap between evaluation tickets and the historical base is rarely measured.
-This makes ``feedback helps'' and ``feedback hurts'' results hard to reconcile.
+A second confound is evidence density: a stricter data boundary can remove feedback
+rows and interventions, so a panel contrast may mix overlap with how often the
+signal acts. This makes ``feedback helps'' and ``feedback hurts'' results hard to
+reconcile.
 It is also rare to report where a control mechanism removes harm and where it
 merely removes no-ops. This paper separates the two axes experimentally and asks
 whether the gain survives a strict data boundary. A practical consequence,

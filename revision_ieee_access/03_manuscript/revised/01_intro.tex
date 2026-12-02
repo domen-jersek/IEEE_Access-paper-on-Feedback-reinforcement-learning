@@ -19,46 +19,66 @@ information as an experimental variable.
 
 A random-split evaluation of this pipeline reveals a striking pattern. The same
 fine-scope reranking improves generated first replies when the judge sees the
-historical resolution, and harms them when the judge sees only the ticket. That contrast is real, but it is not yet an answer to the question a
-deployment team faces. A random split lets evaluation tickets share a
-procedure, a reply template, or a near-duplicate with the historical base. A gain
-measured there may describe the data regime as much as the feedback method.
+historical resolution, and harms them when the judge sees only the ticket. The
+natural reading is that blind feedback is unsafe. We show that this average is a
+mixture. On 1,595 enterprise tickets, the harm is concentrated in evaluation
+tickets that have no structural procedure match in the historical base and whose
+candidate pools carry dense feedback evidence. Tickets with a structural match
+are near neutral. The average is therefore not a property of blind feedback
+alone; it is a property of the tickets on which the signal acts.
 
-This paper asks the prior question: \emph{does any of the gain survive when the
-evaluation ticket does not share a procedure or a reply template with the
-historical base?} To answer it, we rebuild the evaluation around three data
-regimes. In the \emph{familiar} regime the historical base may contain a ticket
-with the same procedure or reply template, as in a random split. In the
-\emph{duplicate} regime tickets with an identical normalized full reply or an
-identical title and subcategory are kept out of the evaluation side. In the
-\emph{strict} regime tickets that even share the first 300 reply characters are
-kept apart. Every regime uses a training-only candidate index, training-only BM25
-statistics, feedback rows with both endpoints in training, and priors estimated
-from exactly those rows. The strict panel is the primary control; the familiar
-panel reproduces the random-split setting.
+The paper asks two questions. First, does the effect survive when evaluation
+tickets do not share a procedure or a reply template with the historical base?
+Second, can the data boundary isolate procedure overlap from the amount of
+feedback evidence that reaches the candidate pool? To answer them, we rebuild the
+evaluation around three data regimes. In the \emph{familiar} regime the historical
+base may contain a ticket with the same procedure or reply template, as in a
+random split. In the \emph{duplicate} regime tickets with an identical normalized
+full reply or an identical title and subcategory are kept out of the evaluation
+side. In the \emph{strict} regime tickets that even share the first 300 reply
+characters are kept apart. Every regime uses a training-only candidate index,
+training-only BM25 statistics, feedback rows with both endpoints in training, and
+priors estimated from exactly those rows. The strict panel is the primary control;
+the familiar panel reproduces the random-split setting.
 
-The answer changes the reading of the random-split result. Under strict disjointness,
-blind feedback no longer harms: the familiar-panel effect of $-0.0444$ becomes
-$+0.0008$ (p=.86). The conditioned effect remains small ($+0.0093$), its cosine
-interval excludes zero but the rank test is marginal (p=.066), ROUGE-L is not
-significant, and the effect lies below the study's 80\,\% minimum detectable
-effect (0.0103). A reply-similarity baseline that uses no LLM judge matches
-the conditioned judge on the familiar panel ($+0.0143$ versus $+0.0105$) but not
-on the strict panel ($+0.0026$ versus $+0.0093$). The pattern is consistent with a
-simple explanation: the blind harm and the reply-similarity advantage are partly
-borrowed from procedures and reply templates that the evaluation ticket shares
-with history, while the conditioned gain is small and stable across regimes.
+Under strict disjointness, blind feedback no longer harms: the familiar-panel
+effect of $-0.0444$ becomes $+0.0008$ (p=.86). But the strict panel is not only an
+overlap manipulation. It reduces the mean intersection-scope evidence of the
+top-5 pool from 20.1 to 3.9 votes, raises the share of zero-evidence candidates
+from 7.1\,\% to 54.0\,\%, and leaves 51.8\,\% of answers unchanged against
+12.3\,\% on the familiar panel. The panel contrast therefore cannot attribute the
+disappearance to overlap alone. Within the familiar panel, the decomposition is
+sharper: blind feedback is neutral on tickets with a structural match
+($-0.0037$ $[-0.0220,+0.0139]$, high evidence) and severely harmful on tickets
+without a match and with dense evidence ($-0.2918$ $[-0.3556,-0.2270]$). Blind
+harm needs both the absence of a structural anchor and enough feedback evidence
+to intervene.
+
+The conditioned effect is positive in every regime ($+0.0093$ to $+0.0149$), but
+the overall effect is small and imprecise. On the 117 tickets shared by the
+familiar and strict panels, the paired difference is $-0.0188$
+$[-0.0440,+0.0054]$, so we do not claim that the conditioned gain is stable across
+regimes. Among tickets whose answer actually changes, the strict conditioned
+effect is $+0.0207$; the overall $+0.0093$ is diluted by the 55.0\,\% unchanged
+answers. A reply-similarity baseline that uses no LLM judge matches the
+conditioned judge on the familiar panel ($+0.0143$ versus $+0.0105$) but not on
+the strict panel ($+0.0026$ versus $+0.0093$); the paired strict difference is
+$+0.0067$ $[+0.0004,+0.0133]$ in favor of the judge.
 
 The frozen finalist is the empirical-Bayes configuration ($\kappa=2$,
 Team$\cap$Class, absolute scaling) used in Table~\ref{tab:generated} and in the
-expert study. It still harms under blind feedback when overlap remains; on strict
-history, the harm disappears. The finalist is not a general harm-removal configuration.
-Calibration is therefore configuration-dependent, and we do not claim that it
-removes harm in general.
+expert study. A generated grid shows that it is not a general harm-removal
+configuration. On familiar data, EB with pool scaling reduces the blind harm to
+$-0.0137$ and tuned Laplace to $-0.0229$, against $-0.0444$ for the finalist; on
+strict history the finalist keeps the largest conditioned effect ($+0.0093$
+versus $+0.0014$ and $-0.0014$). No configuration removes the blind harm and
+preserves the conditioned gain. The share of unchanged answers rises from
+12.3\,\% for the finalist to 24.6\,\% for EB+pool, so the reduction in harm is
+also a reduction in intervention size. Calibration is a dial, not a fix.
 
 A blinded expert assessment of 105 changed pairs completes the picture. On new
-procedures the expert does not confirm a difference between baseline and feedback (strict
-blind $-0.030$ $[-0.121,+0.061]$; strict conditioned $0.000$
+procedures the expert does not confirm a difference between baseline and feedback
+(strict blind $-0.030$ $[-0.121,+0.061]$; strict conditioned $0.000$
 $[-0.088,+0.088]$). On familiar procedures the expert prefers feedback by $+0.147$
 $[0.000,+0.294]$, but the feedback replies are 173 characters longer, the
 preference tracks length (Spearman $+0.63$), and the length-matched difference is
@@ -77,36 +97,39 @@ and a conservative prefix variant; assign whole groups to train, dev and eval; a
 restrict retrieval, BM25 statistics, feedback rows and scope priors to the same
 allowed history. A combined-hash split is shown not to be procedure-disjoint:
 12.8\,\% of its evaluation tickets share an identical full reply and 53.3\,\%
-share a 300-character reply opening with training. Five
-group-aware splits are generated for each rule.
-\item \textbf{The candidate repairs are decomposed.} A one-factor-at-a-time dev ablation varies
-the tuned Laplace baseline, empirical-Bayes centering, pool-relative scaling, scope
-and backoff under a matched selection budget. The inherited legacy cell ranks 23rd
-of 25 Laplace configurations on the strict panel. With one feedback configuration,
-the gain does not decrease across dense, BM25 and hybrid retrieval; the claim that
-stronger retrieval reduces the benefit is not supported once the lift configuration
-is held fixed.
-\item \textbf{The calibrated outcome is configuration-dependent.} The frozen
-finalist still harms under blind feedback on overlapping panels and becomes neutral
-on strict history. A generated grid shows that tuned Laplace and EB+pool reduce the
-blind harm on familiar data but also reduce the conditioned effect on strict data;
-no configuration removes both. The finalist is not a general harm-removal
-configuration, and no configuration produces a confirmed gain. A reply-similarity
-prior that uses no LLM judge is competitive only where procedure overlap remains.
+share a 300-character reply opening with training. Five group-aware splits are
+generated for each rule.
+\item \textbf{Blind harm is decomposed.} A two-by-two decomposition of the
+familiar panel crosses structural overlap with feedback evidence. The harm is
+concentrated in tickets without a structural match and with dense evidence; the
+matched and low-evidence cells are near neutral. The strict panel changes both
+factors at once, so we report the panel contrast and the within-panel
+decomposition side by side.
+\item \textbf{Calibration is a trade-off, not a repair.} A one-factor-at-a-time dev
+ablation varies the tuned Laplace baseline, empirical-Bayes centering,
+pool-relative scaling, scope and backoff under a matched selection budget. The
+inherited legacy cell ranks 23rd of 25 Laplace configurations on the strict panel.
+A generated grid over four configurations, both protocols and both panels shows
+that variants that reduce blind harm also reduce the conditioned effect. No
+configuration produces a gain that replicates across regimes. With one feedback
+configuration, the gain does not decrease across dense, BM25 and hybrid retrieval;
+the claim that stronger retrieval reduces the benefit is not supported once the
+lift configuration is held fixed.
 \item \textbf{An expert validity check separates procedure from similarity.} The
 blinded assessment does not confirm a difference on new procedures; on familiar
 procedures the apparent preference for feedback is consistent with answer length,
-and expert and cosine judgements diverge. This is suggestive evidence that the automatic metric and
-the human judgement capture different things, and that neither is a clean
-criterion.
+and expert and cosine judgements diverge. This is suggestive evidence that the
+automatic metric and the human judgement capture different things, and that
+neither is a clean criterion.
 \end{enumerate}
 
 This article re-uses the retrieval and generation pipeline of our prior
 conference work \cite{b31,b32} as a fixed component; the data-regime control, the
 split audit, the controlled repair, the reply-similarity baseline, the
-matched-retriever comparison, the statistical sensitivity analysis and the expert
-evaluation are new. No text, tables or figures from the conference papers are
-reused. Section~\ref{sec:related} positions the work and details the relationship;
+matched-retriever comparison, the statistical sensitivity analysis, the
+overlap--evidence decomposition and the expert evaluation are new. No text,
+tables or figures from the conference papers are reused.
+Section~\ref{sec:related} positions the work and details the relationship;
 Section~\ref{sec:data} defines the data regimes; Section~\ref{sec:method} the
 method; Sections~\ref{sec:baseline}--\ref{sec:validation} the results; and
 Sections~\ref{sec:discussion} and~\ref{sec:conclusion} the discussion and

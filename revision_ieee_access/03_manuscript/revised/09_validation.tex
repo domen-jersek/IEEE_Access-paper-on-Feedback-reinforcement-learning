@@ -21,14 +21,22 @@ confirmation. It does remove the concern that the sign is an artefact of using
 MiniLM for both retrieval and evaluation.
 
 Five group-aware splits were generated for each structural rule. On the strict
-panel the legacy Laplace blind proxy is negative and significant in 4 of 5 splits,
-while the calibrated blind proxy is significant in 0 of 5; the calibrated point
-estimate remains slightly negative ($-0.0030$ to $-0.0005$). For conditioned
-feedback, the legacy Laplace proxy is significant in 0 of 5 strict splits, while
-the calibrated lift has a small positive point estimate in 2 of 5. The generated
+panel the legacy Laplace blind proxy is negative and significant in 4 of 5 splits.
+The EB absolute blind proxy is significant in 1 of 5 (mean $-0.0030$), and EB+pool
+in 0 of 5 (mean $-0.0005$). For conditioned feedback, legacy Laplace is significant
+in 0 of 5; EB absolute is positive in all five (mean $+0.0088$, range $+0.0058$ to
+$+0.0105$) and significant in 2 of 5; EB+pool is positive in all five (mean
+$+0.0055$, range $+0.0029$ to $+0.0078$) and significant in 1 of 5. The generated
 panels use seed 42; the other seeds test the retrieval-level conclusion and are not
 a second set of generated answers. The direction of the blind result is stable
 across seeds; the conditioned result is small enough that seed variation matters.
+
+Median intervals are almost degenerate because most answers are unchanged. The
+median change [95\,\% CI] is $0.000$ $[0.000,0.000]$ for familiar conditioned,
+$-0.0001$ $[-0.0089,0.0000]$ for familiar blind, and $0.000$ $[0.000,0.000]$ for
+strict conditioned; the remaining cells are similarly concentrated at zero. We
+therefore use the mean bootstrap as the primary statistic and report the median to
+make the zero-inflation explicit, not as a test of the effect.
 
 \subsection{Power and multiplicity}
 The minimum detectable effect at 80\,\% power is 0.0103 for the strict conditioned
@@ -39,9 +47,11 @@ equivalence claim would require a pre-specified margin and a corresponding test;
 do not make one. Three families were fixed before adjustment (conditioned and blind
 across panels; reply similarity; protocol contrast) and Holm-corrected within
 family. The strict conditioned effect does not survive ($p=.1965$); the strict
-protocol contrast does ($p=.0322$) but lies below its MDE. The familiar blind harm
-survives ($p=.0009$), which is the one primary result that is both significant and
-above its MDE.
+protocol contrast does ($p=.0322$) but lies below its MDE. Two primary results are
+both Holm-significant and above their MDE: familiar blind harm ($p=.0009$) and
+duplicate conditioned gain ($p=.0106$). The latter does not replicate on strict
+history, where the conditioned effect is below its MDE. The conclusion is therefore
+that no gain replicates across regimes, not that no positive result exists.
 
 \subsection{Cost}
 Table~\ref{tab:cost} reports end-to-end generation cost from the frozen runs.

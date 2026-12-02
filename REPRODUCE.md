@@ -68,9 +68,10 @@ requires `OPENROUTER_API_KEY`. The submitted study used a different judge
 (`gpt-4o-mini`); do not pool the two regimes.
 
 The generated configuration ablation for R1-M2/R2-13 uses the eval panels and the
-tags `legacy_eval`, `tuned_eval` and `ebpool_eval`; the EB-absolute finalist is the
-untagged run. It covers four configurations, both protocols, and the familiar and
-strict panels. The exact commands and the dev-selected tuned parameters are in
+tags `legacy_eval`, `tuned_eval`, `ebpool_eval`, `ebpool_team_eval` and
+`lap_backoff_eval`; the EB-absolute finalist is the untagged run. It covers six
+configurations, both protocols, and the familiar and strict panels. The exact
+commands and the dev-selected tuned parameters are in
 `revision_ieee_access/03_manuscript/GENERATED_ABLATION_PLAN.md`.
 
 ### 4. Freeze before the human study
@@ -97,6 +98,7 @@ python experiments/37_flatten_submission.py
 python experiments/40_reorder_bibliography.py
 python experiments/38_generated_ablation.py --panels legacy_random disjoint_prefix
 python experiments/43_format_generated_table.py
+python experiments/45_overlap_evidence.py
 # independent answer metric (BGE cosine; CPU, no API calls):
 python experiments/42_rescore_secondary.py --panels familiar strict
 python experiments/41_secondary_metrics.py --panels familiar strict

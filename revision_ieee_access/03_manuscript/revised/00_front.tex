@@ -52,7 +52,7 @@
 \vol{14}
 \doi{10.1109/ACCESS.2026.XXXXXXX}
 
-\title{When Feedback Harms Are Borrowed: Procedure Overlap and the Limits of Similarity-Based Evaluation in RAG for IT Support}
+\title{When Blind Feedback Harms: Evidence Density, Procedure Overlap, and the Data Boundary in RAG for IT Support}
 \author{\uppercase{Domen Jer\v{s}ek}\authorrefmark{1},
 \uppercase{Bla\v{z} Ka\v{z}i\v{c}}\authorrefmark{1}, AND \uppercase{Klemen Kenda}\authorrefmark{1}}
 
@@ -69,35 +69,40 @@ language editing and for the simulated feedback scoring described in the paper; 
 frameworks, analyses, and interpretations remain the sole responsibility of the authors.}
 
 \markboth
-{D. Jer\v{s}ek \headeretal: When Feedback Harms Are Borrowed}
-{D. Jer\v{s}ek \headeretal: When Feedback Harms Are Borrowed}
+{D. Jer\v{s}ek \headeretal: When Blind Feedback Harms}
+{D. Jer\v{s}ek \headeretal: When Blind Feedback Harms}
 
 \corresp{Corresponding author: Domen Jer\v{s}ek (e-mail: domenjersek@gmail.com).}
 
 \begin{abstract}
 Feedback from historical ticket--candidate pairs is widely used to rerank retrieval
-candidates in retrieval-augmented generation for IT support. We show that the
-measured effect depends strongly on whether evaluation tickets share procedures or
-reply templates with the historical base. Using 1,595 enterprise tickets, we rebuild
-the evaluation so that retrieval, feedback and priors use only the training
-partition, and compare familiar-procedure, duplicate-removed and strict
-procedure-disjoint regimes. On the familiar panel, the frozen finalist harms
-generated replies under blind feedback ($-0.044$); on strict history, the harm
-disappears ($+0.001$). The conditioned gain is small and stable across regimes
-($+0.009$ to $+0.015$), not a borrowed gain. A reply-similarity baseline is
-competitive only where procedures overlap. A pool-scaled variant reduces the blind
-harm but also reduces the conditioned gain; the finalist is not a general
-harm-removal configuration.
-A blinded expert assessment of 105 tickets does not confirm a difference on new
+candidates in retrieval-augmented generation for IT support. We show that the blind,
+ticket-only version of this signal does not have a single effect: its harm depends
+on whether the evaluation ticket has a structural procedure match in the historical
+base and on how much feedback evidence reaches its candidate pool. Using 1,595
+enterprise tickets, we rebuild the evaluation so that retrieval, feedback and priors
+use only the training partition, and compare familiar, duplicate-removed and strict
+procedure-disjoint regimes. On the familiar panel, blind feedback harms generated
+replies on average ($-0.044$), but the harm is concentrated in tickets with no
+structural match and dense feedback evidence ($-0.292$); matched tickets are near
+neutral ($-0.004$). The strict panel removes the harm ($+0.001$), but it also
+reduces the mean intersection-scope evidence from 20.1 to 3.9 votes per top-5 pool,
+raises the zero-evidence share from 7\,\% to 54\,\%, and leaves 52\,\% of answers
+unchanged. The panel contrast therefore does not identify overlap alone. Conditioned
+feedback is positive in all panels but small and imprecise; a common-ticket contrast
+includes zero. A pool-scaled variant reduces blind harm but also reduces the
+conditioned gain, so calibration is a trade-off rather than a general repair. A
+blinded expert assessment of 105 tickets does not confirm a difference on new
 procedures; on familiar procedures the apparent preference for feedback is
-consistent with answer length, and expert and cosine metric disagree. The blind harm
-and the reply-similarity advantage are therefore partly borrowed from procedure
+consistent with answer length, and expert and cosine metric disagree. Random-split
+feedback results should report evidence density and intervention rate alongside
 overlap; similarity to one recorded reply is not procedural correctness.
 \end{abstract}
 
 \begin{keywords}
 Feedback reranking, information retrieval, large language models,
-retrieval-augmented generation, evaluation validity, ticket resolution.
+retrieval-augmented generation, evaluation validity, evidence density, ticket
+resolution.
 \end{keywords}
 
 \titlepgskip=-21pt
