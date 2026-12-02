@@ -67,10 +67,11 @@ The generation cache is keyed by the prompt and the pinned regime
 requires `OPENROUTER_API_KEY`. The submitted study used a different judge
 (`gpt-4o-mini`); do not pool the two regimes.
 
-The optional generated ablation for R1-M2 (EB + pool at Team and intersection,
-Laplace at Backoff, both protocols, strict dev) is specified in
-`revision_ieee_access/03_manuscript/GENERATED_ABLATION_PLAN.md`. It has not been
-run and needs approval for paid calls.
+The generated configuration ablation for R1-M2/R2-13 uses the eval panels and the
+tags `legacy_eval`, `tuned_eval` and `ebpool_eval`; the EB-absolute finalist is the
+untagged run. It covers four configurations, both protocols, and the familiar and
+strict panels. The exact commands and the dev-selected tuned parameters are in
+`revision_ieee_access/03_manuscript/GENERATED_ABLATION_PLAN.md`.
 
 ### 4. Freeze before the human study
 
@@ -94,8 +95,11 @@ python experiments/34_lift_diagnostics.py --panel disjoint_prefix
 python experiments/36_revision_figures.py
 python experiments/37_flatten_submission.py
 python experiments/40_reorder_bibliography.py
-# optional generated ablation, only after the six cells exist:
-# python experiments/38_generated_ablation.py --panel disjoint_prefix --split dev
+python experiments/38_generated_ablation.py --panels legacy_random disjoint_prefix
+python experiments/43_format_generated_table.py
+# independent answer metrics (BGE and BERTScore; CPU, no API calls):
+python experiments/42_rescore_secondary.py --bertscore
+python experiments/41_secondary_metrics.py
 ```
 
 `28_` runs one feedback configuration across dense, BM25 and hybrid retrieval.

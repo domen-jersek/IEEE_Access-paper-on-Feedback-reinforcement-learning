@@ -60,6 +60,8 @@ def main() -> None:
     # the frozen finalist exactly; use --tag to keep ablation runs separate.
     parser.add_argument("--lift", choices=["eb", "laplace"], default="eb")
     parser.add_argument("--kappa", type=float, default=2.0)
+    parser.add_argument("--multiplier", type=float, default=0.80)
+    parser.add_argument("--cap", type=float, default=0.20)
     parser.add_argument("--scale-mode", choices=["absolute", "pool_std"], default="absolute")
     parser.add_argument("--pool-lambda", type=float, default=1.0)
     parser.add_argument("--scope", choices=["intersection", "team", "backoff"],
@@ -108,7 +110,8 @@ def main() -> None:
                 pool_lambda=args.pool_lambda,
             )
         else:
-            lift = LiftConfig.laplace()
+            lift = LiftConfig(name="laplace", alpha=1.0, beta=1.0,
+                              multiplier=args.multiplier, cap=args.cap)
         routing = {
             "intersection": RoutingConfig.intersection(),
             "team": RoutingConfig.team_only(),

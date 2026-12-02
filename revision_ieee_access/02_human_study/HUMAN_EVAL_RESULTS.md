@@ -56,7 +56,7 @@ correctness rating was collected.
 
 On the random arm the feedback replies are one third longer, and the expert's
 preference tracks that difference. Among pairs whose lengths differ by at most 100
-characters the effect is exactly zero. The apparent benefit on familiar procedures
+characters the effect is zero in this sample. The apparent benefit on familiar procedures
 is therefore a preference for longer, more detailed replies, not a demonstrated
 procedural improvement.
 
