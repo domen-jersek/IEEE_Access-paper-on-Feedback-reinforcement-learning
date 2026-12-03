@@ -4,14 +4,14 @@
 
 ## The short version
 
-A support system suggests a first reply to an IT ticket. We asked a enterprise IT-support
-expert to compare two versions of that suggestion, blind, on 105 real tickets. On
-tickets whose procedure the system had already seen, the expert preferred the
-version that uses feedback from earlier tickets — but that version simply wrote
-longer replies, and when replies are the same length the preference disappears. On
-tickets with a procedure the system had **not** seen, the expert found no difference
-at all. The automatic similarity score used in the paper disagrees with the expert
-on the first group: it penalises the longer replies that the expert prefers.
+A support system suggests a first reply to an IT ticket. Two enterprise IT-support experts
+independently compared two versions of that suggestion, blind, on the same 105 real
+tickets. Both experts found no confirmed difference on tickets whose procedure the
+system had **not** seen. On familiar procedures the first expert preferred the
+feedback version, but that version simply wrote longer replies; the second expert's
+preference was much weaker. The two experts also disagreed substantially with each
+other, which is itself an important result: procedural correctness is a noisy
+criterion, not a gold standard.
 
 ## What was compared
 
@@ -27,8 +27,8 @@ The feedback scores come in two kinds:
 - **Blind:** the score is based on the ticket text only, as a real user could
   provide it.
 - **Conditioned:** the score is based on the ticket text *and* the recorded
-  resolution of the historical ticket. This is an upper bound: a user cannot supply
-  the resolution of the ticket they are currently asking about.
+  resolution of the historical ticket. This is a retrospective upper bound; no
+  resolution-aware vote about the new ticket exists.
 
 Two data situations were compared:
 
@@ -39,72 +39,76 @@ Two data situations were compared:
 
 The three groups below combine these two dimensions.
 
-## What the expert did
+## What the experts did
 
-One enterprise IT-support engineer rated 105 tickets, 35 per group. For each ticket the
-application showed two candidate replies, A and B, in random order, without saying
-which system produced which. For each reply the expert chose **correct**,
+Two enterprise IT-support engineers each rated all 105 tickets, 35 per group. For each ticket
+the application showed two candidate replies, A and B, in random order, without
+saying which system produced which. For each reply the expert chose **correct**,
 **partially correct**, **incorrect** or **cannot judge**, marked whether it
-contained a wrong or unsafe step or missed a required step, and then chose the better
-reply, with *equal*, *both incorrect* and *cannot judge* available.
+contained a wrong or unsafe step or missed a required step, and then chose the
+better reply, with *equal*, *both incorrect* and *cannot judge* available.
 
-**Strict correctness** means the share of replies rated exactly *correct*. It is the
-main number below; the lenient version also counts *partially correct*.
+**Strict correctness** means the share of replies rated exactly *correct*. The
+lenient version also counts *partially correct*.
 
 ## The results
 
-| Group | Tickets | Baseline correct | Feedback correct | Difference |
-|---|---:|---:|---:|---|
-| Familiar procedures / blind feedback | 34 | 64.7 % | 79.4 % | +14.7 points (interval 0.0 to +29.4) |
-| New procedures / blind feedback | 33 | 54.5 % | 51.5 % | −3.0 points (interval −12.1 to +6.1) |
-| New procedures / conditioned feedback | 34 | 55.9 % | 55.9 % | 0.0 points (interval −8.8 to +8.8) |
+| Group | E1 | E2 | Combined |
+|---|---:|---:|---:|
+| Familiar procedures / blind | +14.7 points (0.0 to +29.4) | +2.9 points (−20.0 to +25.7) | +7.4 points (−7.4 to +23.5) |
+| New procedures / blind | −3.0 points (−12.1 to +6.1) | −8.8 points (−23.5 to +5.9) | −7.8 points (−15.6 to 0.0) |
+| New procedures / conditioned | 0.0 points (−8.8 to +8.8) | +11.4 points (−5.7 to +28.6) | +4.4 points (−7.4 to +16.2) |
 
-1. **On new procedures there is no difference.** Both intervals include zero. The
-   expert does not confirm that feedback helps, and does not confirm that it harms.
-2. **The familiar-procedure gain tracks a length difference.** The feedback replies in that
-   group were 173 characters longer on average, and the expert's preference tracked
-   length (correlation +0.63). Among pairs whose lengths differ by at most 100
-   characters, the difference is **exactly zero**. The expert was not instructed to
-   reward length; this is a property of the task, and it matters.
-3. **The automatic metric and the expert disagree.** On familiar procedures the
-   automatic cosine score says the feedback replies are worse (−0.088), while the
-   expert says they are better (+0.147). The metric rewards closeness to one recorded
-   reply; the expert rewards a reply that looks more complete. Neither is a clean
-   measure of procedural correctness.
-4. **“Both wrong” was common.** Of 105 tickets, 42 were rated equal and 32 were rated
-   both incorrect. A simple A/B preference would have hidden a third of the sample as
-   “both wrong”. That is why each reply was rated separately.
+1. **On new procedures neither expert confirms a difference.** All intervals
+   include zero. The experts do not confirm that feedback helps or harms there.
+2. **The familiar-procedure preference is not robust across experts.** E1
+   prefers feedback by +14.7 points; E2 by +2.9 points. Both feedback replies
+   are about 173 characters longer, and both length correlations are positive, but
+   only E1's is significant. The length explanation is suggestive, not
+   decisive.
+3. **The experts agree poorly.** Overall preference agreement is 31.4 % (Cohen
+   κ = 0.105, 95 % CI 0.002–0.207); strict-correct agreement is 63.8 %
+   (κ = 0.185, 95 % CI 0.062–0.301). On strict blind, preference agreement is only
+   17.1 % (κ = −0.054). E2 rated far more replies “correct” and used “both
+   incorrect” zero times; part of the disagreement is a criterion difference.
+4. **The automatic metric and the experts disagree in different ways.** On familiar
+   procedures the cosine metric is negative while both experts lean positive; on
+   strict arms there is too little variation to estimate a stable relationship.
 
 ## What this means
 
-- The paper's claim that blind feedback **harms** replies is **not supported** by the
-  expert.
-- The paper cannot claim that feedback **helps** either: on new procedures the
-  difference is zero, and on familiar procedures it tracks reply length.
+- The paper's claim that blind feedback **harms** replies is **not confirmed** by
+  either expert on new procedures.
+- The paper cannot claim that feedback **helps** either: the familiar-arm signal is
+  length-consistent, rater-dependent and imprecise.
 - Similarity to one recorded reply and expert judgement measure different things.
-  The paper must say this explicitly and must not treat either as ground truth.
+  Neither is ground truth, and the experts do not agree closely enough to treat
+  their average as one.
+- The low agreement is not a failure to hide; it supports the paper's
+  measurement-validity argument.
 
 ## Limits
 
-- **One expert.** A second GFT expert is being arranged. Until then we cannot report
-  how well two experts agree, and the result is one person's assessment.
-- **105 tickets, 35 per group.** The study can detect only large differences; the
-  intervals above are the honest statement, not the p-values.
+- **Two experts, 105 tickets, 35 per group.** The study can detect only large
+  differences; the intervals are the honest statement, not the p-values.
+- **Low agreement.** The combined estimate is descriptive, not a truth estimate.
 - **Changed pairs only.** The sample contains tickets where feedback changed the
   reply; unchanged pairs would show the same reply twice.
-- **Procedural correctness, not resolution.** The expert judges whether the reply
+- **Answer-only view.** E2 noted that team, service and subcategory context
+  would have resolved some ambiguities; some items depend on whether the ticket was
+  routed correctly. This is a limitation of the blinded answer-block design.
+- **Procedural correctness, not resolution.** The experts judge whether the reply
   describes the right procedure, not whether the user's problem was ultimately
   solved.
 
 ## Status
 
-First expert complete. Second expert pending; when the ratings arrive, the same
-analysis adds inter-rater agreement and a combined estimate. The manuscript section
-will state the one-expert limitation if the second does not arrive in time.
+Both experts complete. The manuscript reports per-rater and combined estimates,
+agreement, lenient correctness and the answer-only limitation. The combined
+estimate is labelled descriptive because agreement is low.
 
 ## Where to read more
 
-- `HUMAN_EVAL_RESULTS.md` — full tables, sensitivity analyses, reviewer mapping.
-- `../../notebooks/09_human_evaluation.ipynb` — executed notebook with all figures.
-- `results/e1/` — aggregate tables and figures (no ticket text).
+- `HUMAN_EVAL_RESULTS.md` — full tables, agreement, sensitivity, reviewer mapping.
+- `results/combined_full/` — aggregate tables for both raters.
 - `STUDY_DESIGN.md` — the design, fixed before the first rating.
