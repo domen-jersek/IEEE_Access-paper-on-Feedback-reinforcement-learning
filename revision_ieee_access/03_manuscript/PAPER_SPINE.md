@@ -1,9 +1,10 @@
 # Paper spine — revision of Access-2026-52910
 
-**Status:** working document, updated 2026-11-28. The revised manuscript draft is
+**Status:** final working document, updated 2026-12-03. The revised manuscript is
 assembled in `access_revision.tex` from `revised/`; the submitted `access.tex` is
-untouched. The remaining work is the optional generated
-ablation, the final compile with the IEEE Access fonts, and author approval.
+untouched. The generated ablation and the two-expert study are complete; the
+remaining production steps are author photos, final Overleaf compile and
+submission.
 
 ## Title
 
@@ -194,5 +195,5 @@ sentence are updated. See `SIKDD_OVERLAP_AUDIT.md` and
 3. Rewrite `access.tex` on this spine using `REWRITE_MAP.md`.
 4. Compile the manuscript; verify every table/figure reference and number.
 5. Similarity check against SIKDD and final disclosure.
-6. Finalize the response letter and cover letter with E2, section numbers and the
-   license.
+6. Finalize the response letter and cover letter with the two-expert results,
+   section numbers and license.

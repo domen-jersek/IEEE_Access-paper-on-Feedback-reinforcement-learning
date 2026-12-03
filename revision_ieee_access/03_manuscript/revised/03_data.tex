@@ -112,8 +112,8 @@ historical pairs; the manipulation is whether the judge also sees the historical
 resolution. A new ticket's lift uses the precomputed historical votes in either
 case. There is no resolution-aware vote about the new ticket itself.
 
-Each protocol scores 878 training queries $\times$ 200 candidates $=$ 175,600
-pairs at temperature 0 with a pinned model and run date. Each training query is
+Each protocol scores the 878 original training queries $\times$ 200 candidates
+$=$ 175,600 pairs at temperature 0 with a pinned model and run date. Each training query is
 judged against 200 candidates, twice the evaluation pool, so that narrow scopes
 retain enough documented evidence. The judge is the \texttt{gpt-5.6-luna} model at
 temperature 0, with protocol-specific templates (version \texttt{v1}) whose

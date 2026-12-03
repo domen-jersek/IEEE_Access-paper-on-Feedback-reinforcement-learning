@@ -4,8 +4,10 @@
 package, the sample, the answers or Alberto's ratings. The app keys ratings by
 rater, so adding an ID is additive. Do **not** create a new package or a new DB.
 
-**Status:** prepared 2026-11-25. Server access is not available from the current
-environment; run these steps on Atena (or ask the administrator).
+**Status: complete 2026-12-03.** Timothy rated all 105 items. The export is in
+`revision_ieee_access/02_human_study/results/timothy/ratings (2).csv`; the
+analysis-ready copy is `.../evaluation_timothy/ratings.csv`. The combined run is
+labelled `both_full`. The steps below are kept as a record of the fixed setup.
 
 ## 1. Before touching anything
 

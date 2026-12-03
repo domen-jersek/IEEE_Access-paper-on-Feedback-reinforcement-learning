@@ -274,7 +274,13 @@ confound rather than attributing the change to overlap alone. At the same eviden
 threshold, the 48 strict tickets with at least 10 intersection votes have a blind
 effect of −0.0034 [−0.0373, +0.0283], against −0.2918 for the 53 familiar
 no-match/dense tickets. The strict history does not produce the harm even where
-evidence is comparatively dense.
+evidence is comparatively dense. An OLS model on the familiar blind panel gives an
+interaction coefficient of +0.314 (ticket bootstrap 95 % CI [+0.242, +0.386];
+group-cluster bootstrap [+0.238, +0.383]), so the pattern is not an artefact of
+the marginal cells. A continuous log(1+evidence) specification gives an interaction
+of +0.107 (SE 0.013). On the 53 no-match/dense tickets, feedback changes the top-1
+candidate on 42; the mean effect is −0.355 among changed tickets and −0.049 among
+the 11 unchanged ones.
 
 We also correct the submitted "922 identical-reply tickets" statement. The 922 was
 a shared 300-character reply-opening count, not a count of identical full replies:
@@ -322,13 +328,14 @@ length-matched effects are 0.000 and +0.077.
 
 Agreement is low. Overall preference agreement is 31.4 % (Cohen κ=0.105 [0.002,
 0.207], PABAK −0.371, AC1 0.162); strict-correct agreement is 63.8 % (κ=0.185
-[0.062, 0.301]). The strict-blind arm is at chance on preference (17.1 %,
+[0.062, 0.301]), and the pooled five-category weighted κ is 0.114. The
+strict-blind arm is at chance on preference (17.1 %,
 κ=−0.054). Timothy rated 89 of 105 A-side replies correct against 62 for Alberto
 and used “both incorrect” zero times, so part of the disagreement is a criterion
 difference. The combined estimate is therefore descriptive, not a consensus truth.
 On items where both experts chose the same preference, the familiar difference is
 +0.286 [0.000, +0.536] (n=14), strict blind −0.100 [−0.300, 0.000] (n=6), and
-strict conditioned +0.038 [−0.192, +0.269] (n=13). With 2–7 discordant pairs per
+strict conditioned +0.038 [-0.192, +0.269] (n=13). With 2-13 discordant pairs per
 arm, this is a validity check, not a confirmatory test; we do not claim that either
 expert confirms harm or benefit. Timothy also noted that team, service and
 subcategory context was missing; this is stated as an answer-only limitation, not
@@ -696,9 +703,8 @@ as the experimental variable, with an audit showing the submitted disjoint split
 was not disjoint; (ii) a controlled decomposition showing that scale and scope,
 not only the prior, drive the apparent repair; (iii) a reply-similarity baseline that uses no LLM judge that is competitive only where procedures overlap; (iv) a blinded
 expert check showing that similarity to one reply and procedural correctness
-diverge, and that expert judgement is itself length-sensitive. The gate is
-reduced to risk control; intervention selection is no longer a headline
-contribution.
+diverge, and that expert judgement is itself length-sensitive. The gate is not
+evaluated in the revision; intervention selection is not a contribution.
 
 **Action.** Introduction contributions, Section 2, Section 10; the abstract lists
 the four contributions.
@@ -731,23 +737,23 @@ artefact.
 present the blind scenario separately.
 
 **Response.** All main tables report blind and conditioned separately; no cell
-pools them. The decision table is blind-only. The expected-value analysis that
-pooled protocols is removed from the main claims and moved to an exploratory
-appendix with the non-independence caveat.
+pools them. The expected-value analysis that pooled protocols is removed from the
+revision entirely, not moved to an appendix.
 
-**Action.** Tables 3-8; Section 7.4.
+**Action.** Tables 3-6; Section 7.
 
 ### R2-12 — Substitutability of calibration and control
 
 **Concern.** Phrase the substitutability conclusion cautiously; it holds only
 for the tested configurations.
 
-**Response.** We remove the general substitutability claim. The revision says
-that in these configurations the gate adds little once the prior is calibrated,
-and that the gate pays mainly where always-on is harmful. It does not claim that
-calibration and control are generally interchangeable.
+**Response.** We remove the general substitutability claim and the gate analysis
+entirely. The revision makes no gate-performance claim and does not compare
+calibration with control. The abstract and conclusion contain no substitutability
+statement.
 
-**Action.** Section 7 and Section 10; the sentence is deleted from the abstract.
+**Action.** Section 7 and Section 10; the gate analysis and the sentence are
+deleted.
 
 ### R2-13 — Detailed ablation of EB, scaling and backoff
 
@@ -874,7 +880,7 @@ law. No positive calibrated benefit is claimed.
 | Split overlap audit | `revision_ieee_access/01_data_protocol/tables/r1m7_split_overlap.csv` |
 | Generated effects | `.../tables/generated_deltas.csv` |
 | Protocol contrasts | `.../tables/generated_protocol_contrast.csv` |
-| Overlap--evidence decomposition | `.../tables/overlap_evidence.csv` |
+| Overlap--evidence decomposition | `.../tables/overlap_evidence.csv` and `.../tables/overlap_evidence_interaction.csv` |
 | Evidence density and changed-only | `.../tables/evidence_density.csv` |
 | Paired common-ticket contrasts | `.../tables/paired_panel_contrasts.csv` |
 | Holm and MDE | `.../tables/power_multiplicity.csv` |
@@ -882,7 +888,6 @@ law. No positive calibrated benefit is claimed.
 | Generated ablation | `.../tables/generated_ablation.csv` and `.../tables/generated_ablation_contrast.csv` |
 | BGE secondary metric | `.../tables/secondary_metrics.csv` |
 | Matched retrievers | `.../tables/matched_retrievers.csv` |
-| Decision headroom | `.../tables/decision_headroom.csv` |
 | Cost | `.../tables/generation_cost.csv` |
 | Lift diagnostics | `.../LIFT_DIAGNOSTICS.md` and `.../tables/score_distribution.csv`, `vote_saturation.csv` |
 | Human evaluation | `revision_ieee_access/02_human_study/HUMAN_EVAL_RESULTS.md` |

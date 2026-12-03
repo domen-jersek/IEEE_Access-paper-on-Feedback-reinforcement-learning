@@ -110,6 +110,43 @@ def main() -> int:
     grid = pd.DataFrame(rows)
     grid.to_csv(out_dir / "overlap_evidence.csv", index=False)
 
+    # Formal interaction on the familiar panel: match x high evidence.
+    interaction_rows = []
+    for source in ("blind", "conditioned"):
+        data = []
+        for ticket, record in records[("legacy_random", source)].items():
+            overlap = 1.0 if flags.get(ticket, False) else 0.0
+            high = 1.0 if evidence_mean(record) >= 10 else 0.0
+            data.append((overlap, high, record["deltas"]["delta_cosine"]))
+        X = np.asarray([[1.0, o, h, o * h] for o, h, _ in data], dtype=float)
+        y = np.asarray([v for _, _, v in data], dtype=float)
+        beta = np.linalg.lstsq(X, y, rcond=None)[0]
+        residual = y - X @ beta
+        covariance = np.linalg.inv(X.T @ X) * (residual @ residual) / (len(y) - X.shape[1])
+        se = np.sqrt(np.diag(covariance))
+        rng = np.random.default_rng(42)
+        draws = []
+        for _ in range(5000):
+            idx = rng.integers(0, len(y), len(y))
+            draws.append(np.linalg.lstsq(X[idx], y[idx], rcond=None)[0][3])
+        # Continuous evidence version, log(1 + mean votes).
+        Xc = np.asarray([[1.0, o, np.log1p(evidence_mean(record)), o * np.log1p(evidence_mean(record))]
+                         for ticket, record in records[("legacy_random", source)].items()
+                         for o in [1.0 if flags.get(ticket, False) else 0.0]], dtype=float)
+        betac = np.linalg.lstsq(Xc, y, rcond=None)[0]
+        residualc = y - Xc @ betac
+        covc = np.linalg.inv(Xc.T @ Xc) * (residualc @ residualc) / (len(y) - Xc.shape[1])
+        sec = np.sqrt(np.diag(covc))
+        interaction_rows.append({
+            "source": source, "n": len(y),
+            "match": beta[1], "high_evidence": beta[2], "interaction": beta[3],
+            "interaction_se": se[3],
+            "interaction_ci_lower": float(np.percentile(draws, 2.5)),
+            "interaction_ci_upper": float(np.percentile(draws, 97.5)),
+            "continuous_interaction": betac[3], "continuous_se": sec[3],
+        })
+    pd.DataFrame(interaction_rows).to_csv(out_dir / "interaction_ols.csv", index=False)
+
     # 3. Evidence density and changed-only effects by panel.
     density_rows = []
     for panel, tag in PANELS.items():

@@ -77,7 +77,17 @@ change to overlap alone. A matched high-evidence comparison points the same way:
 the strict panel has 48 tickets with at least 10 intersection votes, and their
 blind effect is $-0.0034$ $[-0.0373,+0.0283]$, against $-0.2918$
 $[-0.3556,-0.2270]$ for the 53 familiar no-match/dense tickets. At comparable
-evidence density, strict history does not produce the harm.
+evidence density, strict history does not produce the harm; this is a descriptive
+subgroup comparison, not a randomized contrast. An OLS model on the
+familiar blind panel with match, high evidence and their interaction gives an
+interaction coefficient of $+0.314$ (ticket bootstrap 95\,\% CI $[+0.242,+0.386]$;
+group-cluster bootstrap $[+0.238,+0.383]$); the interaction is not an artefact of
+the marginal cells. A continuous version using $\log(1+\text{evidence})$ gives an
+interaction of $+0.107$ (SE $0.013$), with a no-match slope of $-0.099$ and a
+match slope of $+0.008$. On the 53 no-match/dense tickets, blind feedback changes
+the top-1 candidate on 42; the mean effect is $-0.355$ among changed tickets and
+$-0.049$ among the 11 unchanged ones. The harm is an intervention effect, not a
+uniform shift of the whole subgroup.
 
 The changed-only effects make the same point from the other side. On familiar data
 blind feedback changes 349 answers with a mean of $-0.0506$; on strict it changes

@@ -80,7 +80,7 @@ text, feedback pairs and generated answers remain confidential under the data
 agreement; the manuscript states exactly what a third party can rerun and what
 requires on-premises access. The code is released under MIT; documentation and aggregate tables under CC BY
 4.0; the confidential data are not released. The expert evaluation used
-anonymized tickets and stored only aggregate ratings; no ticket text or raw
+anonymized tickets and stored ratings without ticket text; no ticket text or raw
 ratings are released.
 
 We hope the revision meets the concerns of both reviewers and the editor. We
