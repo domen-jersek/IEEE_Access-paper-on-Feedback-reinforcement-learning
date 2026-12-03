@@ -1,16 +1,15 @@
 # Combined analysis plan — E1 + E2
 
-**Status:** waiting for Timothy's ratings. The package, sample and answers are
-frozen; this plan changes nothing in the study. It fixes how the second rater is
-analysed so the result is not chosen after seeing it.
+**Status: complete.** Both raters returned all 105 items; the fixed pipeline was
+run with both files. The package, sample and answers are frozen. The result is
+reported in `HUMAN_EVAL_RESULTS.md`; agreement is low (preference kappa 0.105).
 
 ## 1. Export and verify
 
 1. Export Timothy's ratings from the app (admin CSV or SQLite query).
 2. Confirm the file has one rater ID (`timothy`) and the same `package_id` as
    `packages/v1.json`.
-3. Check counts: E1 105; E2 however many he completed. Do not top up or edit
-   items.
+3. Check counts: E1 105; E2 105. Do not top up or edit items.
 4. Archive both raw files privately with the package manifest. Do not commit
    them.
 

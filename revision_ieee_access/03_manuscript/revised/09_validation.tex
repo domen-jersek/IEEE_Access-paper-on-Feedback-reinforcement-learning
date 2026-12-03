@@ -92,11 +92,12 @@ Strict / reply sim.       & 427 & 611 & 436.5 & 0.71 \\
 \end{tabular}}
 
 \subsection{What is not validated}
-This article does not have an external corpus, a second organization, real user
-feedback, or a completed second expert. BGE cosine is a secondary metric on the same
-generated answers; it is not a procedural ground truth. BERTScore was not computed
-for the revision panels. The independent check is the expert assessment, which is
-one rater at the time of writing. The automatic metric compares to one recorded reply,
+This article does not have an external corpus, a second organization, or real user
+feedback. It has two expert raters, but their agreement is low (preference
+$\kappa=0.105$), so the expert check is a validity check, not a gold standard. BGE
+cosine is a secondary metric on the same generated answers; it is not a procedural
+ground truth. BERTScore was not computed for the revision panels. The automatic
+metric compares to one recorded reply,
 and the routing labels are recorded outcomes rather than predictions. Hosted models
 can drift; the generation regime and hashes are pinned, but bit-level
 reproducibility is not claimed. These are limits on generalization and measurement,

@@ -49,12 +49,12 @@ main configurations on both protocols and both panels, the tuned Laplace baselin
 the matched feedback configuration across dense, BM25 and hybrid retrieval, an
 independent BGE rescoring, paired common-ticket protocol contrasts with Holm
 correction and minimum detectable effects, and a blinded expert assessment of
-procedural correctness on 105 changed pairs. The
-expert study is reported as a validity check, not as confirmation: on new
-procedures it does not confirm a difference; on familiar procedures the apparent preference
-for feedback is consistent with answer length, and expert and cosine judgement
-diverge. One expert has completed the sample; the second is in progress, and inter-rater
-agreement will be added before publication.
+procedural correctness on 105 changed pairs. Two experts each completed the full
+sample. The study is reported as a validity check, not as confirmation: neither
+expert confirms a difference on new procedures; the familiar-procedure preference
+is rater-dependent and consistent with answer length; expert and cosine judgement
+diverge; and inter-rater agreement is low (preference κ=0.105), so the combined
+estimate is descriptive rather than ground truth.
 
 The revised claims are narrower and, we believe, more useful. Blind harm is
 concentrated in tickets without a structural anchor and with dense evidence; the

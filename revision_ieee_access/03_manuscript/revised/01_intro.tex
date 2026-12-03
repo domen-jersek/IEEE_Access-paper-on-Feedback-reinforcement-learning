@@ -76,17 +76,20 @@ preserves the conditioned gain. The share of unchanged answers rises from
 12.3\,\% for the finalist to 24.6\,\% for EB+pool, so the reduction in harm is
 also a reduction in intervention size. Calibration is a dial, not a fix.
 
-A blinded expert assessment of 105 changed pairs completes the picture. On new
-procedures the expert does not confirm a difference between baseline and feedback
-(strict blind $-0.030$ $[-0.121,+0.061]$; strict conditioned $0.000$
-$[-0.088,+0.088]$). On familiar procedures the expert prefers feedback by $+0.147$
-$[0.000,+0.294]$, but the feedback replies are 173 characters longer, the
-preference tracks length (Spearman $+0.63$), and the length-matched difference is
-zero in our sample. On that arm the expert and the cosine metric point in
-opposite directions (expert $+0.147$, automatic $-0.088$), which is suggestive
-evidence that similarity to one recorded reply is not procedural correctness. The
-study is a validity check, not a confirmatory trial: one expert has completed the
-sample, the second is in progress, and the arms contain only 2--7 discordant pairs.
+A blinded expert assessment of 105 changed pairs completes the picture. Two
+support engineers each rated all 105 items. On new procedures neither expert
+confirms a difference between baseline and feedback: Alberto's strict-blind
+difference is $-0.030$ $[-0.121,+0.061]$ and Timothy's is $-0.088$
+$[-0.235,+0.059]$; for strict conditioned the values are $0.000$
+$[-0.088,+0.088]$ and $+0.114$ $[-0.057,+0.286]$. On familiar procedures Alberto
+prefers feedback by $+0.147$ $[0.000,+0.294]$ and Timothy by $+0.029$
+$[-0.200,+0.257]$; both feedback replies are 173 characters longer, the length
+correlations are $+0.63$ and $+0.30$, and the length-matched differences are near
+zero. The experts agree poorly: overall preference agreement is 31.4\,\% (Cohen
+$\kappa=0.105$), and strict-correct agreement is 63.8\,\% ($\kappa=0.185$). The
+study is a validity check, not a confirmatory trial: the arms contain only 2--7
+discordant pairs per expert, and low agreement means that expert judgement is
+itself a noisy criterion rather than a gold standard.
 
 The paper makes four contributions.
 
@@ -115,12 +118,13 @@ configuration produces a gain that replicates across regimes. With one feedback
 configuration, the gain does not decrease across dense, BM25 and hybrid retrieval;
 the claim that stronger retrieval reduces the benefit is not supported once the
 lift configuration is held fixed.
-\item \textbf{An expert validity check separates procedure from similarity.} The
-blinded assessment does not confirm a difference on new procedures; on familiar
-procedures the apparent preference for feedback is consistent with answer length,
-and expert and cosine judgements diverge. This is suggestive evidence that the
-automatic metric and the human judgement capture different things, and that
-neither is a clean criterion.
+\item \textbf{An expert validity check separates procedure from similarity.} Two
+blinded experts do not confirm a difference on new procedures; on familiar
+procedures the apparent preference for feedback is rater-dependent and consistent
+with answer length, and expert and cosine judgements diverge. The experts agree
+poorly (preference $\kappa=0.105$), which is itself evidence that the automatic
+metric and human judgement capture different things and that neither is a clean
+criterion.
 \end{enumerate}
 
 This article re-uses the retrieval and generation pipeline of our prior

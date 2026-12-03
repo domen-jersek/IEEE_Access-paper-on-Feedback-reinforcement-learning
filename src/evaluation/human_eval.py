@@ -404,8 +404,7 @@ def agreement_tables(first: pd.DataFrame, second: pd.DataFrame) -> dict[str, pd.
             a = group[f"{side}_correct_1"].astype(str).tolist()
             b = group[f"{side}_correct_2"].astype(str).tolist()
             k = bootstrap_kappa(a, b, cohen_kappa)
-            w = weighted_kappa([x for x in a if x != "cannot_judge"],
-                               [y for x, y in zip(a, b) if x != "cannot_judge"])
+            w = weighted_kappa(a, b)
             side_rows[side] = {"agreement": float(np.mean([x == y for x, y in zip(a, b)])),
                                "kappa": k["kappa"], "kappa_ci_lower": k["ci_lower"],
                                "kappa_ci_upper": k["ci_upper"], "weighted_kappa": w}
@@ -415,7 +414,9 @@ def agreement_tables(first: pd.DataFrame, second: pd.DataFrame) -> dict[str, pd.
                 group["baseline_correct_2"], group["feedback_correct_2"])]))
         rows.append({
             "panel": panel, "source": source, "n_items": len(group),
-            "n_common": len(common), "n_rater_1": n_first, "n_rater_2": n_second,
+            "n_common": len(group),
+            "n_rater_1": int(first["arm"].eq(arm).sum()),
+            "n_rater_2": int(second["arm"].eq(arm).sum()),
             "preference_agreement": preference_agreement,
             "preference_kappa": kappa["kappa"],
             "preference_kappa_ci_lower": kappa["ci_lower"],
@@ -440,8 +441,39 @@ def agreement_tables(first: pd.DataFrame, second: pd.DataFrame) -> dict[str, pd.
         for side in ("baseline", "feedback"):
             correctness.append({"panel": panel, "source": source, "side": side,
                                 **side_rows[side]})
+    # Overall agreement on all common items, for the reviewer-requested summary.
+    pref_a = merged["preferred_1"].astype(str).tolist()
+    pref_b = merged["preferred_2"].astype(str).tolist()
+    pref_kappa = bootstrap_kappa(pref_a, pref_b, cohen_kappa)
+    base_a = merged["baseline_correct_1"].astype(str).tolist()
+    base_b = merged["baseline_correct_2"].astype(str).tolist()
+    fb_a = merged["feedback_correct_1"].astype(str).tolist()
+    fb_b = merged["feedback_correct_2"].astype(str).tolist()
+    pooled_a = base_a + fb_a
+    pooled_b = base_b + fb_b
+    binary_a = ["correct" if x == "correct" else "not" for x in pooled_a]
+    binary_b = ["correct" if x == "correct" else "not" for x in pooled_b]
+    binary_kappa = bootstrap_kappa(binary_a, binary_b, cohen_kappa)
+    overall = pd.DataFrame([{
+        "n_items": len(merged), "n_rater_1": len(first), "n_rater_2": len(second),
+        "preference_agreement": float(np.mean([x == y for x, y in zip(pref_a, pref_b)])),
+        "preference_kappa": pref_kappa["kappa"],
+        "preference_kappa_ci_lower": pref_kappa["ci_lower"],
+        "preference_kappa_ci_upper": pref_kappa["ci_upper"],
+        "preference_pabak": pabak(pref_a, pref_b),
+        "preference_ac1": gwet_ac1(pref_a, pref_b),
+        "correctness_pooled_agreement": float(np.mean([x == y for x, y in zip(pooled_a, pooled_b)])),
+        "correctness_pooled_kappa": cohen_kappa(pooled_a, pooled_b),
+        "correctness_pooled_weighted_kappa": weighted_kappa(pooled_a, pooled_b),
+        "correctness_pooled_ac1": gwet_ac1(pooled_a, pooled_b),
+        "binary_correct_agreement": float(np.mean([x == y for x, y in zip(binary_a, binary_b)])),
+        "binary_correct_kappa": binary_kappa["kappa"],
+        "binary_correct_kappa_ci_lower": binary_kappa["ci_lower"],
+        "binary_correct_kappa_ci_upper": binary_kappa["ci_upper"],
+        "binary_correct_pabak": pabak(binary_a, binary_b),
+    }])
     return {"agreement": pd.DataFrame(rows), "correctness": pd.DataFrame(correctness),
-            "consensus": pd.DataFrame(consensus)}
+            "consensus": pd.DataFrame(consensus), "overall": overall}
 
 
 def combined_effect(first: pd.DataFrame, second: pd.DataFrame) -> pd.DataFrame:
@@ -451,6 +483,8 @@ def combined_effect(first: pd.DataFrame, second: pd.DataFrame) -> pd.DataFrame:
     n_first, n_second = len(first), len(second)
     merged = (first[first["item_id"].isin(common)]
               .merge(second[second["item_id"].isin(common)], on="item_id", suffixes=("_1", "_2")))
+    merged = merged.dropna(subset=["baseline_strict_1", "feedback_strict_1",
+                                   "baseline_strict_2", "feedback_strict_2"])
     rows = []
     for arm, group in merged.groupby("arm_1", sort=True):
         panel, source = arm.split("/")
@@ -459,7 +493,9 @@ def combined_effect(first: pd.DataFrame, second: pd.DataFrame) -> pd.DataFrame:
         combined = (delta_1 + delta_2) / 2
         ci = bootstrap_mean(combined)
         rows.append({"panel": panel, "source": source, "n_items": len(group),
-                     "n_common": len(common), "n_rater_1": n_first, "n_rater_2": n_second,
+                     "n_common": len(group),
+                     "n_rater_1": int(first["arm"].eq(arm).sum()),
+                     "n_rater_2": int(second["arm"].eq(arm).sum()),
                      "rater_1_delta": float(delta_1.mean()),
                      "rater_2_delta": float(delta_2.mean()),
                      "combined_delta": ci["mean"], "ci_lower": ci["ci_lower"],

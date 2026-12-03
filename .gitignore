@@ -40,6 +40,8 @@ results/revision/
 results/M4_intersection_eval_*_rev_*/
 # Raw human-study ratings stay local; aggregate results are committed.
 revision_ieee_access/02_human_study/evaluation_*/
+revision_ieee_access/02_human_study/results/timothy/
+revision_ieee_access/02_human_study/study_backup.sqlite
 study_bundle.zip
 
 # Official IEEE Access template assets (Formata fonts) are local-only; do not

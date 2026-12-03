@@ -2,7 +2,7 @@
 
 **Status:** working document, updated 2026-11-28. The revised manuscript draft is
 assembled in `access_revision.tex` from `revised/`; the submitted `access.tex` is
-untouched. The remaining work is the second expert, the optional generated
+untouched. The remaining work is the optional generated
 ablation, the final compile with the IEEE Access fonts, and author approval.
 
 ## Title
@@ -37,10 +37,10 @@ evidence, so the panel contrast does not isolate overlap.
 > from 20.1 to 3.9 votes and leaves 52 % of answers unchanged, so it is not a clean
 > overlap control. Conditioned feedback is positive in all panels but imprecise; a
 > common-ticket contrast includes zero. A pool-scaled variant reduces blind harm but
-> also reduces the conditioned gain, so calibration is a trade-off. A blinded expert
-> assessment does not confirm a difference on new procedures; on familiar procedures
-> the apparent preference for feedback is consistent with answer length, and expert
-> and cosine metric disagree.
+> also reduces the conditioned gain, so calibration is a trade-off. A blinded
+> assessment by two experts shows low agreement (preference kappa 0.105); neither
+> confirms a difference on new procedures, and the familiar preference is
+> rater-dependent and consistent with answer length.
 
 ## Research questions
 
@@ -106,8 +106,8 @@ evidence, so the panel contrast does not isolate overlap.
 - **Table 7 — matched retrievers.** One feedback configuration across dense, BM25
   and hybrid retrieval.
 - **Table 8 — expert evaluation.** Per arm: baseline/feedback strict correctness,
-  interval, McNemar, discordant pairs; preferences; length-matched effect. Agreement
-  column added when the second expert completes.
+  interval, McNemar, discordant pairs; per-rater and combined effects; agreement
+  (percent, kappa, PABAK/AC1); lenient correctness; length-matched effect.
 - **Table 9 — cost.** Requests, wall-clock and amortized time per regime.
 - **Table 10 — seed robustness.** Strict-panel retrieval proxy across five splits.
 - **Table 11 — provenance.** Finalist and ablation configuration parameters.
@@ -131,8 +131,8 @@ evidence, so the panel contrast does not isolate overlap.
 | 922 tickets in identical-reply groups | **Corrected**: 922 share an opening; 238 share a full reply | group audit | R1-M7, M5 |
 | Conditioned is an unrealizable oracle | **Reinterpreted**: retrospective and deployable for historical pairs; precomputed votes can serve a new ticket | data-flow section | R1-M5, R2-2 |
 | Gate recovers ceiling; EV beats sign | **Removed**: no feasible-gate or pooled EV claim in the revision | — | R1-M9, R2-11/12 |
-| Expert confirms harm | **Not supported** | human study | R1-M8, R2-1 |
-| Expert confirms benefit | **Not supported**; length-consistent on familiar, suggestive only | human study | R1-M8, R2-16 |
+| Expert confirms harm | **Not supported**; two experts agree poorly (κ=0.105) | human study | R1-M8, R2-1 |
+| Expert confirms benefit | **Not supported**; familiar preference rater-dependent and length-consistent | human study | R1-M8, R2-16 |
 | Similarity to one reply measures correctness | **Rejected** | expert-vs-cosine divergence | R1-M8, R2-16 |
 
 ## Limitations to state
@@ -141,7 +141,8 @@ evidence, so the panel contrast does not isolate overlap.
 - The strict panel confounds overlap with evidence density and intervention rate;
   the 2×2 decomposition is descriptive, not a causal identification.
 - No external saturation replication.
-- One expert so far; second pending; no agreement yet.
+- Two experts completed, but agreement is low (preference kappa 0.105); combined
+  estimate is descriptive.
 - 105 items, 35 per arm, changed pairs only; underpowered for small effects.
 - Procedural correctness, not ticket resolution.
 - Automatic metric compares to one recorded reply.
@@ -183,7 +184,8 @@ sentence are updated. See `SIKDD_OVERLAP_AUDIT.md` and
 
 ## What remains before submission
 
-1. Second expert and agreement; update Table 4 and the abstract.
+1. Two-expert agreement and combined estimate: complete; Table 8 and abstract
+   updated.
 2. Author decisions: final title, license, generated-ablation budget, appendix
    examples.
 3. Rewrite `access.tex` on this spine using `REWRITE_MAP.md`.

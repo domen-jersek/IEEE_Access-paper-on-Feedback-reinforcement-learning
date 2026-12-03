@@ -14,9 +14,10 @@ share from 7.1\,\% to 54.0\,\%, and leaves 51.8\,\% of answers unchanged against
 harmful subset, but the panel contrast cannot isolate overlap from evidence density.
 Third, tuning the baseline matters. The inherited Laplace cell ranks 23rd of 25 on
 the strict panel, and no configuration produces a gain that replicates across
-regimes. Similarity to a single recorded reply is not procedural correctness: the
-expert and the cosine metric diverge, and the expert's preference is sensitive to
-answer length.
+regimes. Similarity to a single recorded reply is not procedural correctness: two
+experts do not confirm the automatic harm or benefit, they agree poorly
+(preference $\kappa=0.105$), and their familiar-arm preference is length-consistent
+but rater-dependent.
 
 The generated grid shows that the finalist was selected for conditioned gain, not
 for blind safety. On familiar data, EB+pool reduces the blind harm to $-0.0137$ and
@@ -40,7 +41,7 @@ resolution is available. The feedback is simulated by an LLM judge,
 not collected from users. The findings come from one organizational corpus and one
 language; external validity is untested. The primary quality metric is similarity
 to one recorded reply, not verified resolution success, and per-ticket agreement
-between metrics and the expert is limited even when aggregate directions agree.
+between metrics and the experts is limited even when aggregate directions agree.
 The alternative-retriever comparison is matched on the feedback configuration but
 still uses one corpus and one generator. The secondary analyses (scope grid, formula
 ordering, negative results) are exploratory and are not used for confirmation. We do
@@ -51,9 +52,11 @@ performance.
 \subsection{Limitations}
 The corpus is a single enterprise in a single language. The expert study uses 105
 changed pairs, 35 per arm; with 2--7 discordant pairs per arm it can detect only
-large differences, and one expert is not a population sample. The second expert is
-in progress; until the sample is complete, no inter-rater agreement is reported.
-Procedural correctness is not ticket resolution, and the automatic metric compares
+large differences. Both experts completed the sample, but their agreement is low
+(preference $\kappa=0.105$), so the combined estimate is descriptive rather than a
+consensus truth. The answer-only view omits team, service and subcategory context,
+so some expert uncertainty is caused by the design. Procedural correctness is not
+ticket resolution, and the automatic metric compares
 to one recorded reply. Feedback is simulated by an LLM judge, not collected from
 users. Routing labels are the recorded resolving team and the reply-derived intent
 class, so the results are label-conditional; a production system would need a

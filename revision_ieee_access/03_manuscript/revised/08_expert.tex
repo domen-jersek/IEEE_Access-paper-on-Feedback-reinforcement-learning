@@ -3,89 +3,115 @@
 \label{sec:expert}
 
 The automatic metric compares a generated reply with one recorded reply. To check
-whether that similarity tracks procedural correctness, we asked support engineers
-to rate a blinded sample. The sample contains 105 changed pairs, 35 in each of
-three arms: familiar procedures with blind feedback, new procedures with blind
-feedback, and new procedures with conditioned feedback. A pair is eligible only if
-the feedback answer differs from the baseline answer; unchanged pairs would add no
-information. The sample is stratified by resolving team, A/B order is randomized
-and balanced within each arm, and no ticket appears in two arms. The study is a
-validity check, not a confirmatory trial: the arms contain only 2--7 discordant
-pairs, and one expert has completed the sample while the second is in progress.
+whether that similarity tracks procedural correctness, we asked two support
+engineers to rate a blinded sample. The sample contains 105 changed pairs, 35 in
+each of three arms: familiar procedures with blind feedback, new procedures with
+blind feedback, and new procedures with conditioned feedback. A pair is eligible
+only if the feedback answer differs from the baseline answer; unchanged pairs would
+add no information. The sample is stratified by resolving team, A/B order is
+randomized and balanced within each arm, and no ticket appears in two arms. Both
+experts rated all 105 items. The study is a validity check, not a confirmatory
+trial: each arm contains only 2--7 discordant pairs per expert.
 
-For each reply the expert marked correct, partially correct, incorrect or cannot
+For each reply the experts marked correct, partially correct, incorrect or cannot
 judge, flagged a wrong or unsafe step and a missing required step, and then chose
 the better reply, with equal, both incorrect and cannot judge as explicit options.
 Strict correctness counts only ``correct''; lenient correctness also counts
 ``partially correct''. Intervals are paired bootstrap intervals over tickets;
-p-values are exact McNemar tests on discordant pairs. Table~\ref{tab:expert} and
-Figure~\ref{fig:expert} report the first expert's results.
+$p$-values are exact McNemar tests on discordant pairs.
+Table~\ref{tab:expert} reports both experts and the combined per-item estimate.
 
-\Table[!btp](width=\textwidth){Blinded expert assessment of procedural correctness
-(E1; 105 items, 35 per arm). Strict correctness counts only ``correct''. Intervals
-are paired bootstrap intervals over tickets; $p$ is the exact McNemar test on
-discordant pairs. Of the 105 rated items, 101 had a usable strict-correctness
-pair; four did not. Discordant pairs: 7, 3 and 2. The preference choices across all
-105 items were 42 equal, 32 both incorrect, and 2 cannot judge. On the familiar arm the feedback replies are 173
-characters longer; the expert preference tracks length (Spearman $+0.63$) and is
-zero in the 13 length-matched pairs. The second expert is in progress; agreement is
-not yet reported.\label{tab:expert}}{
-\begin{tabular}{@{}lrrrrr@{}}
+\Table[!btp](width=\textwidth){Blinded expert assessment of procedural correctness.
+Two experts rated all 105 items (35 per arm). Entries are strict-correctness
+differences with 95\,\% paired bootstrap intervals. The combined column is the
+per-item average of the two raters; it is descriptive, not a truth estimate, because
+agreement is low. Overall preference agreement is 31.4\,\% (Cohen
+$\kappa=0.105$ $[0.002,0.207]$, PABAK $-0.371$, AC1 $0.162$); strict-correct
+agreement is 63.8\,\% ($\kappa=0.185$ $[0.062,0.301]$). Per-arm preference
+$\kappa$: familiar $0.181$, strict blind $-0.054$, strict conditioned $0.191$.
+The familiar feedback replies are 173 characters longer; length correlations are
+$+0.63$ and $+0.30$, and the length-matched differences are $0.000$ and $+0.077$.
+Alberto has 34, 33 and 34 usable strict pairs; Timothy has 35, 34 and 35; the
+combined estimate uses the 34, 32 and 34 items with a usable pair for both.
+Lenient correctness leaves every interval overlapping zero for both
+experts.\label{tab:expert}}{
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Arm & $n$ & Baseline & Feedback & Difference [95\,\% CI] & $p$ \\
+Arm & Alberto [95\,\% CI] & Timothy [95\,\% CI] & Combined [95\,\% CI] \\
 \midrule
-Familiar, blind       & 34 & 0.647 & 0.794 & $+0.147$ $[0.000, +0.294]$ & .125 \\
-Strict, blind         & 33 & 0.545 & 0.515 & $-0.030$ $[-0.121, +0.061]$ & 1.00 \\
-Strict, conditioned   & 34 & 0.559 & 0.559 & $0.000$ $[-0.088, +0.088]$ & 1.00 \\
+Familiar, blind
+  & $+0.147$ $[0.000,+0.294]$
+  & $+0.029$ $[-0.200,+0.257]$
+  & $+0.074$ $[-0.074,+0.235]$ \\
+Strict, blind
+  & $-0.030$ $[-0.121,+0.061]$
+  & $-0.088$ $[-0.235,+0.059]$
+  & $-0.078$ $[-0.156,0.000]$ \\
+Strict, conditioned
+  & $0.000$ $[-0.088,+0.088]$
+  & $+0.114$ $[-0.057,+0.286]$
+  & $+0.044$ $[-0.074,+0.162]$ \\
 \bottomrule
 \end{tabular}}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig3_expert_evaluation.pdf}
-\caption{Expert assessment (E1). (a)~Strict-correctness difference between feedback
-and baseline with 95\,\% paired bootstrap intervals; the labels show the baseline
-and feedback rates. (b)~Effect among length-matched pairs versus pairs whose lengths
-differ by more than 100 characters; sample sizes are unmatched/matched. (c)~Automatic
-cosine difference versus expert difference on the familiar arm; the two measures
-point in opposite directions.}
+\caption{Expert assessment with two raters. (a)~Strict-correctness difference for
+Alberto and Timothy with 95\,\% paired bootstrap intervals. (b)~Effect among
+length-matched pairs. (c)~Preference $\kappa$ with 95\,\% bootstrap intervals by
+arm; the overall agreement is annotated. The raters disagree substantially; the
+familiar-arm preference is not robust across them.}
 \label{fig:expert}
 \end{figure*}
 
-Three results matter. First, on the strict panels the expert does not confirm
-benefit or harm: both intervals include zero and the point estimates are within $\pm0.03$,
-matching the small automatic effects there. Second, the familiar arm shows a raw
-$+0.147$, but the feedback replies are 173 characters longer and the expert
-preference tracks that difference (Spearman $+0.63$); among pairs whose lengths
-differ by at most 100 characters the difference is zero in our sample (n=13). This
-is consistent with a length or verbosity explanation, but 13 matched pairs cannot
-separate verbosity from genuinely useful additional detail; we treat the length
-result as suggestive, not decisive. Under lenient correctness, the familiar
-difference is $+0.118$ $[0.000,+0.265]$, strict blind $-0.030$
-$[-0.091,0.000]$ and strict conditioned $+0.029$ $[-0.059,+0.147]$. If the familiar
-conditional effect were transported to all changed familiar tickets (87.7\,\% of
-the panel), the implied population effect would be about $+0.13$; we report this
-only as an approximation because the expert sample is stratified and small.
-Third, the expert and the cosine metric point in opposite directions on that arm
-(expert $+0.147$, automatic $-0.088$; Spearman $-0.48$, AUC 0.22). Neither measure
-is a clean criterion: cosine rewards similarity to one recorded reply, and the
-expert is sensitive to answer length.
+Neither expert confirms a difference on the strict arms. Alberto's strict-blind
+difference is $-0.030$ $[-0.121,+0.061]$, Timothy's is $-0.088$
+$[-0.235,+0.059]$, and the combined estimate is $-0.078$ $[-0.156,0.000]$.
+For strict conditioned, the respective values are $0.000$ $[-0.088,+0.088]$,
+$+0.114$ $[-0.057,+0.286]$ and $+0.044$ $[-0.074,+0.162]$. Every interval includes
+zero. The familiar arm is not robust either: Alberto prefers feedback by $+0.147$
+$[0.000,+0.294]$, Timothy by $+0.029$ $[-0.200,+0.257]$, and the combined estimate
+is $+0.074$ $[-0.074,+0.235]$.
 
-The preference data show why the per-reply correctness rating was necessary.
-Across the sample, 42 items were rated equal and 32 both incorrect; a raw A/B
-preference alone would have hidden a third of the sample as ``both wrong''. The
-unsafe-step and missing-step flags were rare (5.7--8.6\,\% for unsafe steps,
-0--2.9\,\% for missing steps), so we report them descriptively and do not treat
-them as evidence of a safety difference. With 2--7 discordant pairs per arm, the
-study can detect only an almost perfectly consistent advantage; the intervals, not
-the p-values, are the result. We do not claim that the expert confirms either the
-automatic harm or the automatic benefit.
+The experts agree poorly. Overall preference agreement is 31.4\,\% (Cohen
+$\kappa=0.105$ $[0.002,0.207]$; PABAK $-0.371$; AC1 $0.162$), and strict-correct
+agreement is 63.8\,\% ($\kappa=0.185$ $[0.062,0.301]$). The strict-blind arm is at
+chance on preference (17.1\,\%, $\kappa=-0.054$). Part of the disagreement is a
+criterion difference: Timothy rated 89 of 105 A-side replies correct against 62 for
+Alberto, and used ``both incorrect'' zero times. The combined estimate is therefore
+a descriptive summary, not a consensus truth.
 
-The second expert will be analysed with the same fixed pipeline. When the sample is
-complete we will add percent agreement, Cohen's $\kappa$ with a bootstrap interval,
-weighted $\kappa$ for the ordinal correctness rating, PABAK/AC1 as a
-prevalence-robust sensitivity, and a combined per-item estimate on the common items.
-The analysis supports partial overlap: if the second expert does not finish all 105
-items, the agreement and combined estimate use the items both experts rated, and
-the coverage is reported explicitly. The sample, answers, A/B assignment and
-analysis plan are frozen; no item is added or removed after the first rating.
+Both experts see a length difference on the familiar arm. The feedback replies are
+173 characters longer, and the length correlations are $+0.63$ for Alberto and
+$+0.30$ for Timothy; among pairs whose lengths differ by at most 100 characters the
+differences are $0.000$ (n=13) and $+0.077$ (n=13). This is consistent with a
+verbosity explanation, but 13 matched pairs cannot separate verbosity from genuinely
+useful additional detail; we treat the length result as suggestive, not decisive.
+Under lenient correctness every interval overlaps zero for both experts.
+
+The automatic metric and the experts diverge in a consistent direction on the
+familiar arm: cosine is negative ($-0.088$ for Alberto's items and $-0.090$ for
+Timothy's) while both experts lean positive ($+0.147$ and $+0.029$). On strict arms
+there is too little variation to estimate a stable relationship. Neither measure is
+a clean criterion: cosine rewards similarity to one recorded reply, and the experts
+are sensitive to answer length and differ in leniency.
+
+The preference data show why the per-reply correctness rating was necessary. Across
+Alberto's 105 items, 42 were rated equal and 32 both incorrect; Timothy used
+``both incorrect'' zero times and rated many more replies correct. A raw A/B
+preference alone would have hidden a large part of the sample or mistaken a
+criterion difference for agreement. The unsafe-step and missing-step flags were rare
+for both raters, so we report them descriptively and do not treat them as evidence
+of a safety difference. With 2--7 discordant pairs per arm, the study can detect only
+an almost perfectly consistent advantage; the intervals, not the $p$-values, are the
+result. We do not claim that either expert confirms the automatic harm or benefit,
+and the low agreement means that the expert ratings are not a gold standard.
+
+The blinded answer-only view is itself a limitation. Timothy noted that team,
+service and subcategory context would have resolved some items, because whether a
+reply is correct can depend on whether the ticket was routed correctly. We did not
+provide that context in order to keep the comparison blind to the system that
+produced each reply. The consequence is that some expert uncertainty is caused by
+the design, not by the answers; the study measures procedural plausibility under an
+answer-only view, not routing correctness.

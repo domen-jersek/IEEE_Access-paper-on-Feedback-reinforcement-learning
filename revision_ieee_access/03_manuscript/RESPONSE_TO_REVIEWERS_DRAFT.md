@@ -11,7 +11,7 @@ Overlap, and the Data Boundary in RAG for IT Support
 (a) reviewer concern, (b) response, (c) action. Section references follow the
 planned structure in `PAPER_SPINE.md` and must be updated after the rewrite.
 Section, table and figure numbers refer to the revised manuscript. The items
-still waiting for the second expert or a production step are listed at the end.
+still waiting for a production step are listed at the end.
 
 We thank both reviewers for a detailed and technically engaged reading. The
 revision is a restructure rather than a patch. The main change is that the data
@@ -41,8 +41,9 @@ All values below come from frozen artifacts. The public provenance record is in
    empirical Bayes, pool-relative scaling, scope, backoff. The published legacy
    cell ranks 23/25 on the strict panel.
 4. **Measurement.** A free reply-similarity baseline; a matched feedback
-   configuration across dense, BM25 and hybrid retrieval; a blinded expert
-   assessment with length control.
+   configuration across dense, BM25 and hybrid retrieval; a blinded assessment by
+   two experts, with agreement, lenient correctness, length control and an
+   answer-only limitation.
 5. **Claims.** Blind harm is concentrated in tickets without a structural match and
    with dense feedback evidence; the strict panel also reduces evidence density and
    the intervention rate, so it is not a clean overlap control. No configuration
@@ -294,11 +295,10 @@ automated metric.
 correctness. The sample contains 105 changed pairs (35 per arm): familiar
 procedures with blind feedback, new procedures with blind feedback, and new
 procedures with conditioned feedback. A/B order is randomised and balanced
-within arm; the expert rated each reply (correct / partially correct / incorrect
-/ cannot judge), flagged unsafe and missing steps, and chose the better reply,
-with equal, both incorrect and cannot judge as explicit options. One GFT expert
-(E1) has completed all 105 items; the second is in progress. We report E1
-descriptively and will add agreement when E2 finishes.
+within arm; each expert rated every reply (correct / partially correct /
+incorrect / cannot judge), flagged unsafe and missing steps, and chose the better
+reply, with equal, both incorrect and cannot judge as explicit options. Two GFT
+experts each completed all 105 items.
 
 We also rescored the generated panels with BGE cosine, an encoder that is not used
 for retrieval. The direction is unchanged: familiar conditioned +0.0065 [+0.0014,
@@ -307,23 +307,29 @@ for retrieval. The direction is unchanged: familiar conditioned +0.0065 [+0.0014
 about half of the MiniLM values, so the MiniLM metric is not creating the sign.
 BERTScore was not recomputed for the revision panels; we state that limitation.
 
-The expert does not confirm the automatic harm. Of the 105 items, 101 entered
-the paired strict-correctness analysis and four were cannot-judge. On the strict
-arms the differences are −0.030 [−0.121, +0.061] (blind) and 0.000 [−0.088,
-+0.088] (conditioned), with 3 and 2 discordant pairs. On the familiar arm the expert
-prefers feedback by +0.147 [0.000, +0.294] (7 discordant; McNemar p=.125), while
-cosine penalises it (−0.088). The feedback replies there are 173 characters
-longer; the expert preference tracks length (Spearman +0.63), and the effect is
-zero in the 13 length-matched pairs. Across the sample, 42
-items were rated equal, 32 both incorrect, and 2 cannot judge. With 2–7
-discordant pairs per arm, this is a validity check, not a confirmatory test; we
-do not claim that the expert confirms either harm or benefit.
+Neither expert confirms the automatic harm. On the strict arms, Alberto's
+differences are −0.030 [−0.121, +0.061] (blind) and 0.000 [−0.088, +0.088]
+(conditioned); Timothy's are −0.088 [−0.235, +0.059] and +0.114 [−0.057,
++0.286]. The combined per-item estimates are −0.078 [−0.156, 0.000] and +0.044
+[−0.074, +0.162]. On the familiar arm Alberto prefers feedback by +0.147
+[0.000, +0.294] and Timothy by +0.029 [−0.200, +0.257]. The feedback replies are
+173 characters longer; the length correlations are +0.63 and +0.30, and the
+length-matched effects are 0.000 and +0.077.
 
-**Action.** New Section 8, Table 8 and Figure 5; the abstract and conclusion say
-that the expert does not confirm a difference on new procedures and that the
-familiar-procedure preference is length-driven. Inter-rater agreement will be
-added when the second expert completes; the analysis reports percent agreement,
-Cohen's κ with bootstrap interval, weighted κ, and PABAK/AC1 on the common items.
+Agreement is low. Overall preference agreement is 31.4 % (Cohen κ=0.105 [0.002,
+0.207], PABAK −0.371, AC1 0.162); strict-correct agreement is 63.8 % (κ=0.185
+[0.062, 0.301]). The strict-blind arm is at chance on preference (17.1 %,
+κ=−0.054). Timothy rated 89 of 105 A-side replies correct against 62 for Alberto
+and used “both incorrect” zero times, so part of the disagreement is a criterion
+difference. The combined estimate is therefore descriptive, not a consensus truth.
+With 2–7 discordant pairs per arm, this is a validity check, not a confirmatory
+test; we do not claim that either expert confirms harm or benefit.
+
+**Action.** New Section 8, Table 8 and Figure 5; the abstract and conclusion state
+that neither expert confirms a difference on new procedures, that the
+familiar-procedure preference is rater-dependent and length-consistent, and that
+agreement is low. The analysis reports percent agreement, Cohen's κ with bootstrap
+interval, weighted κ, PABAK/AC1, lenient correctness and the combined estimate.
 
 ### R1-M9 — Gate and expected-value results are overclaimed
 
@@ -564,14 +570,16 @@ no cost or mathematical identity. Calibration is described as requiring π_s and
 **Concern.** Evaluation is predominantly semantic similarity; add an independent
 human evaluation of procedural correctness.
 
-**Response.** Same study as R1-M8: 105 blinded changed pairs, three arms, one
-expert complete and the second scheduled. The expert rates each reply and the
-pair; strict and lenient correctness, unsafe/missing flags, ties and
-both-incorrect are reported separately. On new procedures the expert sees no
-difference; on familiar procedures the apparent preference is length-driven.
-We do not claim confirmation of either automatic effect.
+**Response.** Same study as R1-M8: 105 blinded changed pairs, three arms, two
+experts complete. Each expert rates every reply and the pair; strict and lenient
+correctness, unsafe/missing flags, ties and both-incorrect are reported
+separately. Neither expert sees a confirmed difference on new procedures; the
+familiar-arm preference is rater-dependent and length-consistent. Agreement is low
+(preference κ=0.105), so we do not treat the combined estimate as ground truth and
+do not claim confirmation of either automatic effect.
 
-**Action.** Section 8, Table 8, Figure 5; agreement added when E2 completes.
+**Action.** Section 8, Table 8, Figure 5; per-rater and combined effects,
+agreement, lenient correctness and the answer-only limitation are reported.
 
 ### R2-2 — Conditioned judge and evaluation reference depend on each other
 
@@ -778,15 +786,17 @@ feedback construction.
 **Concern.** Discuss why higher similarity does not guarantee better support
 quality.
 
-**Response.** The expert study provides independent evidence: on the familiar
-arm the expert prefers feedback (+0.147) while cosine penalises it (-0.088);
-Spearman -0.48, AUC 0.22. The expert's preference tracks length
-(+173 characters, Spearman +0.63; zero in the 13 length-matched pairs), so neither
-measure is a clean criterion. The revision treats the length result as suggestive,
-not decisive: 13 matched pairs cannot separate verbosity from genuinely useful
-additional detail. It discusses what each measure captures: cosine measures
-similarity to one recorded reply; the expert measures procedure but is sensitive
-to answer length; neither measures resolution success.
+**Response.** The expert study provides independent but noisy evidence: on the
+familiar arm both experts lean positive (+0.147 and +0.029) while cosine penalises
+the replies (-0.088 and -0.090). The feedback replies are about 173 characters
+longer; the length correlations are +0.63 and +0.30, and the length-matched
+effects are 0.000 and +0.077. The experts agree poorly (preference κ=0.105), so
+neither their average nor the cosine metric is a clean criterion. The revision
+treats the length result as suggestive, not decisive: 13 matched pairs cannot
+separate verbosity from genuinely useful additional detail. It discusses what each
+measure captures: cosine measures similarity to one recorded reply; the experts
+measure procedure but are sensitive to answer length and differ in leniency;
+neither measures resolution success.
 
 **Action.** Section 8, Figure 5, Section 10.
 
@@ -835,9 +845,10 @@ positive benefit of the calibrated method in the blind scenario.
 a structural anchor and with dense evidence; the strict panel also reduces evidence
 density and the intervention rate, so it does not isolate overlap; the conditioned
 gain is positive but imprecise; no configuration produces a gain that replicates
-across regimes; calibration is a trade-off; and similarity to one recorded reply is
-not procedural correctness. The practical recipe is a set of hypotheses, not a
-general law. No positive calibrated benefit is claimed.
+across regimes; calibration is a trade-off; two experts agree poorly and neither
+confirms the automatic effects; and similarity to one recorded reply is not
+procedural correctness. The practical recipe is a set of hypotheses, not a general
+law. No positive calibrated benefit is claimed.
 
 **Action.** Section 11.
 
@@ -862,18 +873,22 @@ general law. No positive calibrated benefit is claimed.
 | Cost | `.../tables/generation_cost.csv` |
 | Lift diagnostics | `.../LIFT_DIAGNOSTICS.md` and `.../tables/score_distribution.csv`, `vote_saturation.csv` |
 | Human evaluation | `revision_ieee_access/02_human_study/HUMAN_EVAL_RESULTS.md` |
+| Human agreement | `.../tables/human_eval_agreement_overall.csv` and `.../tables/human_eval_agreement_by_arm.csv` |
+| Human combined effects | `.../tables/human_eval_combined.csv` |
 | Frozen runs | `results/revision/frozen/frozen_runs_v1.json` |
 
 ## Open items before this letter is final
 
-1. **Second expert E2.** The first expert is complete; the second is in progress.
-   Add percent agreement, κ and the combined estimate when the ratings arrive.
+1. **Second expert E2.** Complete: two experts, 105 items each. Agreement is low
+   (preference κ=0.105); per-rater and combined estimates are in Section VIII and
+   Table 8.
 2. **Generated ablation.** Complete. The generated grid covers legacy, tuned
-   Laplace, EB absolute and EB with pool scaling, both protocols, on the familiar
-   and strict panels; it is Table 6 and is discussed in Section VII.
+   Laplace, EB absolute, EB+pool at Team∩Class and Team, and Laplace at Backoff,
+   both protocols, on the familiar and strict panels; it is Table 6 and is discussed
+   in Section VII.
 3. **Final title approval.** The working title is the one in the manuscript.
 4. **Compile with the IEEE Access class.** The manuscript compiles locally with the
-   official IEEE Access class and fonts (16 pages); the Overleaf package is the
+   official IEEE Access class and fonts (19 pages); the Overleaf package is the
    submission build.
 5. **DOI and volume.** The manuscript sets volume 14 and year 2026; the DOI remains
    a placeholder assigned by IEEE Access production.

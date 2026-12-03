@@ -1,0 +1,4 @@
+panel,source,n_consensus,delta_consensus,ci_lower,ci_upper
+disjoint_prefix,blind,6,-0.1,-0.3,0.0
+disjoint_prefix,conditioned,13,0.038461538461538464,-0.19230769230769232,0.2692307692307692
+legacy_random,blind,14,0.2857142857142857,0.0,0.5357142857142857
