@@ -118,13 +118,14 @@ python experiments/33_human_eval.py --package data/processed/revision/study/v1 `
   --ratings revision_ieee_access/02_human_study/evaluation_alberto/ratings.csv --label alberto
 ```
 
-With the second rater, pass both files (the script matches the common items and
-reports partial overlap):
+Both experts completed all 105 items. Pass both files; the script matches the
+common items and reports agreement and the combined estimate:
 
 ```powershell
 python experiments/33_human_eval.py --package data/processed/revision/study/v1 `
   --ratings revision_ieee_access/02_human_study/evaluation_alberto/ratings.csv `
-  --ratings <path>/timothy_ratings.csv --label combined
+  --ratings revision_ieee_access/02_human_study/evaluation_timothy/ratings.csv `
+  --label both_full
 ```
 
 The raw ratings, package and ticket text are confidential and git-ignored. Only

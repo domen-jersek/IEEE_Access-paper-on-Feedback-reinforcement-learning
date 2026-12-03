@@ -133,7 +133,11 @@ boundary tightens: the mean number of intersection-scope votes on the top-5 pool
 20.1 on the familiar panel, 10.0 on duplicate and 3.9 on strict, and the share of
 top-5 candidates with no intersection evidence is 7.1\,\%, 16.1\,\% and 54.0\,\%.
 This follows from filtering one feedback database against different allowed
-histories, not from a change in the lift.
+histories, not from a change in the lift. The database was built on the 878
+familiar-training queries; after group-aware re-splitting, 491 duplicate-training
+and 460 strict-training tickets remain among the judged queries. The rest
+contribute only as candidates. This is part of the evidence-density change and is
+stated as a limitation.
 
 \subsection{Generation regime and provenance}
 All primary runs share one generation regime: the \texttt{gpt-5.6-luna} model at

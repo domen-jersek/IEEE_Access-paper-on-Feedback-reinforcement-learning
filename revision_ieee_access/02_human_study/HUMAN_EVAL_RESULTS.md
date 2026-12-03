@@ -87,6 +87,12 @@ Agreement is poor to slight. The strict-blind arm is at chance on preference.
 This is a result about the task and rubric, not a reason to discard the study:
 it shows that expert procedural correctness is itself a noisy criterion.
 
+On items where both experts chose the same preference (14 familiar, 6 strict blind,
+13 strict conditioned), the familiar strict difference is +0.286 [0.000, +0.536],
+strict blind −0.100 [−0.300, 0.000] and strict conditioned +0.038
+[−0.192, +0.269]. The familiar signal is larger on consensus items but still
+imprecise; the strict arms remain null.
+
 ## 4. Answer length
 
 | Arm | Alberto Spearman | Timothy Spearman | Alberto matched Δ | Timothy matched Δ |
@@ -126,7 +132,10 @@ variation to estimate a stable relationship.
    is much weaker for Timothy.
 4. **The expert study is a validity check, not a gold standard.** Low agreement
    supports the paper's measurement-validity argument: procedural correctness is
-   difficult to operationalize even for experts.
+   difficult to operationalize even for experts. Implied population effects
+   (changed share × combined conditional effect) are +0.065 familiar, −0.038
+   strict blind and +0.020 strict conditioned; all are near zero and inherit the
+   uncertainty of the combined estimates.
 5. **The answer-only design is a limitation.** Timothy noted that team, service
    and subcategory context would have resolved some ambiguities; some items
    depend on whether the ticket was routed correctly. This is a limitation of the

@@ -18,7 +18,8 @@ reported in `HUMAN_EVAL_RESULTS.md`; agreement is low (preference kappa 0.105).
 ```powershell
 python experiments/33_human_eval.py --package data/processed/revision/study/v1 `
   --ratings revision_ieee_access/02_human_study/evaluation_alberto/ratings.csv `
-  --ratings <path>/timothy_ratings.csv --label combined
+  --ratings revision_ieee_access/02_human_study/evaluation_timothy/ratings.csv `
+  --label both_full
 ```
 
 The script:

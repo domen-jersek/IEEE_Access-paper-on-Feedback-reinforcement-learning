@@ -229,8 +229,8 @@ has a dated protocol (`PROTOCOL.md`) and frozen artifacts, but the eval split ha
 already been used; the new analyses are revision-stage, not preregistered.
 
 **Action.** Section 9.2 and Table 3 report mean intervals and changed-only effects;
-median intervals are reported in the text, with the share of unchanged tickets,
-direct contrasts, Holm-adjusted p-values and MDEs. Section 3
+median intervals for all nine cells are in the appendix, with the share of
+unchanged tickets, direct contrasts, Holm-adjusted p-values and MDEs. Section 3
 adds the provenance and pre-specification statement, including what cannot be
 verified retrospectively.
 
@@ -270,7 +270,11 @@ that subset, but it also reduces mean intersection evidence from 20.1 to 3.9 vot
 raises the zero-evidence share from 7.1 % to 54.0 %, and leaves 51.8 % of answers
 unchanged against 12.3 % on familiar. The strict panel is therefore the primary
 generalization test, but it is not a clean manipulation of overlap; we report the
-confound rather than attributing the change to overlap alone.
+confound rather than attributing the change to overlap alone. At the same evidence
+threshold, the 48 strict tickets with at least 10 intersection votes have a blind
+effect of −0.0034 [−0.0373, +0.0283], against −0.2918 for the 53 familiar
+no-match/dense tickets. The strict history does not produce the harm even where
+evidence is comparatively dense.
 
 We also correct the submitted "922 identical-reply tickets" statement. The 922 was
 a shared 300-character reply-opening count, not a count of identical full replies:
@@ -322,8 +326,13 @@ Agreement is low. Overall preference agreement is 31.4 % (Cohen κ=0.105 [0.002,
 κ=−0.054). Timothy rated 89 of 105 A-side replies correct against 62 for Alberto
 and used “both incorrect” zero times, so part of the disagreement is a criterion
 difference. The combined estimate is therefore descriptive, not a consensus truth.
-With 2–7 discordant pairs per arm, this is a validity check, not a confirmatory
-test; we do not claim that either expert confirms harm or benefit.
+On items where both experts chose the same preference, the familiar difference is
++0.286 [0.000, +0.536] (n=14), strict blind −0.100 [−0.300, 0.000] (n=6), and
+strict conditioned +0.038 [−0.192, +0.269] (n=13). With 2–7 discordant pairs per
+arm, this is a validity check, not a confirmatory test; we do not claim that either
+expert confirms harm or benefit. Timothy also noted that team, service and
+subcategory context was missing; this is stated as an answer-only limitation, not
+hidden.
 
 **Action.** New Section 8, Table 8 and Figure 5; the abstract and conclusion state
 that neither expert confirms a difference on new procedures, that the
@@ -541,14 +550,16 @@ what it sees.
 
 **Concern.** Add a concrete blind failure and a calibrated-neutral case.
 
-**Response.** The appendix adds two anonymized cases selected by mechanism, not
-by effect size: one where blind feedback promotes a wrong but popular candidate
-and the generated reply keeps the wrong procedure; one where the calibrated
-prior leaves the ranking unchanged. The conditioned success case is shortened.
-Raw ticket text stays private; the published examples are paraphrased and
-checked for identifying details.
+**Response.** The appendix keeps one anonymized calibrated-neutral case, selected
+by mechanism and not by effect size: one intersection-scope observation
+(0.0 positive, 1.0 negative), the calibrated prior leaves the ranking unchanged,
+and the generated reply is identical to the baseline. We removed the earlier
+blind-failure example because it was not reproducible under the revised pipeline;
+rather than substitute a more favourable case, we state that the examples are
+illustrative, not evidence. Raw ticket text stays private; the published example
+is paraphrased and checked for identifying details.
 
-**Action.** Appendix A.2; the two cases are anonymized and paraphrased.
+**Action.** Appendix A.2; the single case is anonymized and paraphrased.
 
 ### R1-m12 — "For free", "exactly", "standard"
 
@@ -638,8 +649,10 @@ still harms under blind feedback on the familiar panel (−0.0444) and the dupli
 panel (−0.0214); on strict history the effect is +0.0008 [−0.0063,+0.0084], p=.86.
 The finalist is therefore not a general harm-removal configuration, and the paper
 no longer says that calibration removes harm in general. No cell demonstrates a
-positive gain: the submitted +0.0021 and the strict +0.0008 are far below the MDE.
-The conclusion says that no calibrated gain is confirmed.
+gain that replicates across regimes: duplicate conditioned is +0.0149 and above
+its MDE, but it does not replicate on strict, where the conditioned effect is
++0.0093 and below its MDE. The conclusion says that no gain replicates across
+regimes.
 
 **Action.** Abstract, Sections 5, 6 and 11; the phrase "removes the harm for free"
 is deleted, and the finalist is distinguished from the repair ablation cells in

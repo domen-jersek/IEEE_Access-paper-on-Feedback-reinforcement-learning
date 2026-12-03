@@ -59,18 +59,20 @@ evidence, so the panel contrast does not isolate overlap.
    title+subcategory; a conservative prefix variant), group-aware splits, history-only
    retrieval for every retriever, feedback and priors restricted to the same allowed
    rows. The submitted “procedure-disjoint” split is shown not to be procedure-disjoint.
-2. **A controlled decomposition of the repair.** Tuned Laplace under a matched search
-   budget, empirical Bayes, pool-relative scaling, scope and backoff varied one at a
-   time; matched retrievers under one feedback configuration. The retriever-strength
-   conclusion is a scaling artefact.
-3. **A calibrated outcome.** Harm is removed on disjoint history; the remaining
-   conditioned effect is small, metric-dependent and not confirmed after multiplicity
-   correction. A free reply-similarity prior is competitive only where procedures
-   overlap.
-4. **An expert validity check.** 105 blinded ratings from one GFT expert (second
-   pending): no difference on new procedures; on familiar procedures the apparent
-   preference for feedback is explained by reply length; expert and cosine metric
-   diverge. This is suggestive evidence that similarity is not procedural correctness.
+2. **A controlled decomposition of the candidate repairs.** Tuned Laplace under a
+   matched search budget, empirical Bayes, pool-relative scaling, scope and backoff
+   varied one at a time; matched retrievers under one feedback configuration. The
+   retriever-strength conclusion is not supported once lift scale is held fixed.
+3. **A decomposed blind harm and a calibration trade-off.** On the familiar panel,
+   blind harm is concentrated in tickets without a structural match and with dense
+   evidence; the strict panel also removes most feedback evidence, so it is not a
+   clean overlap control. Conditioned effect is positive but imprecise. Calibration
+   trades blind harm against conditioned gain; no configuration removes both.
+4. **A two-expert validity check.** 105 blinded ratings from each of two GFT
+   experts; agreement is low (preference κ=0.105). Neither confirms a difference on
+   new procedures; familiar preference is rater-dependent and length-consistent;
+   expert and cosine metric diverge. This is suggestive evidence that similarity is
+   not procedural correctness.
 
 ## Structure
 
@@ -140,7 +142,8 @@ evidence, so the panel contrast does not isolate overlap.
 - One corpus, one organisation, one language.
 - The strict panel confounds overlap with evidence density and intervention rate;
   the 2×2 decomposition is descriptive, not a causal identification.
-- No external saturation replication.
+- No external saturation replication; no public ticket corpus with comparable
+  procedure labels and resolutions was available.
 - Two experts completed, but agreement is low (preference kappa 0.105); combined
   estimate is descriptive.
 - 105 items, 35 per arm, changed pairs only; underpowered for small effects.
@@ -186,8 +189,8 @@ sentence are updated. See `SIKDD_OVERLAP_AUDIT.md` and
 
 1. Two-expert agreement and combined estimate: complete; Table 8 and abstract
    updated.
-2. Author decisions: final title, license, generated-ablation budget, appendix
-   examples.
+2. Author decisions: final title, license, generated-ablation budget, and the
+   anonymized calibrated-neutral appendix example.
 3. Rewrite `access.tex` on this spine using `REWRITE_MAP.md`.
 4. Compile the manuscript; verify every table/figure reference and number.
 5. Similarity check against SIKDD and final disclosure.

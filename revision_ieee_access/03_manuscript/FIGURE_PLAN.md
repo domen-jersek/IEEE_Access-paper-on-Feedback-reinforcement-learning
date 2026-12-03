@@ -43,8 +43,8 @@ print size, main results separate from exploratory panels.
 
 - State the regime, the evidence source, the number of tickets, and the interval
   method in the caption.
-- For the expert figure, state “one expert; second pending” in the caption, not only
-  in the text.
+- For the expert figure, state “two experts; low agreement (κ=0.105)” in the
+  caption, not only in the text.
 - Do not put “n.s.” without the interval; the interval is the message.
 
 ## Generation

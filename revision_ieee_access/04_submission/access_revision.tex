@@ -225,7 +225,7 @@ decomposition side by side.
 ablation varies the tuned Laplace baseline, empirical-Bayes centering,
 pool-relative scaling, scope and backoff under a matched selection budget. The
 inherited legacy cell ranks 23rd of 25 Laplace configurations on the strict panel.
-A generated grid over four configurations, both protocols and both panels shows
+A generated grid over six configurations, both protocols and both panels shows
 that variants that reduce blind harm also reduce the conditioned effect. No
 configuration produces a gain that replicates across regimes. With one feedback
 configuration, the gain does not decrease across dense, BM25 and hybrid retrieval;
@@ -532,7 +532,11 @@ boundary tightens: the mean number of intersection-scope votes on the top-5 pool
 20.1 on the familiar panel, 10.0 on duplicate and 3.9 on strict, and the share of
 top-5 candidates with no intersection evidence is 7.1\,\%, 16.1\,\% and 54.0\,\%.
 This follows from filtering one feedback database against different allowed
-histories, not from a change in the lift.
+histories, not from a change in the lift. The database was built on the 878
+familiar-training queries; after group-aware re-splitting, 491 duplicate-training
+and 460 strict-training tickets remain among the judged queries. The rest
+contribute only as candidates. This is part of the evidence-density change and is
+stated as a limitation.
 
 \subsection{Generation regime and provenance}
 All primary runs share one generation regime: the \texttt{gpt-5.6-luna} model at
@@ -818,7 +822,11 @@ of unchanged answers is 12.3\,\% (familiar blind), 25.4\,\% (duplicate blind) an
 51.8\,\% (strict blind); for conditioned feedback it is 22.6\,\%, 31.9\,\% and
 55.0\,\%. The panel contrast therefore mixes the removal of structural overlap with
 a large reduction in intervention rate. We report both rather than attributing the
-change to overlap alone.
+change to overlap alone. A matched high-evidence comparison points the same way:
+the strict panel has 48 tickets with at least 10 intersection votes, and their
+blind effect is $-0.0034$ $[-0.0373,+0.0283]$, against $-0.2918$
+$[-0.3556,-0.2270]$ for the 53 familiar no-match/dense tickets. At comparable
+evidence density, strict history does not produce the harm.
 
 The changed-only effects make the same point from the other side. On familiar data
 blind feedback changes 349 answers with a mean of $-0.0506$; on strict it changes
@@ -889,7 +897,7 @@ A comparison that changes scope, prior, scaling and the backoff fallback at once
 cannot isolate the cause. We use a one-factor-at-a-time ablation on dev, with the
 same history-only candidate pools, allowed feedback rows and selection metric for
 every cell. Table~\ref{tab:ablation} reports the retrieval-level top-1 proxy for
-every cell; Table~\ref{tab:generated_ablation} repeats the four main configurations
+every cell; Table~\ref{tab:generated_ablation} repeats the six main configurations
 with generated answers.
 
 \Table[!btp](width=\textwidth){Controlled one-factor-at-a-time ablation on dev
@@ -1149,7 +1157,10 @@ For strict conditioned, the respective values are $0.000$ $[-0.088,+0.088]$,
 $+0.114$ $[-0.057,+0.286]$ and $+0.044$ $[-0.074,+0.162]$. Every interval includes
 zero. The familiar arm is not robust either: Alberto prefers feedback by $+0.147$
 $[0.000,+0.294]$, Timothy by $+0.029$ $[-0.200,+0.257]$, and the combined estimate
-is $+0.074$ $[-0.074,+0.235]$.
+is $+0.074$ $[-0.074,+0.235]$. Multiplying these conditional effects by the
+changed shares (87.7\,\%, 49.1\,\% and 45.5\,\%) gives implied population effects
+of $+0.065$, $-0.038$ and $+0.020$; all are near zero and inherit the uncertainty
+of the combined estimates.
 
 The experts agree poorly. Overall preference agreement is 31.4\,\% (Cohen
 $\kappa=0.105$ $[0.002,0.207]$; PABAK $-0.371$; AC1 $0.162$), and strict-correct
@@ -1157,7 +1168,11 @@ agreement is 63.8\,\% ($\kappa=0.185$ $[0.062,0.301]$). The strict-blind arm is 
 chance on preference (17.1\,\%, $\kappa=-0.054$). Part of the disagreement is a
 criterion difference: Timothy rated 89 of 105 A-side replies correct against 62 for
 Alberto, and used ``both incorrect'' zero times. The combined estimate is therefore
-a descriptive summary, not a consensus truth.
+a descriptive summary, not a consensus truth. On the smaller set where both experts
+chose the same preference, the familiar difference is $+0.286$ $[0.000,+0.536]$
+(n=14), strict blind $-0.100$ $[-0.300,0.000]$ (n=6), and strict conditioned
+$+0.038$ $[-0.192,+0.269]$ (n=13). The familiar signal is larger on consensus
+items but still imprecise; the strict arms remain null.
 
 Both experts see a length difference on the familiar arm. The feedback replies are
 173 characters longer, and the length correlations are $+0.63$ for Alberto and
@@ -1230,9 +1245,10 @@ across seeds; the conditioned result is small enough that seed variation matters
 Median intervals are almost degenerate because most answers are unchanged. The
 median change [95\,\% CI] is $0.000$ $[0.000,0.000]$ for familiar conditioned,
 $-0.0001$ $[-0.0089,0.0000]$ for familiar blind, and $0.000$ $[0.000,0.000]$ for
-strict conditioned; the remaining cells are similarly concentrated at zero. We
-therefore use the mean bootstrap as the primary statistic and report the median to
-make the zero-inflation explicit, not as a test of the effect.
+strict conditioned; Table~\ref{tab:median} reports all nine cells, which are
+similarly concentrated at zero. We therefore use the mean bootstrap as the primary
+statistic and report the median to make the zero-inflation explicit, not as a test
+of the effect.
 
 \subsection{Power and multiplicity}
 The minimum detectable effect at 80\,\% power is 0.0103 for the strict conditioned
@@ -1352,9 +1368,11 @@ therefore not carried into this article, and we make no claim about gate
 performance.
 
 \subsection{Limitations}
-The corpus is a single enterprise in a single language. The expert study uses 105
-changed pairs, 35 per arm; with 2--7 discordant pairs per arm it can detect only
-large differences. Both experts completed the sample, but their agreement is low
+The corpus is a single enterprise in a single language. We did not run an external
+saturation replication because no public ticket corpus with comparable procedure
+labels and resolutions was available; the diagnostic is released for others to
+compute. The expert study uses 105 changed pairs, 35 per arm; with 2--7 discordant
+pairs per arm it can detect only large differences. Both experts completed the sample, but their agreement is low
 (preference $\kappa=0.105$), so the combined estimate is descriptive rather than a
 consensus truth. The answer-only view omits team, service and subcategory context,
 so some expert uncertainty is caused by the design. Procedural correctness is not
@@ -1529,6 +1547,21 @@ EB + pool             & Team            & EB      & 2 & 1   & pool     & 0.80 / 
 Laplace + Backoff     & Backoff         & Laplace & --- & --- & absolute & 0.80 / 0.20 \\
 Legacy Laplace        & Team$\cap$Class & Laplace & --- & --- & absolute & 0.80 / 0.20 \\
 Tuned Laplace         & Team$\cap$Class & Laplace & --- & --- & absolute & dev-selected \\
+\bottomrule
+\end{tabular}}
+
+\Table[!btp](width=\textwidth){Median change in cosine [95\,\% ticket-level
+bootstrap CI] for the primary generated cells. The median is almost degenerate
+because most answers are unchanged; the mean intervals in Table~\ref{tab:generated}
+are the primary statement. Median intervals are reported here for the
+reviewer-requested mean/median comparison.\label{tab:median}}{
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Regime & Conditioned & Blind & Reply similarity \\
+\midrule
+Familiar  & $0.000$ $[0.000,0.000]$ & $-0.0001$ $[-0.0089,0.0000]$ & $0.000$ $[0.000,+0.0031]$ \\
+Duplicate & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ \\
+Strict    & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ \\
 \bottomrule
 \end{tabular}}
 
