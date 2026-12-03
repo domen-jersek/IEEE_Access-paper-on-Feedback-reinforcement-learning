@@ -139,7 +139,7 @@ python -m pytest -q
 ```
 
 The suite covers the data protocol, revision boundaries, the lift formulas, the
-human-eval analysis (including partial overlap) and the frozen configuration.
+human-eval analysis (including two-rater agreement) and the frozen configuration.
 The human-eval tests are `tests/test_human_eval.py`; the data-boundary tests are
 `tests/test_data_protocol.py` and `tests/test_revision_boundaries.py`.
 

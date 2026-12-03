@@ -2,7 +2,7 @@
 
 **Status: two evaluators, 105 items each, descriptive analysis.** Both raters
 completed all 105 items. The study is a validity check, not a confirmatory trial:
-the arms contain only 2–7 discordant pairs per rater, and the two raters agree
+the arms contain only 2-13 discordant pairs per rater, and the two raters agree
 poorly. This document reports the complete sample; it does not claim that the
 experts confirm either the harm or the benefit of the automatic results.
 
