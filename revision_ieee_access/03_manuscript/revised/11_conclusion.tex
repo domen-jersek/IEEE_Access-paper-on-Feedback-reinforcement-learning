@@ -6,12 +6,11 @@ Blind feedback does not have a single effect on generated first replies. On a ra
 split it harms generated replies on average, but the harm is concentrated in
 evaluation tickets that have no structural procedure match in the historical base
 and whose candidate pools carry dense feedback evidence; matched tickets with dense
-evidence are near neutral. The strict structurally disjoint panel shows no average
-cosine loss ($+0.001$), but the interval also permits small negative effects; it
-also removes
-most of the feedback evidence and most of the interventions, so the panel contrast
-cannot attribute the improvement to overlap alone. The conditioned effect is
-positive in every panel but small and imprecise; on full strict history the
+evidence are near neutral. The strict structurally disjoint panel shows no detected
+average cosine loss ($+0.001$), but the interval also permits small negative effects;
+it also removes most of the feedback evidence and most of the interventions, so the
+panel contrast cannot attribute the change to overlap alone. The conditioned effect
+is positive in every panel but small and imprecise; on full strict history the
 mean-based Holm test is significant, but after excluding 161 strict tickets that
 were also development tickets in the selection panels the interval includes zero,
 and on the tickets shared by the familiar and strict panels the paired contrast
@@ -24,12 +23,12 @@ on strict-panel tickets; they agree poorly (preference $\kappa=0.105$), and thei
 familiar-panel correctness advantage is rater-dependent and consistent with reply
 length.
 We conclude that random-split feedback results should report
-evidence density and intervention rate alongside structural overlap, that several
-calibrated configurations attenuate but none eliminates the familiar blind loss and
-Backoff increases it while stronger attenuation generally reduces the conditioned
-gain, and that similarity to one recorded reply is not a direct measure of procedural
+evidence density and intervention rate alongside structural overlap. Several
+calibrated configurations attenuate but none eliminates the familiar blind loss;
+Backoff increases it, and stronger attenuation generally reduces the conditioned
+gain. Similarity to one recorded reply is not a direct measure of procedural
 correctness. The practical recipe is a set
 of hypotheses to test in other corpora, not a general law. The open questions are
-how the findings transfer to a second organization, to real user feedback, and to
-a larger expert sample with routing context; the released artifacts and the frozen
+transfer to a second organization, real user feedback, and a larger expert sample
+with routing context; the released artifacts and the frozen
 protocol make those replications directly comparable.

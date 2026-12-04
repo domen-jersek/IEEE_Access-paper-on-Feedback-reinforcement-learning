@@ -82,36 +82,31 @@ the familiar blind cell explain why the median can be near zero when the mean is
 not.
 
 \textbf{Selection overlap.} The finalist was selected on familiar and duplicate
-dev, but 161 of 427 strict evaluation tickets (37.7\,\%) also appear in those dev
-sets (77 familiar dev, 99 duplicate dev, 15 in both); 89 familiar evaluation tickets
-(22.4\,\%) are duplicate dev and 93 duplicate evaluation tickets (23.4\,\%) are
-familiar dev. Excluding cross-dev tickets, familiar conditioned is $+0.0131$
-$[+0.0013,+0.0255]$ and familiar blind $-0.0367$ $[-0.0542,-0.0199]$; duplicate
-conditioned is $+0.0145$ $[+0.0037,+0.0258]$ and duplicate blind $-0.0203$
-$[-0.0367,-0.0048]$. The familiar no-match/high-evidence subgroup remains at
-$-0.2784$ $[-0.3462,-0.2089]$ ($n=39$), so the subgroup survives exclusion
-(Table~S8b). The strict conditioned estimate becomes $+0.0060$ $[-0.0034,+0.0161]$.
-The excluded strict subset has a higher conditioned mean ($+0.0148$) than the
-retained subset ($+0.0060$), which is consistent with a selection contribution but
-does not establish one. Familiar and duplicate effects are robust; strict
-conditioned loses statistical support rather than reversing sign, so we describe it
-as descriptive and do not claim a selection-independent gain
-(Supplementary Tables~S8 and~S8b).
+dev; 161 of 427 strict evaluation tickets (37.7\,\%) are also dev tickets there,
+and 89 familiar (22.4\,\%) and 93 duplicate (23.4\,\%) evaluation tickets are
+cross-dev. Excluding cross-dev tickets, familiar conditioned is $+0.0131$
+$[+0.0013,+0.0255]$ and blind $-0.0367$ $[-0.0542,-0.0199]$; duplicate
+conditioned is $+0.0145$ $[+0.0037,+0.0258]$ and blind $-0.0203$
+$[-0.0367,-0.0048]$. The familiar no-match/high cell remains $-0.2784$
+$[-0.3462,-0.2089]$ ($n=39$; Table~S8b), so the subgroup survives. Strict
+conditioned becomes $+0.0060$ $[-0.0034,+0.0161]$. Familiar and duplicate effects
+are robust; strict conditioned loses support without reversing sign (Tables~S8
+and~S8b).
 
 \subsection{Practical implications}
 This article suggests a short checklist for teams that use feedback reranking.
 (1)~\emph{Measure overlap and evidence density together}: report the share of
 evaluation tickets that share a full reply, a reply opening, or a
-title+subcategory signature with training, alongside the votes per candidate and
-the share of zero-evidence candidates. (2)~\emph{Align the prior with the allowed
-evidence}: estimate the scope base rate from exactly the feedback rows that are
-admissible, and state the estimator. (3)~\emph{Tune the baseline}: compare against a
-tuned Laplace cell under documented development-set tuning budgets, not only against the inherited
+title+subcategory signature with training, alongside votes per candidate and the
+zero-evidence share. (2)~\emph{Align the prior with the allowed
+evidence}: estimate the scope base rate from exactly the admissible feedback rows
+and state the estimator. (3)~\emph{Tune the baseline}: compare against a
+tuned Laplace cell under documented development-set budgets, not only the inherited
 parameters. (4)~\emph{Add a reply-similarity baseline that uses no LLM judge}: if it
-matches the LLM judge, the judge's advantage may be explained by matching the
-recorded reply rather than by procedural information.
+matches the judge, the advantage may reflect matching the
+recorded reply rather than procedural information.
 (5)~\emph{Check a sample with experts}: use blinded A/B order, per-reply
 correctness, explicit ties and both-incorrect options, and a length control.
-(6)~\emph{Report the intervention rate}: an effect can disappear because the
+(6)~\emph{Report the intervention rate}: an effect can disappear because
 feedback stops changing answers rather than because it becomes safer. These are
-hypotheses to test on other corpora, not a guarantee.
+hypotheses for other corpora, not a guarantee.

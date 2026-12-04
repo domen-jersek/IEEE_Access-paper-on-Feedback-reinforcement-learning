@@ -93,26 +93,24 @@ descriptive subgroup comparison, not a matched control or a randomized contrast.
 The two factors characterize the harmful subset but are not claimed to be a
 necessary or sufficient mechanism. Structural match is retrospective, because it
 requires the evaluation ticket's recorded reply; it is not a deployable routing
-feature. Evidence density is available at inference from the training feedback rows
+feature. Given the recorded routing labels (team and reply-derived intent class),
+evidence density is available at inference from the training feedback rows
 and the baseline pool.
 
-The 53 tickets are not one workflow. They span eight resolving teams (largest 17,
-then 8/8/8/7/3/1/1) and five intent classes (23 offboarding, 17 onboarding, 9 VPN,
-3 software, 1 absence). Excluding the largest team reduces the cell mean from
+The 53 tickets span eight teams (largest 17) and five intent classes (23
+offboarding, 17 onboarding, 9 VPN, 3 software, 1 absence). This is an exploratory
+within-corpus finding: 40 of 53 concern onboarding or offboarding, and the
+sensitivity analyses reuse the same corpus and answers, so they show robustness,
+not independent validation. Excluding the largest team reduces the mean from
 $-0.292$ to $-0.205$ $[-0.278,-0.133]$; every leave-one-team-out estimate remains
-below $-0.13$. The cell also has the highest mean baseline cosine ($0.778$) and the
-shortest mean reference reply (377 characters), against 0.697/2256 for
-matched/high, 0.583/1368 for matched/low, and 0.513/577 for no-match/low. A strong
-baseline leaves less headroom, and short references may be more sensitive to
-wording changes; both remain possible contributors. A median split of the familiar
-panel places the loss in the high-baseline half ($-0.094$ $[-0.119,-0.069]$) rather
-than the low-baseline half ($+0.005$ $[-0.011,+0.021]$), so baseline quality is a
-marker of where the loss occurs. Because baseline cosine also appears in the
-outcome with a negative sign, this association is partly mathematical coupling and
-is not independent evidence of a mechanism. The cell is a diagnostic subgroup, not
-a causal isolation of baseline quality. Supplementary
-Tables~S6 and~S7 report the cell-level values and the full leave-one-team-out
-sequence.
+below $-0.13$. The cell has the highest baseline cosine ($0.778$) and shortest
+reference (377 characters), so a strong baseline leaves less headroom and short
+references may be more sensitive to wording. A median split places the loss in the
+high-baseline half ($-0.094$ $[-0.119,-0.069]$) rather than the low-baseline half
+($+0.005$ $[-0.011,+0.021]$). Because baseline cosine also appears in the outcome,
+this association is partly mathematical coupling and not independent evidence of a
+mechanism; the cell is a diagnostic subgroup, not a causal isolation. Supplementary
+Tables~S6 and~S7 report the cell-level values and the leave-one-team-out sequence.
 
 An OLS model on the
 familiar blind panel with match, high evidence and their interaction gives an
@@ -174,7 +172,9 @@ rank test does not (Holm-adjusted $p=.1965$) and the estimate lies below its run
 strict tickets that also appear in familiar or duplicate dev leaves $+0.0060$
 $[-0.0034,+0.0161]$ (Section X-B). The familiar subgroup itself survives: excluding
 the 89 duplicate-dev tickets leaves the no-match/high-evidence cell at $-0.2784$
-$[-0.3462,-0.2089]$ ($n=39$; Supplementary Table~S8b). ROUGE-L does not confirm it, so we call it small
+$[-0.3462,-0.2089]$ ($n=39$; Supplementary Table~S8b). The subgroup therefore
+survives the selection audit. For the full strict conditioned cell, ROUGE-L does
+not confirm the gain, so we call that effect small
 and metric-dependent rather than robust. The strict protocol contrast survives both corrections
 ($p=.0177$ mean-based, $p=.0322$ rank) but is also below its MDE (0.0101). MDE is a
 design-sensitivity statement, not an additional significance threshold. Two results

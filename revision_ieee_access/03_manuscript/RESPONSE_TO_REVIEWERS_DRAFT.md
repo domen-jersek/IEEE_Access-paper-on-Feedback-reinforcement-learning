@@ -985,7 +985,7 @@ for the central subgroup finding:
    ticket fields, what each judge sees, scope semantics, score thresholds and the
    inherited 200-candidate lists.
 9. **Supplementary statistics.** The separate supplementary PDF contains Tables
-   S1–S7, the expert rubric and the matched-retriever figure; it is attached to the
+   S1-S8b, the expert rubric and the matched-retriever figure; it is attached to the
    submission.
 10. **Judge-protocol interpretation.** The conditioned judge receives two additional
     inputs, the candidate title and the historical reference; the paper now
@@ -993,6 +993,41 @@ for the central subgroup finding:
     reference access alone. This does not affect the central blind-regime analysis.
 
 ---
+
+## Final pre-submission corrections
+
+The final pass adds six local clarifications; no experiment, configuration or
+analysis changed.
+
+1. **Feedback candidate universe.** Section III-E now states that the original
+   175,600 pairs used the top-200 FAISS list from the full 1,595-ticket index, not a
+   list rebuilt from `H`. Every panel filters rows to `q′ ∈ H` and `c′ ∈ H` before
+   counts, priors and lifts, so no outside-`H` text enters an admissible score; the
+   inherited list can still crowd out in-`H` candidates, which is stated as a
+   limitation.
+2. **Absolute answer quality.** Supplementary Table S1c reports mean baseline and
+   post-reranking MiniLM cosine for all nine primary cells. Baseline quality is
+   highest on familiar (0.637) and lowest on strict (0.590), so the panels differ in
+   available headroom.
+3. **Exploratory subgroup.** Section VI now states that the 53-ticket finding is an
+   exploratory within-corpus result; 40 of the 53 tickets concern onboarding or
+   offboarding, and the sensitivity analyses reuse the same corpus and answers, so
+   they establish robustness rather than independent validation of a general
+   mechanism.
+4. **Figure 1.** The heading is now "Evaluation regimes"; the caption states that
+   familiar is a random split while duplicate and prefix are group-aware, and that
+   the evaluation reference is excluded from direct inference while its
+   reply-derived intent class is used, with the recorded team, as a routing label.
+   The Acknowledgment discloses that the artwork was generated with an image model
+   and edited and verified by the authors.
+5. **Statistical wording.** The abstract says “no detected average loss”; Section
+   III-C says that no measured feedback effect enters the split assignment; Section
+   VI separates the subgroup robustness result from the strict-conditioned ROUGE-L
+   result and qualifies evidence density by the availability of recorded routing
+   labels.
+6. **Artifact release.** Section III-H states that the organizational approval covers
+   public redistribution of the anonymized artifacts, and lists exactly which
+   artifacts are released.
 
 ## Evidence index
 
@@ -1036,5 +1071,5 @@ the Overleaf package is the
    submission build.
 5. **DOI and volume.** The manuscript sets volume 14 and year 2026; the DOI remains
    a placeholder assigned by IEEE Access production.
-6. **Author photos and biographies.** The biography text is in place; the photos
-   must be added before submission.
+6. **Author photos and biographies.** Complete; the photos and biographies are in
+   the final PDF.

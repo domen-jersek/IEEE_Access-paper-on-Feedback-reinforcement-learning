@@ -34,25 +34,22 @@ example is paraphrased and contains no personal data.
 
 \emph{A calibrated-neutral case.} Ticket R-1130 has one intersection-scope
 observation (0.0 positive, 1.0 negative). The calibrated lift is bounded, the top-1
-candidate is unchanged, and the generated reply is identical to the baseline
-($\Delta=0$). We observed no change; we cannot establish that an intervention would
-have been unjustified. The case illustrates an unchanged answer, not a general
-explanation for the distribution's mass at zero, which also reflects sparse
-evidence and tied scores. The two cases are illustrative, not a
-sampling of the distribution.
+candidate is unchanged, and the generated reply is identical ($\Delta=0$). We
+cannot establish that an intervention would have been unjustified; the case
+illustrates an unchanged answer, not a general explanation for the mass at zero,
+which also reflects sparse evidence and tied scores. The two cases are illustrative,
+not a sampling of the distribution.
 
 \subsection{Reproduction and artifacts}
 \label{sec:repro}
-A third party can rerun three levels. (i) From the public repository, without
-confidential data: the anonymized per-ticket score artifacts and feedback-score
-databases for the finalist configurations, the de-identified item-level expert
-ratings, the aggregate tables and figures, the human-evaluation analysis, the unit
-tests, and the data-protocol validation on synthetic data. (ii) With the confidential corpus and raw ratings on premises:
-the full pipeline, retrieval panels, generated panels with an API key, and
-reanalysis of the raw expert ratings. (iii) With new
-API calls: generation and judging can be repeated, but hosted models may drift; the
-generation regime and hashes are pinned rather than claiming bit-level
-reproducibility. The generator and judge are the \texttt{gpt-5.6-luna} model at
+A third party can rerun three levels. (i) From the public repository: the anonymized
+per-ticket score artifacts and feedback-score databases, de-identified item-level
+expert ratings, aggregate tables and figures, human-evaluation analysis, unit tests,
+and synthetic-data validation. (ii) With the confidential corpus and raw ratings on
+premises: the full pipeline, retrieval and generated panels with an API key, and
+raw-rating reanalysis. (iii) With new API calls: generation and judging can be
+repeated, but hosted models may drift; the regime and hashes are pinned rather than
+claiming bit-level reproducibility. The generator and judge are the \texttt{gpt-5.6-luna} model at
 temperature 0; the full API identifier is \mbox{\texttt{openai/gpt-5.6-luna}}.
 The generation regime is \texttt{51fd9f4b37e900bb}; the generator system-prompt
 hash is \texttt{524098066b407de3}, and the judge uses the protocol-specific
@@ -60,9 +57,8 @@ hash is \texttt{524098066b407de3}, and the judge uses the protocol-specific
 scaling, Team$\cap$Class scope, top-5 context, and a 100-candidate pool. The
 scope base rate $\pi_s$ is the mean judge score per scope over the allowed training
 rows, with a global fallback. The repository includes the frozen run manifest, the
-table and figure generators, and a license file (MIT for code; CC BY 4.0 for
-documentation and aggregate tables; the original un-anonymized corpus is not
-redistributed).
+table and figure generators, and a license (MIT for code; CC BY 4.0 for
+documentation and aggregate tables).
 
 Supplementary Table~S4 lists the per-cell configuration parameters, and
 Supplementary Table~S5 reports median intervals for all nine primary cells.

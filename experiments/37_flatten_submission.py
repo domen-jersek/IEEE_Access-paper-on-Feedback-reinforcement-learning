@@ -26,7 +26,7 @@ def main() -> int:
         "\\graphicspath{{figures/}{./}}",
     )
     mapping = {
-        "revision_ieee_access/03_manuscript/figures/fig1_regime.pdf": "figures/fig1_regime.pdf",
+        "revision_ieee_access/03_manuscript/figures/fig1_regime_generated.png": "figures/fig1_regime_generated.png",
         "revision_ieee_access/03_manuscript/figures/fig2_generated_effects.pdf": "figures/fig2_generated.pdf",
         "revision_ieee_access/03_manuscript/figures/fig4_lift_saturation.pdf": "figures/fig4_saturation.pdf",
         "revision_ieee_access/03_manuscript/figures/fig3_expert_evaluation.pdf": "figures/fig5_expert.pdf",
@@ -39,7 +39,7 @@ def main() -> int:
 
     shutil.copy2(ROOT / "ieeeaccess.cls", OUT / "ieeeaccess.cls")
     for src, dst in {
-        "revision_ieee_access/03_manuscript/figures/fig1_regime.pdf": FIGS / "fig1_regime.pdf",
+        "revision_ieee_access/03_manuscript/figures/fig1_regime_generated.png": FIGS / "fig1_regime_generated.png",
         "revision_ieee_access/03_manuscript/figures/fig2_generated_effects.pdf": FIGS / "fig2_generated.pdf",
         "revision_ieee_access/03_manuscript/figures/fig5_matched_retrievers.pdf": FIGS / "fig3_matched.pdf",
         "revision_ieee_access/03_manuscript/figures/fig4_lift_saturation.pdf": FIGS / "fig4_saturation.pdf",

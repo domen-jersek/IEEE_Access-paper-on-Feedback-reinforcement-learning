@@ -7,10 +7,10 @@ supplementary PDF:
 access.tex             assembled manuscript (Overleaf main document)
 access_revision.tex    same file, revision name
 supplementary.tex      supplementary source
-supplementary.pdf      supplementary PDF (4 pages)
+supplementary.pdf      supplementary PDF (6 pages)
 ieeeaccess.cls         IEEE Access class
 figures/
-  fig1_regime.pdf      data-regime schematic
+  fig1_regime_generated.png  data-regime schematic (TikZ source: fig1_regime.pdf)
   fig2_generated.pdf   generated-answer effects
   fig3_matched.pdf     matched-retriever comparison (supplementary)
   fig4_saturation.pdf  lift saturation

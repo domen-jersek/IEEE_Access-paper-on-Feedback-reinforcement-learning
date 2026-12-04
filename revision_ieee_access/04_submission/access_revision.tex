@@ -88,7 +88,7 @@ familiar, duplicate-removed and strict disjoint regimes. Blind feedback has no s
 cosine to the recorded reference reply by 0.044 on average, but the loss is
 concentrated in tickets with no structural match and dense evidence ($-0.292$);
 matched tickets with dense evidence are near neutral ($-0.004$). The strict panel
-shows no average loss ($+0.001$ $[-0.006,+0.008]$) but also reduces mean
+shows no detected average loss ($+0.001$ $[-0.006,+0.008]$) but also reduces mean
 intersection-scope evidence from 20.1 to 3.9 votes per candidate and leaves
 52\,\% of answers unchanged, so it does not isolate overlap. Conditioned feedback
 produces small positive cosine changes, but the strict-panel gain is not established
@@ -192,7 +192,6 @@ structural groups over identical full replies or identical title and subcategory
 and a conservative prefix variant; assign whole groups to train, dev and eval; and
 restrict retrieval, BM25 statistics, feedback rows and scope priors to the same
 allowed history. A combined-hash split is shown not to be procedure-disjoint.
-Five group-aware splits are generated for each rule.
 \item \textbf{Blind harm is decomposed.} A two-by-two decomposition of the
 familiar panel crosses structural overlap with feedback evidence. The harm is
 concentrated in tickets without a structural match and with dense evidence; the
@@ -204,9 +203,8 @@ within-panel decomposition side by side.
 varies the tuned Laplace baseline, empirical-Bayes centering, pool-relative
 scaling, scope and backoff under documented development-set tuning budgets. A generated grid
 shows that variants that reduce blind harm also reduce the conditioned effect; the
-familiar loss is attenuated but not eliminated. The matched-retriever
-comparison does not establish a monotone relationship between retriever strength
-and feedback gain once the lift configuration is fixed.
+familiar loss is attenuated but not eliminated. The matched-retriever comparison
+shows no monotone retriever-strength gradient once lift is fixed.
 \item \textbf{An expert validity check separates procedure from similarity.} Two
 blinded experts do not confirm a difference on strict-panel tickets; on familiar-panel
 items the strict-correctness advantage is rater-dependent and consistent with
@@ -316,8 +314,7 @@ compares the components of the candidate repairs, adds a reply-similarity
 baseline that uses no LLM judge and a matched-retriever comparison, and reports a blinded expert
 assessment of procedural correctness. Table~\ref{tab:prior} compares the studies
 side by side. No text, tables or figures are reused; the overlap is limited to the
-cited background, and the connection is disclosed here as required for expanded
-conference versions.
+cited background.
 
 \Table[!btp](width=\textwidth, topskip=8pt){Relationship to the authors' prior conference
 papers. This article shares the corpus and the base pipeline; the data-regime
@@ -426,7 +423,7 @@ boundary. The duplicate split has 878/319/398 tickets; the prefix split has
 856/312/427. The prefix split cannot hit 878/319/398 without splitting its
 299-ticket component; we did not split it. Five seeds were generated for each
 rule; the primary analyses use seed 42 and the other seeds are reported as
-robustness. No outcome enters the assignment. ``Historical'' means membership in the
+robustness. No measured feedback effect enters the assignment. ``Historical'' means membership in the
 simulated training partition, not chronological precedence; the corpus is not
 partitioned by time.
 
@@ -485,16 +482,17 @@ data flow.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig1_regime.pdf}
-\caption{Data regime and allowed history. Retrieval, BM25 statistics, feedback rows
-and scope priors see only the training partition $H$. The evaluation reference is
-used offline to construct structural groups and stays outside retrieval, feedback
-and generation. Dense retrieval is primary; BM25 and hybrid retrieval are alternative
-configurations. The recorded team and reply-derived intent class route the reranker.
-Retrieval scores, filtered historical judgments, scope priors and routing labels feed
-reranking; the generator also receives the evaluation ticket's title and description.
-The conditioned judge uses a historical query's resolution and candidate title, not
-the evaluated ticket's reference.}
+\includegraphics[width=0.88\textwidth]{figures/fig1_regime_generated.png}
+\caption{Evaluation regimes and allowed history. Retrieval, BM25 statistics,
+feedback rows and scope priors see only the training partition $H$. The evaluation
+reference is used offline to construct structural groups and stays outside direct
+inference; only its reply-derived intent class is used with the recorded team as a
+routing label. Dense retrieval
+is primary; BM25 and hybrid are alternatives. Familiar is a random split; duplicate
+and prefix are group-aware. Retrieval scores, filtered historical judgments, scope
+priors and routing labels feed reranking; the generator also receives the query
+title and description. The conditioned judge uses a historical query's resolution
+and candidate title, not the evaluated ticket's reference.}
 \label{fig:regime}
 \end{figure*}
 
@@ -514,10 +512,13 @@ two information configurations rather than isolating reference access alone. A n
 ticket's lift uses the precomputed historical votes in either case. There is no
 reference-aware vote about the new ticket itself.
 
-Each protocol scores the 878 original training queries $\times$ 200 candidates
-$=$ 175,600 pairs at temperature 0 with a pinned model and run date. Each training query is
-judged against 200 candidates, twice the evaluation pool, so that narrow scopes
-retain enough documented evidence. The judge is the \texttt{gpt-5.6-luna} model at
+Each protocol scores 878 training queries $\times$ 200 candidates (175,600 pairs)
+at temperature 0 with a pinned model and run date; the depth is twice the evaluation
+pool so that narrow scopes retain evidence. The original candidate universe was the
+top-200 FAISS list from the full 1,595-ticket index, not a list rebuilt from $H$.
+Every panel filters rows to $q' \in H$ and $c' \in H$ before counts, priors and
+lifts, so no outside-$H$ text enters an admissible score; the inherited list can
+still crowd out in-$H$ candidates, which we treat as a limitation. The judge is the \texttt{gpt-5.6-luna} model at
 temperature 0, with protocol-specific templates (version \texttt{v1}) whose
 template hashes are \texttt{1058c626093e0866} (conditioned) and
 \texttt{5e0b8fb01848aba8} (blind). The conditioned template contains the reference
@@ -906,26 +907,24 @@ descriptive subgroup comparison, not a matched control or a randomized contrast.
 The two factors characterize the harmful subset but are not claimed to be a
 necessary or sufficient mechanism. Structural match is retrospective, because it
 requires the evaluation ticket's recorded reply; it is not a deployable routing
-feature. Evidence density is available at inference from the training feedback rows
+feature. Given the recorded routing labels (team and reply-derived intent class),
+evidence density is available at inference from the training feedback rows
 and the baseline pool.
 
-The 53 tickets are not one workflow. They span eight resolving teams (largest 17,
-then 8/8/8/7/3/1/1) and five intent classes (23 offboarding, 17 onboarding, 9 VPN,
-3 software, 1 absence). Excluding the largest team reduces the cell mean from
+The 53 tickets span eight teams (largest 17) and five intent classes (23
+offboarding, 17 onboarding, 9 VPN, 3 software, 1 absence). This is an exploratory
+within-corpus finding: 40 of 53 concern onboarding or offboarding, and the
+sensitivity analyses reuse the same corpus and answers, so they show robustness,
+not independent validation. Excluding the largest team reduces the mean from
 $-0.292$ to $-0.205$ $[-0.278,-0.133]$; every leave-one-team-out estimate remains
-below $-0.13$. The cell also has the highest mean baseline cosine ($0.778$) and the
-shortest mean reference reply (377 characters), against 0.697/2256 for
-matched/high, 0.583/1368 for matched/low, and 0.513/577 for no-match/low. A strong
-baseline leaves less headroom, and short references may be more sensitive to
-wording changes; both remain possible contributors. A median split of the familiar
-panel places the loss in the high-baseline half ($-0.094$ $[-0.119,-0.069]$) rather
-than the low-baseline half ($+0.005$ $[-0.011,+0.021]$), so baseline quality is a
-marker of where the loss occurs. Because baseline cosine also appears in the
-outcome with a negative sign, this association is partly mathematical coupling and
-is not independent evidence of a mechanism. The cell is a diagnostic subgroup, not
-a causal isolation of baseline quality. Supplementary
-Tables~S6 and~S7 report the cell-level values and the full leave-one-team-out
-sequence.
+below $-0.13$. The cell has the highest baseline cosine ($0.778$) and shortest
+reference (377 characters), so a strong baseline leaves less headroom and short
+references may be more sensitive to wording. A median split places the loss in the
+high-baseline half ($-0.094$ $[-0.119,-0.069]$) rather than the low-baseline half
+($+0.005$ $[-0.011,+0.021]$). Because baseline cosine also appears in the outcome,
+this association is partly mathematical coupling and not independent evidence of a
+mechanism; the cell is a diagnostic subgroup, not a causal isolation. Supplementary
+Tables~S6 and~S7 report the cell-level values and the leave-one-team-out sequence.
 
 An OLS model on the
 familiar blind panel with match, high evidence and their interaction gives an
@@ -987,7 +986,9 @@ rank test does not (Holm-adjusted $p=.1965$) and the estimate lies below its run
 strict tickets that also appear in familiar or duplicate dev leaves $+0.0060$
 $[-0.0034,+0.0161]$ (Section X-B). The familiar subgroup itself survives: excluding
 the 89 duplicate-dev tickets leaves the no-match/high-evidence cell at $-0.2784$
-$[-0.3462,-0.2089]$ ($n=39$; Supplementary Table~S8b). ROUGE-L does not confirm it, so we call it small
+$[-0.3462,-0.2089]$ ($n=39$; Supplementary Table~S8b). The subgroup therefore
+survives the selection audit. For the full strict conditioned cell, ROUGE-L does
+not confirm the gain, so we call that effect small
 and metric-dependent rather than robust. The strict protocol contrast survives both corrections
 ($p=.0177$ mean-based, $p=.0322$ rank) but is also below its MDE (0.0101). MDE is a
 design-sensitivity statement, not an additional significance threshold. Two results
@@ -1583,39 +1584,34 @@ the familiar blind cell explain why the median can be near zero when the mean is
 not.
 
 \textbf{Selection overlap.} The finalist was selected on familiar and duplicate
-dev, but 161 of 427 strict evaluation tickets (37.7\,\%) also appear in those dev
-sets (77 familiar dev, 99 duplicate dev, 15 in both); 89 familiar evaluation tickets
-(22.4\,\%) are duplicate dev and 93 duplicate evaluation tickets (23.4\,\%) are
-familiar dev. Excluding cross-dev tickets, familiar conditioned is $+0.0131$
-$[+0.0013,+0.0255]$ and familiar blind $-0.0367$ $[-0.0542,-0.0199]$; duplicate
-conditioned is $+0.0145$ $[+0.0037,+0.0258]$ and duplicate blind $-0.0203$
-$[-0.0367,-0.0048]$. The familiar no-match/high-evidence subgroup remains at
-$-0.2784$ $[-0.3462,-0.2089]$ ($n=39$), so the subgroup survives exclusion
-(Table~S8b). The strict conditioned estimate becomes $+0.0060$ $[-0.0034,+0.0161]$.
-The excluded strict subset has a higher conditioned mean ($+0.0148$) than the
-retained subset ($+0.0060$), which is consistent with a selection contribution but
-does not establish one. Familiar and duplicate effects are robust; strict
-conditioned loses statistical support rather than reversing sign, so we describe it
-as descriptive and do not claim a selection-independent gain
-(Supplementary Tables~S8 and~S8b).
+dev; 161 of 427 strict evaluation tickets (37.7\,\%) are also dev tickets there,
+and 89 familiar (22.4\,\%) and 93 duplicate (23.4\,\%) evaluation tickets are
+cross-dev. Excluding cross-dev tickets, familiar conditioned is $+0.0131$
+$[+0.0013,+0.0255]$ and blind $-0.0367$ $[-0.0542,-0.0199]$; duplicate
+conditioned is $+0.0145$ $[+0.0037,+0.0258]$ and blind $-0.0203$
+$[-0.0367,-0.0048]$. The familiar no-match/high cell remains $-0.2784$
+$[-0.3462,-0.2089]$ ($n=39$; Table~S8b), so the subgroup survives. Strict
+conditioned becomes $+0.0060$ $[-0.0034,+0.0161]$. Familiar and duplicate effects
+are robust; strict conditioned loses support without reversing sign (Tables~S8
+and~S8b).
 
 \subsection{Practical implications}
 This article suggests a short checklist for teams that use feedback reranking.
 (1)~\emph{Measure overlap and evidence density together}: report the share of
 evaluation tickets that share a full reply, a reply opening, or a
-title+subcategory signature with training, alongside the votes per candidate and
-the share of zero-evidence candidates. (2)~\emph{Align the prior with the allowed
-evidence}: estimate the scope base rate from exactly the feedback rows that are
-admissible, and state the estimator. (3)~\emph{Tune the baseline}: compare against a
-tuned Laplace cell under documented development-set tuning budgets, not only against the inherited
+title+subcategory signature with training, alongside votes per candidate and the
+zero-evidence share. (2)~\emph{Align the prior with the allowed
+evidence}: estimate the scope base rate from exactly the admissible feedback rows
+and state the estimator. (3)~\emph{Tune the baseline}: compare against a
+tuned Laplace cell under documented development-set budgets, not only the inherited
 parameters. (4)~\emph{Add a reply-similarity baseline that uses no LLM judge}: if it
-matches the LLM judge, the judge's advantage may be explained by matching the
-recorded reply rather than by procedural information.
+matches the judge, the advantage may reflect matching the
+recorded reply rather than procedural information.
 (5)~\emph{Check a sample with experts}: use blinded A/B order, per-reply
 correctness, explicit ties and both-incorrect options, and a length control.
-(6)~\emph{Report the intervention rate}: an effect can disappear because the
+(6)~\emph{Report the intervention rate}: an effect can disappear because
 feedback stops changing answers rather than because it becomes safer. These are
-hypotheses to test on other corpora, not a guarantee.
+hypotheses for other corpora, not a guarantee.
 
 % ---- 11_conclusion.tex ----
 % ============================================================================
@@ -1626,12 +1622,11 @@ Blind feedback does not have a single effect on generated first replies. On a ra
 split it harms generated replies on average, but the harm is concentrated in
 evaluation tickets that have no structural procedure match in the historical base
 and whose candidate pools carry dense feedback evidence; matched tickets with dense
-evidence are near neutral. The strict structurally disjoint panel shows no average
-cosine loss ($+0.001$), but the interval also permits small negative effects; it
-also removes
-most of the feedback evidence and most of the interventions, so the panel contrast
-cannot attribute the improvement to overlap alone. The conditioned effect is
-positive in every panel but small and imprecise; on full strict history the
+evidence are near neutral. The strict structurally disjoint panel shows no detected
+average cosine loss ($+0.001$), but the interval also permits small negative effects;
+it also removes most of the feedback evidence and most of the interventions, so the
+panel contrast cannot attribute the change to overlap alone. The conditioned effect
+is positive in every panel but small and imprecise; on full strict history the
 mean-based Holm test is significant, but after excluding 161 strict tickets that
 were also development tickets in the selection panels the interval includes zero,
 and on the tickets shared by the familiar and strict panels the paired contrast
@@ -1644,14 +1639,14 @@ on strict-panel tickets; they agree poorly (preference $\kappa=0.105$), and thei
 familiar-panel correctness advantage is rater-dependent and consistent with reply
 length.
 We conclude that random-split feedback results should report
-evidence density and intervention rate alongside structural overlap, that several
-calibrated configurations attenuate but none eliminates the familiar blind loss and
-Backoff increases it while stronger attenuation generally reduces the conditioned
-gain, and that similarity to one recorded reply is not a direct measure of procedural
+evidence density and intervention rate alongside structural overlap. Several
+calibrated configurations attenuate but none eliminates the familiar blind loss;
+Backoff increases it, and stronger attenuation generally reduces the conditioned
+gain. Similarity to one recorded reply is not a direct measure of procedural
 correctness. The practical recipe is a set
 of hypotheses to test in other corpora, not a general law. The open questions are
-how the findings transfer to a second organization, to real user feedback, and to
-a larger expert sample with routing context; the released artifacts and the frozen
+transfer to a second organization, real user feedback, and a larger expert sample
+with routing context; the released artifacts and the frozen
 protocol make those replications directly comparable.
 
 % ---- 12_appendix.tex ----
@@ -1691,25 +1686,22 @@ example is paraphrased and contains no personal data.
 
 \emph{A calibrated-neutral case.} Ticket R-1130 has one intersection-scope
 observation (0.0 positive, 1.0 negative). The calibrated lift is bounded, the top-1
-candidate is unchanged, and the generated reply is identical to the baseline
-($\Delta=0$). We observed no change; we cannot establish that an intervention would
-have been unjustified. The case illustrates an unchanged answer, not a general
-explanation for the distribution's mass at zero, which also reflects sparse
-evidence and tied scores. The two cases are illustrative, not a
-sampling of the distribution.
+candidate is unchanged, and the generated reply is identical ($\Delta=0$). We
+cannot establish that an intervention would have been unjustified; the case
+illustrates an unchanged answer, not a general explanation for the mass at zero,
+which also reflects sparse evidence and tied scores. The two cases are illustrative,
+not a sampling of the distribution.
 
 \subsection{Reproduction and artifacts}
 \label{sec:repro}
-A third party can rerun three levels. (i) From the public repository, without
-confidential data: the anonymized per-ticket score artifacts and feedback-score
-databases for the finalist configurations, the de-identified item-level expert
-ratings, the aggregate tables and figures, the human-evaluation analysis, the unit
-tests, and the data-protocol validation on synthetic data. (ii) With the confidential corpus and raw ratings on premises:
-the full pipeline, retrieval panels, generated panels with an API key, and
-reanalysis of the raw expert ratings. (iii) With new
-API calls: generation and judging can be repeated, but hosted models may drift; the
-generation regime and hashes are pinned rather than claiming bit-level
-reproducibility. The generator and judge are the \texttt{gpt-5.6-luna} model at
+A third party can rerun three levels. (i) From the public repository: the anonymized
+per-ticket score artifacts and feedback-score databases, de-identified item-level
+expert ratings, aggregate tables and figures, human-evaluation analysis, unit tests,
+and synthetic-data validation. (ii) With the confidential corpus and raw ratings on
+premises: the full pipeline, retrieval and generated panels with an API key, and
+raw-rating reanalysis. (iii) With new API calls: generation and judging can be
+repeated, but hosted models may drift; the regime and hashes are pinned rather than
+claiming bit-level reproducibility. The generator and judge are the \texttt{gpt-5.6-luna} model at
 temperature 0; the full API identifier is \mbox{\texttt{openai/gpt-5.6-luna}}.
 The generation regime is \texttt{51fd9f4b37e900bb}; the generator system-prompt
 hash is \texttt{524098066b407de3}, and the judge uses the protocol-specific
@@ -1717,9 +1709,8 @@ hash is \texttt{524098066b407de3}, and the judge uses the protocol-specific
 scaling, Team$\cap$Class scope, top-5 context, and a 100-candidate pool. The
 scope base rate $\pi_s$ is the mean judge score per scope over the allowed training
 rows, with a global fallback. The repository includes the frozen run manifest, the
-table and figure generators, and a license file (MIT for code; CC BY 4.0 for
-documentation and aggregate tables; the original un-anonymized corpus is not
-redistributed).
+table and figure generators, and a license (MIT for code; CC BY 4.0 for
+documentation and aggregate tables).
 
 Supplementary Table~S4 lists the per-cell configuration parameters, and
 Supplementary Table~S5 reports median intervals for all nine primary cells.
@@ -1828,7 +1819,9 @@ support the main claim.
 Large language model assistance (including DeepSeek-V4.1 Flash \cite{b33}, run in
 max-reasoning mode via OpenRouter) was used for language editing, manuscript
 structuring, drafting of revision text and response material, and implementation
-support for analysis scripts. The LLM-judge feedback scoring is a described
+support for analysis scripts. The Figure~1 artwork was generated with an image model
+and edited by the authors to match the manuscript; its labels and data flow were
+verified against the implementation. The LLM-judge feedback scoring is a described
 experimental component (Section~\ref{sec:data}), not AI-generated article text, and
 is cited at each point of use in the main text. All experimental design, data
 collection, results, conceptual framing, analysis and interpretation are the
@@ -1840,13 +1833,8 @@ he has worked with the Artificial Intelligence Department (E3), Jo\v{z}ef Stefan
 Institute, within the HumAIne project. His interests include retrieval-augmented
 generation, large language models as evaluators, and feedback-driven ranking.
 \end{IEEEbiography}
-
-
 \begin{IEEEbiography}[{\includegraphics[width=0.85in,height=1.0in,clip,keepaspectratio]{blaz.jpg}}]{Blaž Kažič} is a researcher at the Artificial Intelligence Department (E3), Jožef Stefan Institute, Slovenia. He received a degree in electrical engineering from the University of Ljubljana and a Ph.D. in Information and Communication Technologies from the Jožef Stefan International Postgraduate School. His research spans machine learning, probabilistic modeling, and time-series forecasting, with applications in mobility, energy, and manufacturing. His current work focuses on retrieval-augmented generation, knowledge-grounded language models, and the evaluation of agentic systems, including the safety and reliability of language models.
 \end{IEEEbiography}
-
-
-
 \begin{IEEEbiography}[{\includegraphics[width=0.85in,height=1.0in,clip,keepaspectratio]{klemen.jpg}}]{Klemen Kenda} is a researcher at the Artificial
 Intelligence Department (E3), Jožef Stefan Institute. He received his PhD in
 Information and Communication Technologies from the Jožef Stefan International

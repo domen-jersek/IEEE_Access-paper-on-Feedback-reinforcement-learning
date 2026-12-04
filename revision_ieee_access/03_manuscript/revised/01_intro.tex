@@ -78,7 +78,6 @@ structural groups over identical full replies or identical title and subcategory
 and a conservative prefix variant; assign whole groups to train, dev and eval; and
 restrict retrieval, BM25 statistics, feedback rows and scope priors to the same
 allowed history. A combined-hash split is shown not to be procedure-disjoint.
-Five group-aware splits are generated for each rule.
 \item \textbf{Blind harm is decomposed.} A two-by-two decomposition of the
 familiar panel crosses structural overlap with feedback evidence. The harm is
 concentrated in tickets without a structural match and with dense evidence; the
@@ -90,9 +89,8 @@ within-panel decomposition side by side.
 varies the tuned Laplace baseline, empirical-Bayes centering, pool-relative
 scaling, scope and backoff under documented development-set tuning budgets. A generated grid
 shows that variants that reduce blind harm also reduce the conditioned effect; the
-familiar loss is attenuated but not eliminated. The matched-retriever
-comparison does not establish a monotone relationship between retriever strength
-and feedback gain once the lift configuration is fixed.
+familiar loss is attenuated but not eliminated. The matched-retriever comparison
+shows no monotone retriever-strength gradient once lift is fixed.
 \item \textbf{An expert validity check separates procedure from similarity.} Two
 blinded experts do not confirm a difference on strict-panel tickets; on familiar-panel
 items the strict-correctness advantage is rater-dependent and consistent with
