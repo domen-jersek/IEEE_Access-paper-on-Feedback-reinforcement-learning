@@ -6,12 +6,12 @@ Table~\ref{tab:generated} and Figure~\ref{fig:generated} report generated-answer
 effects under the three data regimes with the frozen configuration (empirical Bayes,
 $\kappa=2$, Team$\cap$Class, absolute scaling). Blind feedback changes cosine by
 $-0.0444$ $[-0.0606,-0.0285]$ on the familiar panel and becomes indistinguishable from zero
-under strict disjointness ($+0.0008$ $[-0.0063,+0.0084]$, $p=.86$). The direct
+under strict disjointness ($+0.0008$ $[-0.0063,+0.0084]$, unadjusted $p=.86$). The direct
 protocol contrast falls from $+0.0549$ $[+0.0389,+0.0710]$ to $+0.0085$
 $[+0.0016,+0.0158]$. The conditioned effect is positive in every regime
 ($+0.0093$ to $+0.0149$); on the strict panel its cosine interval excludes zero
 and the mean-based Holm test is significant ($p=.0285$), while the rank test is
-marginal ($p=.066$), ROUGE-L is not significant, and the estimate lies below the
+marginal (unadjusted $p=.066$), ROUGE-L is not significant, and the estimate lies below the
 study's 80\,\% MDE (0.0103). We therefore describe it as a small, metric-dependent
 effect, not as a robust gain.
 
@@ -169,10 +169,12 @@ primary family the mean-based Holm $p$-values are .0006 (familiar blind), .0156
 (duplicate blind), .835 (strict blind), .094 (familiar conditioned), .0085
 (duplicate conditioned) and .029 (strict conditioned). The strict conditioned
 effect therefore survives the test that matches the reported mean, although the
-rank test does not ($p=.1965$) and the estimate lies below its run-specific MDE
+rank test does not (Holm-adjusted $p=.1965$) and the estimate lies below its run-specific MDE
 (0.0103). This full-panel estimate is not selection-independent: excluding 161
 strict tickets that also appear in familiar or duplicate dev leaves $+0.0060$
-$[-0.0034,+0.0161]$ (Section X-A). ROUGE-L does not confirm it, so we call it small
+$[-0.0034,+0.0161]$ (Section X-B). The familiar subgroup itself survives: excluding
+the 89 duplicate-dev tickets leaves the no-match/high-evidence cell at $-0.2784$
+$[-0.3462,-0.2089]$ ($n=39$; Supplementary Table~S8b). ROUGE-L does not confirm it, so we call it small
 and metric-dependent rather than robust. The strict protocol contrast survives both corrections
 ($p=.0177$ mean-based, $p=.0322$ rank) but is also below its MDE (0.0101). MDE is a
 design-sensitivity statement, not an additional significance threshold. Two results

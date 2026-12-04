@@ -94,7 +94,7 @@ Backoff fallback at once. Report EB with pool scaling at Team and
 Team∩Class, and Laplace at Backoff, so each factor is isolated.
 
 **Response.** We agree, and we replaced the bundled comparison with a
-component-wise configuration ablation on dev under a matched selection budget. On the
+component-wise configuration ablation on dev under documented development-set tuning budgets. On the
 duplicate panel the retrieval-level top-1 proxy is: legacy Laplace +0.0370
 [0.0180, 0.0567]; tuned Laplace +0.0423 [0.0248, 0.0614]; Laplace + pool scaling
 +0.0273 [0.0146, 0.0420]; EB κ=2 absolute +0.0497 [0.0319, 0.0688]; EB + pool
@@ -451,9 +451,11 @@ allowed training rows, with a global fallback when a scope has no rows. The per-
 provenance table.
 
 A third party can rerun three levels. (i) From the public repository, without
-confidential data: all aggregate tables and figures, the human-evaluation
-analysis from aggregate CSVs, the unit tests, and the data-protocol validation on
-synthetic data. (ii) With the confidential corpus on premises: the full pipeline,
+confidential credentials: the anonymized per-ticket score artifacts and
+feedback-score databases for the finalist configurations, the de-identified
+item-level expert ratings, all aggregate tables and figures, the human-evaluation
+analysis, the unit tests, and the data-protocol validation on synthetic data.
+(ii) With the confidential corpus on premises: the full pipeline,
 retrieval panels and generated panels with an API key. (iii) With new API calls:
 generation and judging can be repeated, but hosted models may drift; the regime
 and hashes are pinned rather than claiming bit-level reproducibility.
@@ -462,7 +464,8 @@ and hashes are pinned rather than claiming bit-level reproducibility.
 and the provenance table give κ, λ, π_s and the per-cell settings; the
 reproducibility appendix states the three levels. License: the repository now contains `LICENSE` (MIT for code) and
 `LICENSE-DOCS.md` (CC BY 4.0 for documentation and aggregate tables). The
-confidential tickets, feedback pairs and generated answers are not released.
+released artifacts contain only anonymized text and de-identified ratings; the
+original un-anonymized enterprise corpus is not redistributed.
 
 ## Reviewer 1 — minor comments
 
@@ -488,7 +491,7 @@ sweep grid.
 **Concern.** State the main finding in plain terms first; remove terms defined
 only in the body.
 
-**Response.** The abstract is rewritten to ~200 words: problem, data regime,
+**Response.** The abstract is rewritten to ~240 words: problem, data regime,
 three findings, limitation. "Pool-relative scaling" and "ceiling recovery" are
 removed from the abstract.
 
@@ -892,7 +895,7 @@ neither measures resolution success.
 **Concern.** State objective, methodology, main results and limitations;
 present insignificant results without overestimating them.
 
-**Response.** New ~230-word abstract with that structure; no "for free", no
+**Response.** New ~240-word abstract with that structure; no "for free", no
 "opposite sign" causal claim, no ceiling recovery. It states that blind harm is
 concentrated in no-match, evidence-dense tickets; that the strict panel also
 reduces evidence density and the intervention rate; that the conditioned gain is

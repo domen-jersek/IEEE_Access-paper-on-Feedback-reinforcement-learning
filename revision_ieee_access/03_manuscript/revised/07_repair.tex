@@ -54,9 +54,10 @@ ratio from 2.30 to 0.50 on duplicate and from 0.95 to 0.21 on strict. Scale is
 therefore a strong candidate explanation for the baseline behaviour; this
 component-wise comparison does not establish that scale is its sole cause, and the
 prior alone is not sufficient. On
-the duplicate panel the empirical-Bayes absolute cell reaches $+0.0497$, but the
-scope change to Team costs about half of that ($+0.0238$ to $+0.0132$) and the
-backoff does not recover it ($+0.0217$). On the strict panel every conditioned cell is at or below zero. The blind proxy
+the duplicate panel the empirical-Bayes absolute cell reaches $+0.0497$. Adding pool
+scaling reduces it to $+0.0238$, and holding that scaling fixed, changing the scope
+to Team reduces it further to $+0.0132$; the backoff does not recover it
+($+0.0217$). On the strict panel every conditioned cell is at or below zero. The blind proxy
 tells a different story: on the strict panel the legacy, tuned, pool-scaled,
 EB-absolute, EB+pool and Team cells are negative (legacy $-0.0128$ to Team
 $-0.0017$), and Backoff is $+0.0017$ with an interval that includes zero. The

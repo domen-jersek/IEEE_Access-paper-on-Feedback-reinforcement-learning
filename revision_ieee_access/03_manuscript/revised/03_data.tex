@@ -104,15 +104,15 @@ data flow.
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig1_regime.pdf}
-\caption{Data regime and allowed history. The retriever, BM25 statistics, feedback
-rows and scope priors see only the training partition $H$; the evaluation ticket's
-reference reply stays outside the boundary. The recorded resolving team and the
-reply-derived intent class are used for routing. The dense index and BM25 statistics
-feed retrieval; retrieval scores, historical feedback rows, scope priors and routing
-labels feed reranking; the reference text itself is not passed to retrieval or
-generation. The conditioned
-judge uses a historical query's resolution and candidate title, not the evaluated
-ticket's reference.}
+\caption{Data regime and allowed history. Retrieval, BM25 statistics, feedback rows
+and scope priors see only the training partition $H$. The evaluation reference is
+used offline to construct structural groups and stays outside retrieval, feedback
+and generation. Dense retrieval is primary; BM25 and hybrid retrieval are alternative
+configurations. The recorded team and reply-derived intent class route the reranker.
+Retrieval scores, filtered historical judgments, scope priors and routing labels feed
+reranking; the generator also receives the evaluation ticket's title and description.
+The conditioned judge uses a historical query's resolution and candidate title, not
+the evaluated ticket's reference.}
 \label{fig:regime}
 \end{figure*}
 
@@ -203,21 +203,21 @@ rather than claiming a registration that does not exist. The analysis protocol a
 the frozen artifact hashes are dated and archived.
 
 \subsection{Data availability and ethics}
-The enterprise tickets are confidential and the original corpus is not
-redistributed. Organizational approval was obtained for research use, including
-processing the anonymized ticket text through the hosted model API and the expert
-assessment. The
+The enterprise tickets are confidential; the original un-anonymized corpus is not
+redistributed. Organizational approval was obtained for research use and for public
+redistribution of the anonymized artifacts released with this article, including
+hosted API processing and the expert assessment. The
 assessment used internal employees, voluntary participation, anonymized tickets and
-aggregate reporting only; no identifiable personal data were collected. No separate
+de-identified reporting; no identifiable personal data were collected. No separate
 ethics-board approval was obtained; the study was conducted under the
 organizational research approval, and the approval letter can be provided on
-request. The code, judge prompts, anonymized per-ticket score artifacts for the
-finalist configurations (with the anonymized text they score), run manifests,
-aggregate tables and figure generators are released in the project repository at
-\url{https://github.com/domen-jersek/IEEE_Access-paper-on-Feedback-reinforcement-learning};
-the feedback-pair tables and raw generated answers remain closed, and the original
-enterprise corpus is not redistributed. The repository includes a
+request. The code, judge prompts, de-identified per-ticket score artifacts for the
+finalist configurations (including the anonymized ticket text, reference replies and
+generated answers they score), feedback-score databases, de-identified item-level
+expert ratings, run manifests, aggregate tables and figure generators are released
+in the project repository at
+\url{https://github.com/domen-jersek/IEEE_Access-paper-on-Feedback-reinforcement-learning}.
+The repository includes a
 license file: code is released under MIT and documentation and aggregate tables
-under CC BY 4.0. The expert study used anonymized tickets, stored ratings without
-ticket text in any external service, and reports only aggregates. The Appendix
+under CC BY 4.0. The Appendix
 states exactly what a third party can rerun.

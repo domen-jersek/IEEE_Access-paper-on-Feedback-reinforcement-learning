@@ -85,13 +85,13 @@ audit, the controlled ablation, the reply-similarity baseline, the matched-retri
 comparison, the statistical sensitivity analysis and the expert evaluation. No
 text, tables or figures are reused.
 
-The code and aggregate tables are available in the public repository. The ticket
-text, feedback pairs and generated answers remain confidential under the data
-agreement; the manuscript states exactly what a third party can rerun and what
-requires on-premises access. The code is released under MIT; documentation and aggregate tables under CC BY
-4.0; the confidential data are not released. The expert evaluation used
-anonymized tickets and stored ratings without ticket text; no ticket text or raw
-ratings are released.
+The code, aggregate tables, anonymized per-ticket score artifacts, feedback-score
+databases and de-identified item-level expert ratings are available in the public
+repository. The original un-anonymized enterprise corpus is not redistributed; the
+manuscript states exactly what a third party can rerun and what requires on-premises
+access. The code is released under MIT; documentation and aggregate tables under CC
+BY 4.0. The expert evaluation used anonymized tickets and stored ratings without
+ticket text.
 
 We hope the revision meets the concerns of both reviewers and the editor. We
 would be glad to provide any additional material.

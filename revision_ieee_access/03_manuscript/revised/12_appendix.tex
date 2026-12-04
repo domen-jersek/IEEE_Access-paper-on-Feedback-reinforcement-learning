@@ -28,7 +28,8 @@ generic form-completion reply; cosine falls to $0.127$, a change of $-0.778$. Th
 ticket has no prefix-group match with training, and every baseline top-5 candidate
 carries 13--14 intersection-scope votes. This is the harmful cell of
 Table~\ref{tab:decomposition} in a single ticket: dense evidence moves the ranking,
-and the moved-to procedure is plausible in tone but wrong for the request. The
+and we interpret the moved-to procedure as plausible in tone but wrong for the
+request. This ticket did not receive independent expert assessment. The
 example is paraphrased and contains no personal data.
 
 \emph{A calibrated-neutral case.} Ticket R-1130 has one intersection-scope
@@ -43,10 +44,10 @@ sampling of the distribution.
 \subsection{Reproduction and artifacts}
 \label{sec:repro}
 A third party can rerun three levels. (i) From the public repository, without
-confidential data: the anonymized per-ticket score artifacts for the finalist
-configurations, the aggregate tables and figures, the human-evaluation analysis
-from committed aggregate tables, the unit tests, and the data-protocol validation
-on synthetic data. (ii) With the confidential corpus and raw ratings on premises:
+confidential data: the anonymized per-ticket score artifacts and feedback-score
+databases for the finalist configurations, the de-identified item-level expert
+ratings, the aggregate tables and figures, the human-evaluation analysis, the unit
+tests, and the data-protocol validation on synthetic data. (ii) With the confidential corpus and raw ratings on premises:
 the full pipeline, retrieval panels, generated panels with an API key, and
 reanalysis of the raw expert ratings. (iii) With new
 API calls: generation and judging can be repeated, but hosted models may drift; the
@@ -60,7 +61,8 @@ scaling, Team$\cap$Class scope, top-5 context, and a 100-candidate pool. The
 scope base rate $\pi_s$ is the mean judge score per scope over the allowed training
 rows, with a global fallback. The repository includes the frozen run manifest, the
 table and figure generators, and a license file (MIT for code; CC BY 4.0 for
-documentation and aggregate tables; confidential data not released).
+documentation and aggregate tables; the original un-anonymized corpus is not
+redistributed).
 
 Supplementary Table~S4 lists the per-cell configuration parameters, and
 Supplementary Table~S5 reports median intervals for all nine primary cells.

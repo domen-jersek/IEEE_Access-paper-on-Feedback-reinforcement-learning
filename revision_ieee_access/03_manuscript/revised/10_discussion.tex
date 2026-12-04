@@ -44,8 +44,8 @@ gold-standard expert criterion.
 \textbf{Construct validity.} Cosine similarity to a single reference reply is a
 proxy for usefulness, not resolution success; a ticket may admit several valid
 replies. The expert assessment reduces this threat but does not eliminate it: the
-expert judges procedural correctness from the ticket and the two replies, and the
-rubric is sensitive to answer length. The feedback judge is resolution-informed on
+expert judges procedural correctness from the ticket and the two replies, and
+rubric scores are associated with answer length in this sample. The feedback judge is resolution-informed on
 historical pairs, so it measures procedural equivalence to a recorded resolution,
 not the usefulness of a reply to a new user. BGE cosine is a secondary metric on the
 same generated answers, not an independent procedural label; BERTScore was not
@@ -106,7 +106,7 @@ title+subcategory signature with training, alongside the votes per candidate and
 the share of zero-evidence candidates. (2)~\emph{Align the prior with the allowed
 evidence}: estimate the scope base rate from exactly the feedback rows that are
 admissible, and state the estimator. (3)~\emph{Tune the baseline}: compare against a
-tuned Laplace cell under a matched selection budget, not only against the inherited
+tuned Laplace cell under documented development-set tuning budgets, not only against the inherited
 parameters. (4)~\emph{Add a reply-similarity baseline that uses no LLM judge}: if it
 matches the LLM judge, the judge's advantage may be explained by matching the
 recorded reply rather than by procedural information.

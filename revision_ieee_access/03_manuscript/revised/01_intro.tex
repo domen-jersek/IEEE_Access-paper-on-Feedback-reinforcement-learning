@@ -14,7 +14,7 @@ few close historical neighbours, while the closest neighbours may belong to a
 different procedure that shares vocabulary. Unlike search or recommendation, the
 domain has no click stream, and the available corpus contains no direct
 user-feedback or resolution-success labels. The closest available signal is
-whether a procedure matches the one that resolved the ticket. We therefore
+whether a procedure matches the one described in the recorded reply. We therefore
 simulate the missing feedback with large language model (LLM) judges and treat
 the judge's information as an experimental variable.
 
@@ -22,7 +22,9 @@ A random-split evaluation of this pipeline reveals a striking pattern. The same
 fine-scope reranking improves generated first replies when the conditioned judge
 sees the historical reference and candidate title, and harms them when the blind
 judge sees neither but still sees the candidate's recorded reply. The natural
-reading is that blind feedback is unsafe. We show that this average is a mixture.
+reading is that blind feedback is unsafe. We define harm as a decrease in cosine
+similarity to the recorded reference reply, not as demonstrated procedural harm.
+We show that this average is a mixture.
 On 1,595 enterprise tickets, the harm is concentrated in evaluation tickets that
 have no structural match in the historical base and whose candidate pools carry
 dense feedback evidence. Tickets with a structural match and dense evidence are
@@ -71,7 +73,7 @@ itself a noisy criterion.
 The paper makes four contributions.
 
 \begin{enumerate}
-\item \textbf{The data regime is the experimental variable.} We define versioned
+\item \textbf{The data regime is the principal comparison.} We define versioned
 structural groups over identical full replies or identical title and subcategory,
 and a conservative prefix variant; assign whole groups to train, dev and eval; and
 restrict retrieval, BM25 statistics, feedback rows and scope priors to the same
@@ -86,7 +88,7 @@ panel changes both factors at once, so we report the panel contrast and the
 within-panel decomposition side by side.
 \item \textbf{Calibration is a trade-off, not a repair.} A component-wise dev ablation
 varies the tuned Laplace baseline, empirical-Bayes centering, pool-relative
-scaling, scope and backoff under a matched selection budget. A generated grid
+scaling, scope and backoff under documented development-set tuning budgets. A generated grid
 shows that variants that reduce blind harm also reduce the conditioned effect; the
 familiar loss is attenuated but not eliminated. The matched-retriever
 comparison does not establish a monotone relationship between retriever strength
