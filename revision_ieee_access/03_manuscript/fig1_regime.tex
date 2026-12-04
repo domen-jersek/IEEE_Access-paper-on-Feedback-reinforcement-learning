@@ -19,14 +19,14 @@
 % Corpus and group-aware split
 \node[topwide] (corpus) at (0,0) {1{,}595 canonical tickets\\37 teams, 17 intent classes};
 \node[topwide] (groups) at (4.7,0) {structural groups\\built offline from replies\\duplicate: 1{,}218 components\\prefix: 676 components};
-\node[topwide, font=\scriptsize] (split) at (9.3,0) {group-aware split\\counts: train/dev/eval\\familiar, duplicate\\878/319/398\\prefix 856/312/427};
+\node[topwide, font=\scriptsize] (split) at (9.3,0) {group-aware split\\counts: train/dev/eval\\familiar 878/319/398\\duplicate 878/319/398\\prefix 856/312/427};
 
 \draw[arr] (corpus) -- (groups);
 \draw[arr] (groups) -- (split);
 
 % Partitions: training history and the evaluation query
-\node[histwide] (history) at (4.4,-1.9) {allowed history $H$\\train partition only};
-\node[evalwide] (query) at (12.8,-1.9) {evaluation ticket $q$\\title + description\\reply-derived intent class\\$q \notin H$};
+\node[histwide] (history) at (4.4,-2.1) {allowed history $H$\\train partition only};
+\node[evalwide] (query) at (12.8,-2.1) {evaluation ticket $q$\\title + description\\recorded team\\reply-derived intent class\\$q \notin H$};
 
 \draw[arr] (split.south) -- ++(0,-0.35) -| (history.north);
 \draw[arr] (split.south) -- ++(0,-0.35) -| (query.north);
@@ -46,9 +46,9 @@
 \node[font=\scriptsize, text=black!65, rotate=90, anchor=south] at (0.35,-3.7) {training evidence only};
 
 % Three inference stages: retrieval, reranking, generation
-\node[evalwide] (retrieval) at (12.8,-3.8) {retrieval\\selected retriever\\query + index\\top-100 with scores};
-\node[evalwide] (reranker) at (12.8,-5.6) {reranker\\scores + feedback\\+ priors + routing labels};
-\node[evalwide] (generator) at (12.8,-7.3) {generator\\top-5 context\\+ query title\\+ description};
+\node[evalwide] (retrieval) at (12.8,-4.1) {retrieval\\selected retriever\\query + index\\top-100 with scores};
+\node[evalwide] (reranker) at (12.8,-5.8) {reranker\\scores + feedback\\+ priors + routing labels};
+\node[evalwide] (generator) at (12.8,-7.4) {generator\\top-5 context\\+ query title\\+ description};
 
 \draw[arr] (query.south) -- (retrieval.north);
 \draw[arr] (index.east) -- (retrieval.west);
@@ -61,9 +61,9 @@
 \draw[arr] (query.east) -- ++(0.5,0) |- (reranker.east);
 
 % Generated reply and scoring; the reference is outside retrieval, feedback and generation
-\node[eval] (generated) at (16.4,-7.3) {generated first reply};
+\node[eval] (generated) at (16.4,-7.4) {generated first reply};
 \node[eval] (score) at (16.4,-8.9) {score\\generated vs reference};
-\node[eval, text width=3.2cm] (reference) at (16.4,-10.7) {used offline for groups\\excluded from retrieval,\\feedback and generation};
+\node[eval, text width=3.2cm] (reference) at (16.4,-10.6) {used offline for groups\\excluded from retrieval,\\feedback and generation};
 
 \draw[arr] (generator.east) -- (generated.west);
 \draw[arr] (generated.south) -- (score.north);
