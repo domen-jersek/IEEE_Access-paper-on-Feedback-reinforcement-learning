@@ -107,9 +107,10 @@ data flow.
 \caption{Data regime and allowed history. The retriever, BM25 statistics, feedback
 rows and scope priors see only the training partition $H$; the evaluation ticket's
 reference reply stays outside the boundary. The recorded resolving team and the
-reply-derived intent class are used for routing. Dense-index and BM25 retrieval
-scores, historical feedback rows, scope priors and routing labels feed reranking;
-the reference text itself is not passed to retrieval or generation. The conditioned
+reply-derived intent class are used for routing. The dense index and BM25 statistics
+feed retrieval; retrieval scores, historical feedback rows, scope priors and routing
+labels feed reranking; the reference text itself is not passed to retrieval or
+generation. The conditioned
 judge uses a historical query's resolution and candidate title, not the evaluated
 ticket's reference.}
 \label{fig:regime}
@@ -184,7 +185,7 @@ on the per-ticket mean, and the Wilcoxon test is secondary. Exact sign-flip
 inference assumes symmetry under the null, so we cross-check it with a paired
 t-test and a team-cluster bootstrap that resamples resolving teams. Median
 intervals are reported in Section~\ref{sec:validation}.
-All intervals resample tickets as clusters. Because the data panels share tickets,
+All intervals resample tickets as clusters unless otherwise specified. Because the data panels share tickets,
 across-panel contrasts use a paired bootstrap on the common tickets rather than an
 independent two-sample bootstrap. The three paired common-ticket across-panel
 contrasts are exploratory and are not part of the Holm families. Paired tests are
@@ -209,12 +210,12 @@ assessment used internal employees, voluntary participation, anonymized tickets 
 aggregate reporting only; no identifiable personal data were collected. No separate
 ethics-board approval was obtained; the study was conducted under the
 organizational research approval, and the approval letter can be provided on
-request. The code, judge prompts,
-frozen scores, run manifests, aggregate tables and figure generators are released in
-the project repository at
+request. The code, judge prompts, anonymized per-ticket score artifacts for the
+finalist configurations, run manifests, aggregate tables and figure generators are
+released in the project repository at
 \url{https://github.com/domen-jersek/IEEE_Access-paper-on-Feedback-reinforcement-learning};
-the ticket text, feedback pairs and generated answers remain
-closed because they contain confidential enterprise text. The repository includes a
+the feedback-pair tables and raw generated answers remain closed, and the original
+enterprise corpus is not redistributed. The repository includes a
 license file: code is released under MIT and documentation and aggregate tables
 under CC BY 4.0. The expert study used anonymized tickets, stored ratings without
 ticket text in any external service, and reports only aggregates. The Appendix

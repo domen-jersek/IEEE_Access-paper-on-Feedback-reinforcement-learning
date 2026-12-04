@@ -170,8 +170,10 @@ primary family the mean-based Holm $p$-values are .0006 (familiar blind), .0156
 (duplicate conditioned) and .029 (strict conditioned). The strict conditioned
 effect therefore survives the test that matches the reported mean, although the
 rank test does not ($p=.1965$) and the estimate lies below its run-specific MDE
-(0.0103). ROUGE-L does not confirm it, so we call it small and metric-dependent
-rather than robust. The strict protocol contrast survives both corrections
+(0.0103). This full-panel estimate is not selection-independent: excluding 161
+strict tickets that also appear in familiar or duplicate dev leaves $+0.0060$
+$[-0.0034,+0.0161]$ (Section X-A). ROUGE-L does not confirm it, so we call it small
+and metric-dependent rather than robust. The strict protocol contrast survives both corrections
 ($p=.0177$ mean-based, $p=.0322$ rank) but is also below its MDE (0.0101). MDE is a
 design-sensitivity statement, not an additional significance threshold. Two results
 are above their MDE and survive both corrections: familiar blind harm and duplicate
@@ -181,16 +183,16 @@ At retrieval level the same pattern appears more strongly. The legacy Laplace
 conditioned top-1 proxy falls from $+0.034$ on the familiar panel to $+0.002$ on
 the strict panel and is significant in 0 of 5 group-aware splits; the calibrated
 lift keeps a small positive point estimate ($+0.009$, 2 of 5 splits). The retrieval
-proxy ranks configurations but does not certify significance. The confirmatory
-claims rest on generated answers; the expert assessment is a validity check, not a
-confirmatory test. The proxy is used to select and decompose configurations, and
+proxy ranks configurations but does not certify significance. The primary
+analyses rest on generated answers; the expert assessment is a validity check, not
+a primary test. The proxy is used to select and decompose configurations, and
 Section~\ref{sec:repair} reports a generated check of the main cells.
 
 The interpretation is deliberately narrow. Blind harm is a property of a subset of
 the random-split data, not of blind feedback alone: it is concentrated where
-evidence is dense and no structural match is present. The strict panel does not
-contain the same subgroup: 48 strict tickets still meet both conditions, but their
-average effect is near zero. The strict panel also removes most of the
+evidence is dense and no structural match is present. The same subgroup remains
+present in the strict panel: 48 strict tickets meet both conditions, but they do not
+exhibit comparable degradation, and their average effect is near zero. The strict panel also removes most of the
 intervention, so the average loss is no longer detected; we do not attribute that
 change to overlap alone. The conditioned effect is positive in every panel but small,
 metric-dependent and imprecise; we do not claim a stable gain. A deployment that

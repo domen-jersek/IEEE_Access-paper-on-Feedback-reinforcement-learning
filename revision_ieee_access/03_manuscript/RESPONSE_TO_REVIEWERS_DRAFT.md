@@ -37,7 +37,7 @@ All values below come from frozen artifacts. The public provenance record is in
 2. **Split audit.** The submitted "procedure-disjoint" split shares an identical
    full reply for 12.8 % and a reply opening for 53.3 % of its eval tickets with
    training. The random split shares 14.8 % and 58.3 %.
-3. **Controlled repair.** One-factor-at-a-time dev ablation: tuned Laplace,
+3. **Controlled repair.** Component-wise configuration ablation on dev: tuned Laplace,
    empirical Bayes, pool-relative scaling, scope, backoff. The published legacy
    cell ranks 23/25 on the strict panel.
 4. **Measurement.** A free reply-similarity baseline; a matched feedback
@@ -94,7 +94,7 @@ Backoff fallback at once. Report EB with pool scaling at Team and
 Team∩Class, and Laplace at Backoff, so each factor is isolated.
 
 **Response.** We agree, and we replaced the bundled comparison with a
-one-factor-at-a-time dev ablation under a matched selection budget. On the
+component-wise configuration ablation on dev under a matched selection budget. On the
 duplicate panel the retrieval-level top-1 proxy is: legacy Laplace +0.0370
 [0.0180, 0.0567]; tuned Laplace +0.0423 [0.0248, 0.0614]; Laplace + pool scaling
 +0.0273 [0.0146, 0.0420]; EB κ=2 absolute +0.0497 [0.0319, 0.0688]; EB + pool
@@ -119,7 +119,7 @@ smallest familiar blind harm; no configuration achieves both. This is the
 configuration-dependent result, and we no longer claim that calibration removes
 harm in general.
 
-**Action.** Section 7.1 and Table 5 report the full one-factor ablation; Table 6
+**Action.** Section 7.1 and Table 5 report the full component-wise ablation; Table 6
 reports the generated check of the main configurations. The text no longer
 credits "calibration" for the joint change and states the trade-off explicitly.
 
@@ -248,7 +248,11 @@ familiar blind −0.0367 [−0.0542,−0.0199]; duplicate conditioned is +0.0145
 becomes +0.0060 [−0.0034,+0.0161], strict blind −0.0002 [−0.0096,+0.0094] and strict
 reply similarity +0.0033 [−0.0060,+0.0133]. The familiar and duplicate effects are
 robust, but the strict conditioned gain is not selection-independent; we describe it
-as descriptive (Supplementary Table S8).
+as descriptive (Supplementary Table S8). Repeating the familiar decomposition
+without the 89 duplicate-dev tickets leaves the no-match/high-evidence cell at
+−0.2784 [−0.3462,−0.2089] (n=39), so the subgroup survives exclusion (Table S8b).
+The excluded strict subset has +0.0148 versus +0.0060 on the retained subset, which
+is consistent with a selection contribution but does not establish one.
 
 We also withdraw the claim that the original primary comparisons were
 prospectively pre-specified. The original study was not registered. The revision
@@ -822,7 +826,7 @@ deleted.
 **Concern.** Present the individual contributions of empirical Bayes,
 pool-relative scaling and backoff.
 
-**Response.** Same one-factor dev ablation as R1-M2. On duplicate: legacy
+**Response.** Same component-wise dev ablation as R1-M2. On duplicate: legacy
 +0.0370, tuned Laplace +0.0423, Laplace+pool +0.0273, EB absolute +0.0497,
 EB+pool +0.0238, EB+pool Team +0.0132, EB+pool Backoff +0.0217. On strict:
 -0.0083, -0.0023, -0.0042, -0.0008, -0.0002, -0.0002, -0.0052. The table

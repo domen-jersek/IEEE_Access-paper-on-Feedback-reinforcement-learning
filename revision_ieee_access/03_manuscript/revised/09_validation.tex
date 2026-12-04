@@ -66,7 +66,10 @@ family; the Wilcoxon test is retained as a secondary rank check. In the primary 
 mean-based Holm $p$-values are .0006 (familiar blind), .0156 (duplicate blind),
 .835 (strict blind), .094 (familiar conditioned), .0085 (duplicate conditioned)
 and .029 (strict conditioned). The paired t-test agrees with the mean-based test
-on every cell's significance before and after Holm correction. The team-cluster
+on every cell's significance before and after Holm correction. After excluding 161
+strict evaluation tickets that also appear in familiar or duplicate dev, strict
+conditioned is $+0.0060$ $[-0.0034,+0.0161]$, so its full-panel significance is not
+selection-independent (Section X-A, Supplementary Table S8). The team-cluster
 bootstrap is more conservative: familiar blind $[-0.0816,-0.0023]$, duplicate
 conditioned $[+0.0063,+0.0269]$, strict conditioned $[+0.0024,+0.0192]$ and the
 strict protocol contrast $[+0.0010,+0.0197]$ still exclude zero, while duplicate

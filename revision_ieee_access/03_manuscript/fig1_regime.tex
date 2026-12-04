@@ -4,8 +4,8 @@
 \begin{tikzpicture}[
     font=\footnotesize,
     box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
-                minimum height=9mm, text width=2.6cm, fill=white},
-    wide/.style={box, text width=3.2cm},
+                minimum height=9mm, text width=2.8cm, fill=white},
+    wide/.style={box, text width=3.4cm},
     hist/.style={box, fill=blue!5},
     histwide/.style={wide, fill=blue!5},
     eval/.style={box, fill=orange!8},
@@ -16,62 +16,64 @@
     boundary/.style={draw=black!25, dashed, rounded corners=4pt}
 ]
 
-% Top row: corpus -> groups -> split
+% Corpus and group-aware split
 \node[wide] (corpus) at (0,0) {1{,}595 canonical tickets\\37 teams, 17 intent classes};
-\node[wide] (groups) at (4.6,0) {structural groups\\duplicate: 1{,}218 components\\prefix: 676 components};
-\node[wide] (split) at (9.2,0) {group-aware split\\duplicate 878/319/398\\prefix 856/312/427};
+\node[wide] (groups) at (4.7,0) {structural groups\\duplicate: 1{,}218 components\\prefix: 676 components};
+\node[wide] (split) at (9.3,0) {group-aware split\\duplicate 878/319/398\\prefix 856/312/427};
 
 \draw[arr] (corpus) -- (groups);
 \draw[arr] (groups) -- (split);
 
-% Partitions
-\node[histwide] (history) at (5.2,-1.8) {allowed history $H$\\train partition only};
-\node[evalwide] (query) at (13.0,-1.8) {evaluation ticket $q$\\$q \notin H$};
+% Partitions: training history and the evaluation query
+\node[histwide] (history) at (4.4,-1.7) {allowed history $H$\\train partition only};
+\node[evalwide] (query) at (12.8,-1.7) {evaluation ticket $q$\\recorded team, intent class\\$q \notin H$};
 
-\draw[arr] (split.south) -- ++(0,-0.25) -| (history.north);
-\draw[arr] (split.south) -- ++(0,-0.25) -| (query.north);
+\draw[arr] (split.south) -- ++(0,-0.35) -| (history.north);
+\draw[arr] (split.south) -- ++(0,-0.35) -| (query.north);
 
-% What H feeds: three evidence sources, spaced so boxes do not touch
-\node[hist] (index) at (2.2,-3.7) {dense index\\built from $H$};
-\node[hist] (bm25) at (5.2,-3.7) {BM25 IDF\\estimated on $H$};
-\node[hist] (feedback) at (8.2,-3.7) {feedback rows $(q',c')$\\$q',c' \in H$, $q' \neq c'$};
-\node[hist] (priors) at (7.4,-5.3) {scope priors $\pi_s$\\from exactly those rows};
+% Historical evidence: index, feedback rows and priors
+\node[hist] (feedback) at (4.4,-3.5) {feedback rows $(q',c')$\\$q',c' \in H$, $q' \neq c'$};
+\node[hist] (priors) at (4.4,-5.1) {scope priors $\pi_s$\\from exactly those rows};
+\node[hist, text width=3.1cm] (index) at (9.0,-3.5) {dense index + BM25\\built on $H$};
 
-\draw[arr] (history.south) -- ++(0,-0.25) -| (index.north);
-\draw[arr] (history.south) -- ++(0,-0.25) -| (bm25.north);
-\draw[arr] (history.south) -- ++(0,-0.25) -| (feedback.north);
+\draw[arr] (history.south) -- ++(0,-0.35) -| (feedback.north);
+\draw[arr] (history.south) -- ++(0,-0.35) -| (index.north);
 \draw[arr] (feedback.south) -- (priors.north);
 
-% Query path: retrieval and generation see H only; routing labels are recorded
-\node[evalwide] (retriever) at (13.0,-3.7) {reranker and generator\\reranker labels only;\\both see $H$ only};
-
-\node[eval] (scores) at (10.2,-5.3) {retrieval\\scores};
-
-\draw[arr] (query.south) -- (retriever.north);
-\draw[arr] (feedback.east) -- (retriever.west);
-\draw[arr] (priors.east) -- (scores.west);
-\draw[arr] (scores.north) |- (retriever.south);
-\draw[arr] (index.south) -- ++(0,-2.6) -| (scores.south);
-\draw[arr] (bm25.south) -- ++(0,-2.9) -| (scores.south);
-
-% Generated reply and scoring; the reference is outside retrieval/feedback/generation
-\node[evalwide] (generated) at (13.0,-5.3) {generated first reply};
-\node[eval] (reference) at (17.6,-3.7) {evaluation reference\\never read by retrieval,\\feedback or generation};
-\node[evalwide] (score) at (17.6,-5.3) {score\\generated vs reference};
-
-\draw[arr] (retriever.south) -- (generated.north);
-\draw[arr] (generated.east) -- (score.west);
-\draw[dashline] (reference.south) -- (score.north);
-
-% Boundary around training evidence
 \begin{scope}[on background layer]
-\node[boundary, fit=(history)(index)(bm25)(feedback)(priors), inner sep=5pt] (trainbox) {};
+\node[boundary, fit=(history)(index)(feedback)(priors), inner sep=5pt] (trainbox) {};
 \end{scope}
-\node[note, rotate=90, anchor=south] at (0.45,-3.6) {training evidence only};
+\node[note, rotate=90, anchor=south] at (0.35,-3.4) {training evidence only};
+
+% Three inference stages: retrieval, reranking, generation
+\node[evalwide] (retrieval) at (12.8,-3.4) {retrieval\\query + index + BM25\\top-100 with scores};
+\node[evalwide] (reranker) at (12.8,-5.1) {reranker\\scores + feedback\\+ priors + routing labels};
+\node[evalwide] (generator) at (12.8,-6.7) {generator\\top-5 context};
+
+\draw[arr] (query.south) -- (retrieval.north);
+\draw[arr] (index.east) -- (retrieval.west);
+\draw[arr] (retrieval.south) -- (reranker.north);
+\draw[arr] (feedback.east) -- (reranker.west);
+\draw[arr] (priors.east) -- (reranker.west);
+\draw[arr] (reranker.south) -- (generator.north);
+
+% Recorded routing labels travel from the evaluation ticket to the reranker only
+\draw[arr] (query.east) -- ++(0.5,0) |- (reranker.east);
+
+% Generated reply and scoring; the reference is outside retrieval, feedback and generation
+\node[eval] (generated) at (16.4,-6.7) {generated first reply};
+\node[eval] (score) at (16.4,-8.3) {score\\generated vs reference};
+\node[eval] (reference) at (16.4,-10.15) {evaluation reference\\never read by retrieval,\\feedback or generation};
+
+\draw[arr] (generator.east) -- (generated.west);
+\draw[arr] (generated.south) -- (score.north);
+\draw[arr] (reference.north) -- (score.south);
 
 % Note
-\node[note, text width=17.2cm, anchor=north west] at (0.0,-7.2)
-{The evaluated ticket's reference reply is outside the boundary. The conditioned
-judge sees a historical query's resolution, not $q$'s.};
+\node[note, text width=17.6cm, anchor=north west] at (0.0,-11.1)
+{The evaluated ticket's reference reply is outside the boundary. Both judges see the
+candidate's recorded reply; the conditioned judge additionally sees the candidate
+title and the historical query's reference. The conditioned effect is therefore an
+information-configuration contrast, not an isolation of reference access.};
 
 \end{tikzpicture}

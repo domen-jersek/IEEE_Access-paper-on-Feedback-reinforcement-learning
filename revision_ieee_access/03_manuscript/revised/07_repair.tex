@@ -2,21 +2,26 @@
 \section{Controlled Repairs and Their Trade-offs}
 \label{sec:repair}
 
-\subsection{One-factor ablation}
+\subsection{Component-wise ablation}
 A comparison that changes scope, prior, scaling and the backoff fallback at once
-cannot isolate the cause. We use a one-factor-at-a-time ablation on dev, with the
-same history-only candidate pools, allowed feedback rows and selection metric for
-every cell. Table~\ref{tab:ablation} reports the retrieval-level top-1 proxy for
+cannot isolate the cause. We therefore use a component-wise configuration ablation
+on dev, with the same history-only candidate pools, allowed feedback rows and
+selection metric for every cell. The empirical-Bayes rows are a bundled formulation
+change: replacing Laplace with EB alters the prior, the centering point and the
+sparse-evidence ramp together, so those rows are not read as isolating any one of
+these components. Table~\ref{tab:ablation} reports the retrieval-level top-1 proxy for
 every cell; Table~\ref{tab:generated_ablation} repeats the six main configurations
 with generated answers.
 
-\Table[!btp](width=\textwidth){Controlled one-factor-at-a-time ablation on dev
+\Table[!btp](width=\textwidth){Component-wise configuration ablation on dev
 with conditioned feedback (retrieval-level top-1 proxy; 319 duplicate and 312
 prefix queries). Every cell uses the same history-only candidate pools, allowed
-feedback rows and selection metric. ``Cap,'' ``Zero,'' ``Ratio'' and the paired
-Wilcoxon $p$ are defined in Supplementary Table~S4, together with the tuned Laplace,
-finalist and legacy settings; the inherited legacy cell ranks 9/25 on duplicate and
-23/25 on prefix.\label{tab:ablation}}{
+feedback rows and selection metric. ``Cap'' is the share at the configuration's cap,
+measured on the raw lift before pool scaling; ``Zero'' is the share with exactly
+zero lift; ``Ratio'' is $\mathrm{SD}(\text{lift})/\mathrm{SD}(\text{score})$ within
+the pool; $p$ is the paired Wilcoxon signed-rank test. Per-cell settings are in
+Supplementary Table~S4; the inherited legacy cell ranks 9/25 on duplicate and 23/25
+on prefix.\label{tab:ablation}}{
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
 Configuration & Scope & Change in top-1 [95\,\% CI] & $p$ & Cap (\%) & Zero (\%) & Ratio \\
@@ -47,7 +52,7 @@ duplicate proxy from $+0.0370$ to $+0.0423$ and the strict proxy from $-0.0083$ 
 $-0.0023$. Pool-relative scaling alone reduces the lift/score standard-deviation
 ratio from 2.30 to 0.50 on duplicate and from 0.95 to 0.21 on strict. Scale is
 therefore a strong candidate explanation for the baseline behaviour; this
-one-factor comparison does not establish that scale is its sole cause, and the
+component-wise comparison does not establish that scale is its sole cause, and the
 prior alone is not sufficient. On
 the duplicate panel the empirical-Bayes absolute cell reaches $+0.0497$, but the
 scope change to Team costs about half of that ($+0.0238$ to $+0.0132$) and the
@@ -55,6 +60,9 @@ backoff does not recover it ($+0.0217$). On the strict panel every conditioned c
 tells a different story: on the strict panel the legacy, tuned, pool-scaled,
 EB-absolute, EB+pool and Team cells are negative (legacy $-0.0128$ to Team
 $-0.0017$), and Backoff is $+0.0017$ with an interval that includes zero. The
+blind cells are summarized here rather than tabulated, because they were not used
+for selection; blind retrieval-level seed robustness for the legacy, EB-absolute and
+EB-pool configurations is reported in Supplementary Table~S3. The
 proxy does not certify the sign or significance of an effect, and the finalist
 still harms blind on overlapping
 panels. We therefore describe the candidate repairs as configuration-dependent, not

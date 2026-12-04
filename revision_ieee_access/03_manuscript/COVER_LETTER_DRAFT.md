@@ -46,7 +46,7 @@ feedback evidence from 20.1 to 3.9 votes and leaves 51.8 % of answers unchanged
 against 12.3 %. The panel contrast therefore cannot attribute the improvement to
 overlap alone, and the paper states this confound explicitly.
 
-We also add the controlled one-factor ablation, a generated-answer check of the six
+We also add the controlled component-wise configuration ablation, a generated-answer check of the six
 main configurations on both protocols and both panels, the tuned Laplace baseline,
 the matched feedback configuration across dense, BM25 and hybrid retrieval, an
 independent BGE rescoring, paired common-ticket protocol contrasts with Holm

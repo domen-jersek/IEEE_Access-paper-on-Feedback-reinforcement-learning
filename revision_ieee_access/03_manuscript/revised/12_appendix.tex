@@ -35,14 +35,16 @@ example is paraphrased and contains no personal data.
 observation (0.0 positive, 1.0 negative). The calibrated lift is bounded, the top-1
 candidate is unchanged, and the generated reply is identical to the baseline
 ($\Delta=0$). We observed no change; we cannot establish that an intervention would
-have been unjustified. This is why the calibrated distribution has a large mass at
-zero rather than a uniform positive shift. The two cases are illustrative, not a
+have been unjustified. The case illustrates an unchanged answer, not a general
+explanation for the distribution's mass at zero, which also reflects sparse
+evidence and tied scores. The two cases are illustrative, not a
 sampling of the distribution.
 
 \subsection{Reproduction and artifacts}
 \label{sec:repro}
 A third party can rerun three levels. (i) From the public repository, without
-confidential data: the aggregate tables and figures, the human-evaluation analysis
+confidential data: the anonymized per-ticket score artifacts for the finalist
+configurations, the aggregate tables and figures, the human-evaluation analysis
 from committed aggregate tables, the unit tests, and the data-protocol validation
 on synthetic data. (ii) With the confidential corpus and raw ratings on premises:
 the full pipeline, retrieval panels, generated panels with an API key, and

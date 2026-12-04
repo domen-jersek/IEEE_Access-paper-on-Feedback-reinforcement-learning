@@ -12,10 +12,11 @@ Enterprise ticket streams make this failure common and its measurement hard.
 Procedures are long-tailed and organized by team and intent, so many tickets have
 few close historical neighbours, while the closest neighbours may belong to a
 different procedure that shares vocabulary. Unlike search or recommendation, the
-domain has no click stream: the only observable signal of usefulness is whether a
-procedure matches the one that resolved the ticket. We therefore simulate the
-missing feedback with large language model (LLM) judges and treat the judge's
-information as an experimental variable.
+domain has no click stream, and the available corpus contains no direct
+user-feedback or resolution-success labels. The closest available signal is
+whether a procedure matches the one that resolved the ticket. We therefore
+simulate the missing feedback with large language model (LLM) judges and treat
+the judge's information as an experimental variable.
 
 A random-split evaluation of this pipeline reveals a striking pattern. The same
 fine-scope reranking improves generated first replies when the conditioned judge
@@ -34,10 +35,10 @@ Second, can the data boundary isolate procedure overlap from the amount of
 feedback evidence that reaches the candidate pool? To answer them, we rebuild the
 evaluation around three data regimes. In the \emph{familiar} regime the historical
 base may contain a ticket with the same procedure or reply template, as in a
-random split. In the \emph{duplicate} regime tickets with an identical normalized
-full reply or an identical title and subcategory are kept out of the evaluation
-side. In the \emph{strict} regime tickets that even share the first 300 reply
-characters are kept apart. Every regime uses a training-only candidate index,
+random split. In the \emph{duplicate} regime an identical normalized full reply or
+an identical title and subcategory places tickets in the same partition, so no
+duplicate group crosses the boundary. In the \emph{strict} regime tickets that
+even share the first 300 reply characters are kept in the same partition. Every regime uses a training-only candidate index,
 training-only BM25 statistics, feedback rows with both endpoints in training, and
 priors estimated from exactly those rows. The strict panel is the primary control;
 the familiar panel reproduces the random-split setting.
@@ -48,17 +49,19 @@ evidence from 20.1 to 3.9 votes per candidate and leaves most answers unchanged.
 The contrast therefore does not isolate overlap. Within the familiar panel, the
 harm is concentrated in tickets with no structural match and dense evidence;
 these 53 tickets are 13.3\,\% of the panel but account for 87.5\,\% of its net
-blind loss. Conditioned feedback is positive in all regimes but small. On strict
-history it survives mean-based correction, and the paired common-ticket contrast
-includes zero. A generated grid over six
+blind loss. Conditioned feedback is positive in all regimes but small. On full
+strict history its mean-based Holm test is significant, but after excluding the 161
+strict tickets that were also development tickets in the selection panels the
+interval includes zero; the paired common-ticket contrast also includes zero. A
+generated grid over six
 configurations shows that several calibrated configurations attenuate but none
 eliminates the familiar blind loss; Backoff increases it, and stronger
 attenuation generally reduces the conditioned gain. Calibration changes the
 operating point; it is not a general repair.
 
 A blinded expert assessment of 105 changed pairs completes the picture. Two
-support engineers each rated all 105 items. Neither confirms a difference on new
-procedures. On the familiar panel the strict-correctness advantage is
+support engineers each rated all 105 items. Neither confirms a difference on
+strict-panel tickets. On the familiar panel the strict-correctness advantage is
 rater-dependent, both feedback replies are longer, and the length-matched
 differences are near zero. The experts agree poorly (preference
 $\kappa=0.105$); the study is a validity check, not a confirmatory trial, because
@@ -81,7 +84,7 @@ matched/high-evidence and no-match/low-evidence cells are near neutral, while th
 matched/low-evidence cell is less negative than the dominant subgroup. The strict
 panel changes both factors at once, so we report the panel contrast and the
 within-panel decomposition side by side.
-\item \textbf{Calibration is a trade-off, not a repair.} A one-factor dev ablation
+\item \textbf{Calibration is a trade-off, not a repair.} A component-wise dev ablation
 varies the tuned Laplace baseline, empirical-Bayes centering, pool-relative
 scaling, scope and backoff under a matched selection budget. A generated grid
 shows that variants that reduce blind harm also reduce the conditioned effect; the

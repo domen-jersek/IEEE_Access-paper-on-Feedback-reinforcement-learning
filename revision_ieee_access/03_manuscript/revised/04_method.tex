@@ -80,8 +80,10 @@ s'_{c}=s_{c}+\ell_{c}\quad\text{or}\quad s'_{c}=s_{c}+\ell'_{c},
 \end{equation}
 where $s_{c}$ is the retriever score (FAISS cosine, BM25 or hybrid reciprocal-rank
 fusion); candidates are sorted by $s'_{c}$ descending. Tuning used dev only; the evaluation panels were not read by the
-selection script. For each panel, source, scope and lift family, the search budget
-is at most 25 cells. The absolute Laplace cells cross $m\in\{0.2,0.4,0.6,0.8,1.0\}$ with
+selection script. Selection and evaluation partitions are disjoint within each
+panel, but 161 strict evaluation tickets also appear in familiar or duplicate dev;
+Section~\ref{sec:discussion} reports the sensitivity excluding them. For each panel,
+source, scope and lift family, the search budget is at most 25 cells. The absolute Laplace cells cross $m\in\{0.2,0.4,0.6,0.8,1.0\}$ with
 $c\in\{0.05,0.10,0.15,0.20,0.30\}$; the pool-scaled Laplace cells cross the same
 $m$ values with $\lambda\in\{0.25,0.5,1,2,4\}$ at $c=0.20$; the empirical-Bayes
 pool cells cross $\kappa\in\{2,5,10,20,50\}$ with the same $\lambda$ values. The

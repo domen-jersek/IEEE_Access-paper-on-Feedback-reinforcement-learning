@@ -77,35 +77,28 @@ authors.}
 \corresp{Corresponding author: Domen Jer\v{s}ek (e-mail: domenjersek@gmail.com).}
 
 \begin{abstract}
-Historical feedback can be used to rerank retrieval candidates in
-retrieval-augmented generation (RAG) for IT support. We compare a reference-aware
-judge with a query-reference-blind (blind) judge that sees the query and the
-candidate's recorded reply but not the historical reference or candidate title.
-The blind version of this signal does not have one effect. We define harm as a
-decrease in cosine to the recorded reference reply, and we distinguish it from
-demonstrated procedural harm. The loss depends on whether the evaluation ticket has
-a structural match in the historical base and on how much feedback evidence reaches
-its candidate pool. Using 1,595 enterprise tickets, we restrict
-retrieval, feedback and priors to the training partition and compare familiar,
-duplicate-removed and strict structurally disjoint regimes. On the familiar panel,
-blind feedback lowers cosine by 0.044 on average, but the loss is concentrated in
-tickets with no structural match and dense feedback evidence ($-0.292$); matched
-tickets with dense evidence are near neutral ($-0.004$). The strict panel shows no
-average cosine loss ($+0.001$ $[-0.006,+0.008]$), but the interval also permits small
-negative effects; it also reduces mean intersection-scope votes per candidate from
-20.1 to 3.9 and leaves 52\,\% of answers unchanged, so the contrast does not identify
-overlap alone. Conditioned feedback is positive in all panels but small. On full
-strict history its estimate survives mean-based Holm correction, but 161 strict
-tickets were also development tickets in the selection panels; excluding them
-leaves an interval that includes zero, and the paired common-ticket contrast also
-includes zero. A pool-scaled variant attenuates the blind loss but also
-reduces the conditioned gain, so calibration is a trade-off rather than a general
-repair. A blinded assessment by two experts shows low agreement (preference
-$\kappa=0.105$); neither confirms a difference on strict-panel tickets, and the
-familiar-panel strict-correctness advantage is rater-dependent and consistent with
-answer length. Random-split feedback results should report evidence density and
-intervention rate alongside overlap; similarity to one recorded reply is not a
-direct measure of procedural correctness.
+Historical feedback can rerank retrieval candidates in retrieval-augmented
+generation (RAG) for IT support, but its evaluation often confounds structural
+overlap with feedback evidence. We compare a reference-aware judge with a
+query-reference-blind (blind) judge that sees the query and the candidate's
+recorded reply, not the reference or candidate title. Using 1,595 enterprise
+tickets, we restrict retrieval, feedback and priors to training and compare
+familiar, duplicate-removed and strict disjoint regimes. Blind feedback has no single effect. On the familiar panel it lowers
+cosine to the recorded reference reply by 0.044 on average, but the loss is
+concentrated in tickets with no structural match and dense evidence ($-0.292$);
+matched tickets with dense evidence are near neutral ($-0.004$). The strict panel
+shows no average loss ($+0.001$ $[-0.006,+0.008]$) but also reduces mean
+intersection-scope evidence from 20.1 to 3.9 votes per candidate and leaves
+52\,\% of answers unchanged, so it does not isolate overlap. Conditioned feedback
+is positive in every panel but small, and it is not selection-independent:
+excluding strict tickets that also appear in development leaves an interval
+including zero. A pool-scaled variant attenuates the blind loss but
+also reduces the conditioned gain, so calibration is a trade-off rather than a
+general repair. A blinded two-expert assessment shows low agreement (preference
+$\kappa=0.105$) and no confirmed difference on strict-panel tickets; the
+familiar-panel advantage is rater-dependent and consistent with length. Random-split feedback results should therefore report evidence
+density and intervention rate alongside overlap; similarity to one recorded reply
+is not procedural correctness.
 \end{abstract}
 
 \begin{keywords}
