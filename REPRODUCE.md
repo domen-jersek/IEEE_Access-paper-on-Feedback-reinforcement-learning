@@ -151,9 +151,11 @@ python experiments/33_human_eval.py --package data/processed/revision/study/v1 `
   --label both_full
 ```
 
-The raw ratings, package and ticket text are confidential and git-ignored. Only
-aggregates are committed under
-`revision_ieee_access/02_human_study/results/`.
+The raw rating exports and the study package are git-ignored. De-identified item-level
+ratings and aggregate tables are committed under
+`revision_ieee_access/02_human_study/results/`; the anonymized per-ticket score
+artifacts are released under the organizational approval described in the
+manuscript, and the original un-anonymized corpus is not redistributed.
 
 ### 7. Tests
 
