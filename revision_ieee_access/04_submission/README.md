@@ -1,46 +1,44 @@
 # Submission package — revised IEEE Access manuscript
 
-This folder contains a flat copy of the revised manuscript and its figures:
+This folder contains a flat copy of the revised manuscript, its figures and the
+supplementary PDF:
 
 ```
-access_revision.tex   clean manuscript source
-ieeeaccess.cls        IEEE Access class used by the submitted version
+access.tex             assembled manuscript (Overleaf main document)
+access_revision.tex    same file, revision name
+supplementary.tex      supplementary source
+supplementary.pdf      supplementary PDF (4 pages)
+ieeeaccess.cls         IEEE Access class
 figures/
-  fig1_regime.pdf     data-regime schematic
-  fig2_generated.pdf  generated-answer effects
-  fig3_matched.pdf    matched-retriever comparison
-  fig4_saturation.pdf lift saturation
-  fig5_expert.pdf     expert assessment
+  fig1_regime.pdf      data-regime schematic
+  fig2_generated.pdf   generated-answer effects
+  fig3_matched.pdf     matched-retriever comparison (supplementary)
+  fig4_saturation.pdf  lift saturation
+  fig5_expert.pdf      expert assessment
+  domen.JPG, blaz.jpg, klemen.jpg   author photographs
 ```
 
 The submitted `access.tex` is not included and is not modified.
 
 ## Compile
 
-Use the official IEEE Access LaTeX template and fonts (the class expects the
-Formata fonts and `IEEEtran.cls`). The simplest route is the IEEE Access Overleaf
-template: replace its `access.tex` with `access_revision.tex`, upload `figures/`,
-and compile with pdfLaTeX. A vanilla TeX Live installation
-may fail on the Formata fonts; that is a template-font issue, not a manuscript
-error.
+Use the official IEEE Access LaTeX template and fonts. The Overleaf package is
+self-contained: it includes the class, the Formata and Times fonts, the journal
+logos, the manuscript, the figures and the supplementary source. Compile `access.tex`
+with pdfLaTeX; compile `supplementary.tex` separately.
 
 ## Before upload
 
-1. Add the three author photos and restore the optional `[{\includegraphics...}]`
-   argument in the `IEEEbiography` environments. The biography text is in place.
+1. The three author photographs are included and wired into the biography
+   environments. Check their placement in the compiled PDF.
 2. Replace the DOI placeholder `10.1109/ACCESS.2026.XXXXXXX` if the production
    office provides a real DOI.
 3. Check the volume/year header (`VOLUME 14, 2026`).
-4. Add the second expert's agreement results to Table 6 and Section 8 when they
-   are available.
-5. If the generated ablation for R1-M2 is run, add the generated cells to
-   Section 7.1 and Table 4; the current text states the retrieval-level scope
-   explicitly.
+4. The main article is 20 pages; the supplementary PDF is 6 pages.
 
 ## Files outside this package
 
 - `../03_manuscript/RESPONSE_TO_REVIEWERS_DRAFT.md` — response letter.
 - `../03_manuscript/COVER_LETTER_DRAFT.md` — cover letter.
-- `../03_manuscript/TABLES.tex` — standalone table source.
-- `../02_human_study/` — human-evaluation protocol, results and second-rater plan.
+- `../02_human_study/` — human-evaluation protocol, results and ratings.
 - `../../REPRODUCE.md` — revision commands and artifact provenance.

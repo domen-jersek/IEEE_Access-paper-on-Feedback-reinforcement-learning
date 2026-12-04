@@ -3,10 +3,10 @@
 \label{sec:data}
 
 \subsection{Corpus and repetition}
-The corpus contains 1,595 anonymized enterprise IT tickets from one support
-organization, each with a title, a description, the recorded resolving team
-(37 teams), a reply-derived intent class (17 classes), and the historical first
-reply that serves as the reference resolution. The source export contained 1,597
+The corpus contains 1,595 anonymized English-language enterprise IT tickets from
+one support organization, each with a title, a description, the recorded resolving
+team (37 teams), a reply-derived intent class (17 classes), and the historical
+first reply that serves as the reference reply. The source export contained 1,597
 rows; two duplicate ticket references were removed. Every artifact in this paper
 uses the same 1,595 canonical identifiers, so counts are comparable across all
 analyses in this article.
@@ -32,17 +32,21 @@ These rules are structural proxies, not semantic proof that two tickets follow t
 same procedure. Two different procedures can share a template opening, and two
 tickets with different wording can require the same action. We therefore call the
 resulting panels \emph{structurally} disjoint and treat procedure identity as a
-proxy, to be validated by the expert assessment in Section~\ref{sec:expert}. The
-important property is that the proxy is defined without looking at any outcome and
-is applied atomically to whole groups.
+proxy. The expert assessment in Section~\ref{sec:expert} rates answer correctness;
+it does not determine whether two tickets share a procedure, so it cannot validate
+this structural proxy. The important property is that the proxy is defined without
+looking at the measured feedback effects; it uses recorded replies and is applied
+atomically to whole groups.
 
 \subsection{Group-aware splits}
 Whole groups are assigned to train, dev or eval, so no group crosses a partition
 boundary. The duplicate split has 878/319/398 tickets; the prefix split has
-856/312/427. The prefix split cannot hit 878/319/398 without cutting the
-299-ticket component, which we refused to do. Five seeds were generated for each
+856/312/427. The prefix split cannot hit 878/319/398 without splitting its
+299-ticket component; we did not split it. Five seeds were generated for each
 rule; the primary analyses use seed 42 and the other seeds are reported as
-robustness. No outcome enters the assignment.
+robustness. No outcome enters the assignment. ``Historical'' means membership in the
+simulated training partition, not chronological precedence; the corpus is not
+partitioned by time.
 
 The strict panel is the primary control because it removes both full-reply and
 300-character-prefix overlap with training. The duplicate panel is the intermediate
@@ -50,19 +54,23 @@ control: it removes full-reply and title+subcategory duplicates but still allows
 shared reply opening. The familiar panel is a random split of the same corpus. Table~\ref{tab:overlap} reports what each split actually guaranteed.
 
 \Table[!btp](width=\textwidth){Evaluation tickets whose training partition contains
-a ticket with the same structural signature. ``Duplicate union'' is the
-connected-component rule over identical full reply or identical title+subcategory.
-Counts are tickets; percentages are of the split size. The prefix panel is the
-strict control: no evaluation ticket shares a full reply, a 300-character reply
-opening, or a title+subcategory signature with training.\label{tab:overlap}}{
-\begin{tabular}{@{}lrrrr@{}}
+a ticket with the same structural signature. ``Reply opening (raw)'' is the
+submitted 300-character raw-cut signature; ``Reply opening (norm.)'' is the
+normalized-cut signature; the versioned prefix rule used in Table~\ref{tab:decomposition}
+is the union of the two. ``Duplicate union'' is the connected-component rule over
+identical full reply or identical title+subcategory. Normalization collapses
+whitespace and applies Unicode case-folding; no punctuation or URL removal is
+applied. Counts are tickets; percentages are of the split size. The prefix panel is the strict control: no
+evaluation ticket shares a full reply, a 300-character reply opening under either
+definition, or a title+subcategory signature with training.\label{tab:overlap}}{
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Split & Full reply & Reply opening & Title+subcat & Duplicate union \\
+Split & Full reply & Opening (raw) & Opening (norm.) & Title+subcat & Duplicate union \\
 \midrule
-Random split (398)   & 59 (14.8\,\%) & 232 (58.3\,\%) & 61 (15.3\,\%) & 116 (29.1\,\%) \\
-Combined-hash split (390) & 50 (12.8\,\%) & 208 (53.3\,\%) & 38 (9.7\,\%) & 88 (22.6\,\%) \\
-Duplicate panel (398)    & 0 & 193 (48.5\,\%) & 0 & 0 \\
-Prefix panel (427)       & 0 & 0 & 0 & 0 \\
+Random split (398)   & 59 (14.8\,\%) & 232 (58.3\,\%) & 251 (63.1\,\%) & 61 (15.3\,\%) & 116 (29.1\,\%) \\
+Combined-hash split (390) & 50 (12.8\,\%) & 208 (53.3\,\%) & 231 (59.2\,\%) & 38 (9.7\,\%) & 88 (22.6\,\%) \\
+Duplicate panel (398)    & 0 & 193 (48.5\,\%) & 203 (51.0\,\%) & 0 & 0 \\
+Prefix panel (427)       & 0 & 0 & 0 & 0 & 0 \\
 \bottomrule
 \end{tabular}}
 
@@ -70,17 +78,22 @@ A combined-hash split that hashes reply prefix, title and subcategory into a
 single key is not procedure-disjoint under any component-wise definition.
 Simultaneous equality is a much weaker condition than group disjointness: 12.8\,\%
 of the 390 evaluation tickets in such a split share an identical full reply,
-53.3\,\% share a reply opening, and 22.6\,\% are in the same duplicate-union
-component as training. The random split is similar (14.8\,\%, 58.3\,\%, 29.1\,\%).
-The sign reversal in the random-split baseline was therefore observed in a regime
-where the evaluation ticket often had a near-duplicate in the historical base. This article keeps those numbers as the familiar-panel result and
-asks what remains when the overlap is removed.
+53.3\,\% share a raw-cut reply opening, 59.2\,\% share a normalized-cut opening,
+and 22.6\,\% are in the same duplicate-union component as training. The random
+split is similar (14.8\,\%, 58.3\,\%, 63.1\,\%, 29.1\,\%). The sign reversal in the
+random-split baseline was therefore observed in a regime where the evaluation
+ticket often had a near-duplicate in the historical base. Table~\ref{tab:decomposition}
+uses the versioned prefix rule, which unions raw-cut and normalized-cut signatures;
+the 19 additional familiar matches relative to the raw-cut column are
+normalized-cut-only matches. This article keeps those numbers as the familiar-panel
+result and asks what remains when the overlap is removed.
 
 \subsection{Allowed history, candidates and evidence}
 For a query $q$ in partition $P$, the retriever may return only tickets in the
 training partition $H$, and $q \notin H$. The dense index is rebuilt from the
 frozen embeddings of $H$; BM25 document frequencies are estimated on $H$ only;
-hybrid fusion and cross-encoder re-ranking operate on the same restricted pool. A
+hybrid fusion operate on the same restricted pool; no cross-encoder is used in the
+reported runs (Section~\ref{sec:method}). A
 feedback row $(q',c',s)$ is admissible only if $q' \in H$ and $c' \in H$, with
 $q' \neq c'$. The scope base rates $\pi_s$ are estimated from exactly the
 admissible rows, so the prior and the counts it centres cannot draw on a different
@@ -94,23 +107,29 @@ data flow.
 \caption{Data regime and allowed history. The retriever, BM25 statistics, feedback
 rows and scope priors see only the training partition $H$; the evaluation ticket's
 reference reply stays outside the boundary. The recorded resolving team and the
-reply-derived intent class are used for routing; the reference text itself is not
-passed to retrieval or generation. The conditioned judge uses a historical query's
-resolution, not the evaluated ticket's reference.}
+reply-derived intent class are used for routing. Dense-index and BM25 retrieval
+scores, historical feedback rows, scope priors and routing labels feed reranking;
+the reference text itself is not passed to retrieval or generation. The conditioned
+judge uses a historical query's resolution and candidate title, not the evaluated
+ticket's reference.}
 \label{fig:regime}
 \end{figure*}
 
 \subsection{Protocols and judges}
-Feedback is produced twice, changing only what the judge sees. In the
-\emph{conditioned} protocol the judge receives the training query, that query's
-recorded resolution, and the candidate, and scores procedural equivalence on a
-0--1 scale. Both the query and the candidate are historical tickets with known
-resolutions, so the conditioned votes can be precomputed and used for a new query;
-the judge never sees the new ticket's resolution. In the \emph{blind} protocol the
-judge receives only the training query and the candidate. Both protocols score
-historical pairs; the manipulation is whether the judge also sees the historical
-resolution. A new ticket's lift uses the precomputed historical votes in either
-case. There is no resolution-aware vote about the new ticket itself.
+Feedback is produced twice, changing only what the judge sees. In both protocols
+the judge receives the training query's title and description and the candidate's
+recorded first reply. In the \emph{conditioned} protocol the judge additionally
+receives the candidate title and the training query's recorded reference reply,
+and scores procedural equivalence on a 0--1 scale. Both the query and the candidate
+are historical tickets with known replies, so the conditioned votes can be
+precomputed and used for a new query; the judge never sees the new ticket's
+reference. In the \emph{blind} protocol the judge receives neither the candidate
+title nor the training query's reference reply. Both protocols score historical
+pairs. The conditioned judge therefore receives two additional inputs, the
+candidate title and the historical reference, so the protocol contrast compares
+two information configurations rather than isolating reference access alone. A new
+ticket's lift uses the precomputed historical votes in either case. There is no
+reference-aware vote about the new ticket itself.
 
 Each protocol scores the 878 original training queries $\times$ 200 candidates
 $=$ 175,600 pairs at temperature 0 with a pinned model and run date. Each training query is
@@ -119,7 +138,7 @@ retain enough documented evidence. The judge is the \texttt{gpt-5.6-luna} model 
 temperature 0, with protocol-specific templates (version \texttt{v1}) whose
 template hashes are \texttt{1058c626093e0866} (conditioned) and
 \texttt{5e0b8fb01848aba8} (blind). The conditioned template contains the reference
-resolution; the blind template does not. The judging cache dates are 12--13
+reply; the blind template does not. The judge cache was built on 12--13
 September 2026. The same model is used for both protocols, so the manipulation is
 what the judge sees, not which model judges.
 
@@ -129,15 +148,17 @@ rows, the conditioned judge assigns 62.9\,\% negative, 12.1\,\% positive and
 The full judged set contains 58.7\,\% and 48.3\,\% exact zeros. This asymmetry is a
 property of the evidence, not of the lift formula, and it drives the saturation
 analysis in Section~\ref{sec:repair}. Evidence also becomes thinner as the data
-boundary tightens: the mean number of intersection-scope votes on the top-5 pool is
-20.1 on the familiar panel, 10.0 on duplicate and 3.9 on strict, and the share of
+boundary tightens: the mean intersection-scope votes per candidate across the
+baseline top-5 pool (before feedback reranking) is 20.1 on the familiar panel,
+10.0 on duplicate and 3.9 on strict, and the share of
 top-5 candidates with no intersection evidence is 7.1\,\%, 16.1\,\% and 54.0\,\%.
 This follows from filtering one feedback database against different allowed
 histories, not from a change in the lift. The database was built on the 878
 familiar-training queries; after group-aware re-splitting, 491 duplicate-training
 and 460 strict-training tickets remain among the judged queries. The rest
-contribute only as candidates. This is part of the evidence-density change and is
-stated as a limitation.
+contribute only as candidates. The original 200-candidate lists were inherited
+rather than recomputed for each partition; only the admissibility filter changes.
+This is part of the evidence-density change and is stated as a limitation.
 
 \subsection{Generation regime and provenance}
 All primary runs share one generation regime: the \texttt{gpt-5.6-luna} model at
@@ -155,18 +176,24 @@ The estimand is the mean paired difference in cosine between the feedback and
 baseline replies on the same tickets. We report a ticket-level paired bootstrap
 interval for the mean and for the median, because the outcome is zero-inflated:
 under conditioned feedback, 55.0\,\% of strict-panel and 22.6\,\% of familiar-panel
-tickets have an unchanged answer. The median is exactly zero in most cells, so a
-rank test has little power even when the mean interval excludes zero; we report the
-Wilcoxon test as a secondary statistic and state which statistic each claim uses.
-The mean is the primary estimand; median intervals are reported in
-Section~\ref{sec:validation}.
+tickets have an unchanged answer. The outcome has a point mass at zero and, in
+several cells, gains and losses offset; a rank test therefore has little power
+even when the mean interval excludes zero. The mean is
+the primary estimand; the primary test is a two-sided sign-flip randomization test
+on the per-ticket mean, and the Wilcoxon test is secondary. Exact sign-flip
+inference assumes symmetry under the null, so we cross-check it with a paired
+t-test and a team-cluster bootstrap that resamples resolving teams. Median
+intervals are reported in Section~\ref{sec:validation}.
 All intervals resample tickets as clusters. Because the data panels share tickets,
 across-panel contrasts use a paired bootstrap on the common tickets rather than an
-independent two-sample bootstrap. Paired tests are two-sided.
+independent two-sample bootstrap. The three paired common-ticket across-panel
+contrasts are exploratory and are not part of the Holm families. Paired tests are
+two-sided.
 
 We fix three families before adjustment: conditioned and blind across
 panels; reply similarity; and the direct conditioned-minus-blind contrast. Holm
-correction is applied within each family. Exploratory analyses (scope grid, formula
+correction is applied within each family to both the mean-based and the Wilcoxon
+tests. Exploratory analyses (scope grid, formula
 ordering, negative results) are labelled as such and are not used for confirmation. The minimum detectable effect (MDE) at 80\,\% power is
 reported for each primary cell; it is a sensitivity floor, not an equivalence
 boundary. The eval split had already been used in the exploratory phase, so the
@@ -176,7 +203,13 @@ the frozen artifact hashes are dated and archived.
 
 \subsection{Data availability and ethics}
 The enterprise tickets are confidential and anonymized and cannot be released.
-Organizational approval was obtained for research use. The code, judge prompts,
+Organizational approval was obtained for research use, including processing the
+anonymized ticket text through the hosted model API and the expert assessment. The
+assessment used internal employees, voluntary participation, anonymized tickets and
+aggregate reporting only; no identifiable personal data were collected. No separate
+ethics-board approval was obtained; the study was conducted under the
+organizational research approval, and the approval letter can be provided on
+request. The code, judge prompts,
 frozen scores, run manifests, aggregate tables and figure generators are released in
 the project repository at
 \url{https://github.com/domen-jersek/IEEE_Access-paper-on-Feedback-reinforcement-learning};

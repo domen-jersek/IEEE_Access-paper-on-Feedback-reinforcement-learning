@@ -11,19 +11,17 @@ every cell; Table~\ref{tab:generated_ablation} repeats the six main configuratio
 with generated answers.
 
 \Table[!btp](width=\textwidth){Controlled one-factor-at-a-time ablation on dev
-with conditioned feedback (retrieval-level top-1 proxy, 319 duplicate-panel and
-312 prefix-panel queries).
-Every cell uses the same history-only candidate pools, allowed feedback rows and
-selection metric. ``Ratio'' is $\mathrm{SD}(\text{lift})/\mathrm{SD}(\text{retrieval
-score})$ within the pool. Tuned Laplace uses $m=0.60$, cap $=0.15$ on the duplicate
-panel and $m=1.00$, cap $=0.05$ on the prefix panel, selected on dev. The inherited
-legacy cell ($m=0.80$, cap $=0.20$) ranks 9/25 on duplicate and 23/25 on
-prefix.\label{tab:ablation}}{
+with conditioned feedback (retrieval-level top-1 proxy; 319 duplicate and 312
+prefix queries). Every cell uses the same history-only candidate pools, allowed
+feedback rows and selection metric. ``Cap,'' ``Zero,'' ``Ratio'' and the paired
+Wilcoxon $p$ are defined in Supplementary Table~S4, together with the tuned Laplace,
+finalist and legacy settings; the inherited legacy cell ranks 9/25 on duplicate and
+23/25 on prefix.\label{tab:ablation}}{
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
 Configuration & Scope & Change in top-1 [95\,\% CI] & $p$ & Cap (\%) & Zero (\%) & Ratio \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Duplicate panel (398 tickets; 319 dev queries)}} \\
+\multicolumn{7}{@{}l}{\emph{Duplicate panel (319 dev queries)}} \\
 Legacy Laplace            & Team$\cap$Class & $+0.0370$ $[+0.0180, +0.0567]$ & .013 & 42.5 & 17.5 & 2.30 \\
 Tuned Laplace             & Team$\cap$Class & $+0.0423$ $[+0.0248, +0.0614]$ & .001 & 42.5 & 17.5 & 1.72 \\
 Laplace + pool scaling    & Team$\cap$Class & $+0.0273$ $[+0.0146, +0.0420]$ & .001 & 42.5 & 17.5 & 0.50 \\
@@ -32,7 +30,7 @@ EB $\kappa=2$ + pool       & Team$\cap$Class & $+0.0238$ $[+0.0126, +0.0368]$ & 
 EB $\kappa=2$ + pool       & Team            & $+0.0132$ $[+0.0009, +0.0271]$ & .236 & 11.3 & 7.3 & 0.48 \\
 EB $\kappa=2$ + pool       & Backoff         & $+0.0217$ $[+0.0076, +0.0370]$ & .010 & 18.9 & 0.0 & 0.54 \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Prefix panel (427 tickets; 312 dev queries)}} \\
+\multicolumn{7}{@{}l}{\emph{Prefix panel (312 dev queries)}} \\
 Legacy Laplace            & Team$\cap$Class & $-0.0083$ $[-0.0182, +0.0004]$ & .112 & 18.1 & 68.4 & 0.95 \\
 Tuned Laplace             & Team$\cap$Class & $-0.0023$ $[-0.0110, +0.0054]$ & .954 & 30.8 & 68.4 & 0.27 \\
 Laplace + pool scaling    & Team$\cap$Class & $-0.0042$ $[-0.0112, +0.0013]$ & .085 & 18.1 & 68.4 & 0.21 \\
@@ -48,22 +46,25 @@ The inherited legacy cell is not the best Laplace configuration. It ranks 9th of
 duplicate proxy from $+0.0370$ to $+0.0423$ and the strict proxy from $-0.0083$ to
 $-0.0023$. Pool-relative scaling alone reduces the lift/score standard-deviation
 ratio from 2.30 to 0.50 on duplicate and from 0.95 to 0.21 on strict. Scale is
-therefore a major cause of the baseline behaviour, and the prior alone is not. On
+therefore a strong candidate explanation for the baseline behaviour; this
+one-factor comparison does not establish that scale is its sole cause, and the
+prior alone is not sufficient. On
 the duplicate panel the empirical-Bayes absolute cell reaches $+0.0497$, but the
 scope change to Team costs about half of that ($+0.0238$ to $+0.0132$) and the
 backoff does not recover it ($+0.0217$). On the strict panel every conditioned cell is at or below zero. The blind proxy
 tells a different story: on the strict panel the legacy, tuned, pool-scaled,
 EB-absolute, EB+pool and Team cells are negative (legacy $-0.0128$ to Team
 $-0.0017$), and Backoff is $+0.0017$ with an interval that includes zero. The
-proxy is not a sign certificate, and the finalist still harms blind on overlapping
+proxy does not certify the sign or significance of an effect, and the finalist
+still harms blind on overlapping
 panels. We therefore describe the candidate repairs as configuration-dependent, not
 as a general harm removal.
 
 \subsection{Generated check}
 Table~\ref{tab:generated_ablation} repeats six configurations with generated
 answers on the familiar and strict panels. The comparison is descriptive: the
-finalist was frozen before these runs, and no cell is used for selection or for a
-confirmatory claim.
+finalist was frozen before these runs, no cell is used for selection, and the
+generated check is not a primary analysis.
 
 On the familiar panel every configuration harms under blind feedback, but the size
 depends on the configuration: from $-0.0535$ for Laplace with Backoff to $-0.0118$
@@ -122,39 +123,37 @@ Comparing retrievers under different lift configurations confounds retriever
 strength with calibration. We repeat the comparison with one feedback
 configuration (empirical Bayes, $\kappa=2$, pool-relative scaling
 $\lambda=1$, Team$\cap$Class) across dense MiniLM, BM25 and hybrid RRF.
-Table~\ref{tab:matched} and Figure~\ref{fig:matched} report the result.
+Table~\ref{tab:matched} reports the result; the plotted version is in
+Supplementary Fig.~S1.
 
-\Table[!btp](width=\textwidth){Feedback gain under one configuration (EB
-$\kappa=2$, pool-relative scaling $\lambda=1$, Team$\cap$Class) across retrieval
-families. Brackets are 95\,\% bootstrap intervals. Absolute scaling is omitted
+\Table[!btp](width=\textwidth){Conditioned-feedback change in the top-1
+reply-similarity proxy (Section~\ref{sec:method}) on the familiar and strict
+evaluation panels, one configuration per retriever (EB $\kappa=2$, pool-relative
+scaling $\lambda=1$, Team$\cap$Class; 398 familiar and 427 strict queries).
+Brackets are 95\,\% ticket-level bootstrap intervals. The $p$-value is the paired
+Wilcoxon signed-rank test on per-ticket differences. Absolute scaling is omitted
 because lift units are not comparable across retrievers.\label{tab:matched}}{
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Retriever & Familiar change & $p$ & Strict change & $p$ \\
+Retriever & Base (fam.) & Familiar change & $p$ & Base (strict) & Strict change & $p$ \\
 \midrule
-Dense MiniLM & $+0.0334$ $[+0.0202, +0.0475]$ & $<.001$ & $+0.0078$ $[+0.0030, +0.0137]$ & .131 \\
-BM25         & $+0.0641$ $[+0.0466, +0.0821]$ & $<.001$ & $+0.0088$ $[+0.0021, +0.0167]$ & .054 \\
-Hybrid RRF   & $+0.0595$ $[+0.0426, +0.0771]$ & $<.001$ & $+0.0063$ $[+0.0006, +0.0121]$ & .293 \\
+Dense MiniLM & 0.762 & $+0.0334$ $[+0.0202, +0.0475]$ & $<.001$ & 0.610 & $+0.0078$ $[+0.0030, +0.0137]$ & .131 \\
+BM25         & 0.709 & $+0.0641$ $[+0.0466, +0.0821]$ & $<.001$ & 0.605 & $+0.0088$ $[+0.0021, +0.0167]$ & .054 \\
+Hybrid RRF   & 0.748 & $+0.0595$ $[+0.0426, +0.0771]$ & $<.001$ & 0.608 & $+0.0063$ $[+0.0006, +0.0121]$ & .293 \\
 \bottomrule
 \end{tabular}}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig5_matched_retrievers.pdf}
-\caption{Feedback gain under one configuration (EB $\kappa=2$, pool-relative
-scaling $\lambda=1$) for dense MiniLM, BM25 and hybrid RRF. Bars are 95\,\%
-bootstrap intervals. The claim that stronger retrieval reduces the benefit is not
-supported once the lift configuration is held fixed.}
-\label{fig:matched}
-\end{figure*}
-
-The feedback gain remains positive across retrieval families and does not decrease
-with retriever strength: on the familiar panel $+0.0334$, $+0.0641$ and $+0.0595$;
-on the strict panel $+0.0078$, $+0.0088$ and $+0.0063$. The apparent dependence on
-retriever strength in a comparison that changes lift configuration comes from the
-lift scale: absolute lift units are cosine units and are not meaningful on BM25
-scores. This article does not claim that retriever choice is irrelevant; it claims
-that retriever strength and lift scale must be separated.
+The top-1 proxy change remains positive across retrieval families: on the familiar
+panel $+0.0334$, $+0.0641$ and $+0.0595$; on the strict panel $+0.0078$, $+0.0088$
+and $+0.0063$. Baseline top-1 proxy differs only modestly across retrievers
+(0.762/0.709/0.748 familiar and 0.610/0.605/0.608 strict), so the matched
+comparison does not establish a monotone relationship between retriever strength
+and feedback gain. The apparent dependence in a comparison that changes lift
+configuration is consistent with a lift-scale confound: absolute lift units are
+cosine units and are not meaningful on BM25 scores. The matched comparison removes
+that confound, but it does not establish that scale was the only cause of the
+earlier pattern. This article does not claim that retriever choice is irrelevant;
+it claims that retriever strength and lift scale must be separated.
 
 \subsection{Mechanism}
 The blind failure has an arithmetic component. The judge is
@@ -168,25 +167,29 @@ positive cap in exactly the same way. The observed asymmetry is therefore a
 property of the evidence distribution, not of the prior: the judge supplies many
 more negatives than positives.
 
-Figure~\ref{fig:saturation} measures the consequence. Under the legacy lift,
-13.2\,\% of conditioned candidates with two votes sit at the negative cap and
-0.15\,\% at the positive cap; for blind, the shares are 9.1\,\% and 0\,\%. At five
-votes the negative-cap share is 15.6\,\% (conditioned) and 7.0\,\% (blind), while
-the positive-cap share is 0\,\%. The cap turns the bonus into a near-constant
-penalty for a large part of the pool. In the strict dev ablation, the
-empirical-Bayes negative-cap share is 7.9\,\% and the positive cap remains
-negligible. Saturation is therefore a mechanism for the harm where it occurs, not
-a sufficient condition for harm across regimes: the strict panel retains cap mass
-under the legacy lift (18.1\,\%) but does not show the same generated-answer loss.
+Table~\ref{tab:ablation} reports measured cap saturation per configuration: the
+legacy Laplace share is 42.5\,\% on the duplicate dev panel and 18.1\,\% on the
+prefix panel; the empirical-Bayes absolute share is 17.4\,\% and 7.9\,\%. These
+are shares at each configuration's cap, not frequencies by vote count.
+Figure~\ref{fig:saturation}b simulates the vote-count-specific arithmetic by
+drawing from the pooled strict distribution: at two votes, 13.2\,\% of conditioned
+draws and 9.1\,\% of blind draws reach the negative cap; at five votes the shares
+are 15.6\,\% and 7.0\,\%, and the positive cap is negligible. The simulation shows
+how negative-heavy evidence accumulates, but it does not preserve candidate-level
+dependence and does not establish how much of the generated-answer loss is caused
+by saturation. The strict panel retains cap mass under the legacy lift (18.1\,\%)
+yet does not show the same generated-answer loss.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig4_lift_saturation.pdf}
-\caption{Lift saturation. (a)~Judge-score distribution on the allowed strict rows:
-negative, neutral and positive shares for conditioned and blind feedback. (b)~Share
-of candidates at the negative cap as a function of the number of votes. The
-negative-cap mass is a property of the evidence distribution interacting with the
-legacy ramp; the positive cap is negligible in both protocols.}
+\caption{Lift saturation. (a)~Judge-score distribution on the 58{,}826 allowed
+strict-panel rows (460 queries, 856 candidates); negative is $\le 0.4$, neutral is
+$(0.4,0.8)$ and positive is $\ge 0.8$. (b)~Simulated share at the cap in 10{,}000
+bootstrap draws of $n$ scores from that same strict distribution; these are not the
+measured candidate frequencies in Table~\ref{tab:ablation}. The negative-cap mass
+is a property of the evidence distribution interacting with the legacy ramp; the
+positive cap is negligible in both protocols.}
 \label{fig:saturation}
 \end{figure*}
 

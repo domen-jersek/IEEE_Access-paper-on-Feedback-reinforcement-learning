@@ -1,287 +1,286 @@
-# Paper storyboard — narrative outline for the IEEE Access manuscript
+# Paper story ? narrative outline (historical)
 
-Companion to `PAPER_OUTLINE.md` (claim matrix). This file is the *story*: what each section does,
-the turn it delivers, and the numbers that carry it. Every number comes from a warm-cache artifact
-of the frozen analysis; the gemini block is a separate generation regime by design.
+> SUPERSEDED for the journal submission: see `access.tex` (skeleton v3) for the structure
+> and frozen numbers, and `PAPER_OUTLINE_JOURNAL.md` for the plan and decisions.
 
----
+# Paper story — narrative outline for the IEEE Access manuscript
 
-## Positioning in one paragraph
-
-The paper is a **conditional, mechanistic study**, not a "new method wins" paper. The story is a
-trap and its resolution: feedback looks powerful when the judge knows the answer (resolution-informed
-*conditioned* protocol) and turns harmful when it does not (*blind*, deployable protocol). We show
-why (a zero-inflated, uncalibrated popularity signal), how to fix the harm (empirical-Bayes centering
-+ pool-relative scaling), and where the remaining decision value lives (a pre-generation policy that
-is **risk control, not gain**; and an expected-value decision layer that turns per-ticket action
-selection positive). The tone is honest: the deployable mean effect is null; the contribution is the
-conditional structure, the failure mechanism, and the control theory that follows.
-
-## Title candidates (pick one)
-
-1. *When Does Feedback Help Retrieval-Augmented IT Support? Oracle Conditioning, Calibration, and
-   the Limits of Control*
-2. *Feedback as a Conditional Retrieval Prior: A Systematic Study of LLM-Judge Signals for IT
-   Support First Replies*
-3. *Risk, Not Gain: Calibrating and Controlling Feedback-Driven Retrieval for IT Support Tickets*
-
-## Abstract skeleton (≈180 words)
-
-> Retrieval-augmented first-reply generation can promote historical tickets that a judge rated as
-> useful even when they are less textually similar. We study when this helps and when it hurts on
-> 1,595 enterprise IT tickets with two LLM-judge protocols: *conditioned* (the judge sees the
-> historical resolution; an expert-with-answer upper bound) and *blind* (ticket-only; deployable).
-> On identical retrieval, conditioned fine-scope feedback improves first replies (eval +0.014/+0.015
-> cosine; BGE p ≤ .001) while blind feedback harms them (−0.038). We trace the failure to
-> zero-inflated judge scores that saturate a naive popularity lift (40–50% of candidates at the
-> negative cap), and remove it with empirical-Bayes centering and pool-relative scaling. A
-> pre-generation gate is then **risk control rather than gain**: it recovers 0.54–0.56 of the oracle
-> ceiling where harm is concentrated (uncalibrated blind) and is neutral once calibration removes
-> that concentration. Finally, expected-value modelling beats sign-only gating and turns per-ticket
-> action selection positive (+0.0116, 95% CI [0.0034, 0.0205]). We report independent metrics, an
-> independent LLM judge, multi-seed, procedure-disjoint, and cross-generator evidence, and we state
-> the limits of simulated feedback.
-
-## Contribution list (for the introduction)
-
-1. **Oracle conditioning quantified.** The same retriever, lift, and pools flip sign with the judge's
-   information: conditioned +0.014/+0.015 vs blind −0.038 on the held-out split.
-2. **A calibration mechanism and a free fix.** Judge scores are zero-inflated (58.7% exact zeros
-   conditioned, 48.3% blind); a naive Laplace lift saturates at its negative cap; empirical-Bayes
-   centering + pool-relative scaling removes the harm without labels.
-3. **Control as risk management.** A pre-generation gate helps only where harm is concentrated;
-   the open/closed decomposition makes this precise and shows calibration and control are
-   substitutes.
-4. **A magnitude-aware decision layer.** Expected-value regression explains substantial dev variance
-   (R² 0.47), closes smaller and far more harmful subsets than the sign gate, and makes action
-   selection positive where sign-only selection is negative.
-5. **Rigorous, reproducible evidence.** Grouped cross-validation by ticket, dev-frozen thresholds,
-   ticket-clustered intervals, generation-regime provenance, independent metrics, an independent
-   judge, multi-seed, disjoint, and cross-generator replication.
+This file is the *layout of the argument*: what each section does, the turn it delivers, and the
+actual data behind every claim. Numbers are frozen from warm-cache artifacts of a single generation
+regime (plus the explicitly separate Gemini regime). Target length: 18–20 pages, 12–14 figures,
+~6 tables.
 
 ---
 
-# Section-by-section storyboard
+## Title
 
-## 1. Introduction — "the seductive signal and its trap" (≈1.5 pp)
+**The Same Reranking, the Opposite Sign: When Feedback Helps Retrieval-Augmented IT Support — and
+When It Harms**
 
-**Job.** Motivate feedback re-ranking; state the diagnostic question; summarize the trap and the
-resolution; list contributions.
+Professional subtitle options if the hook is too long for the journal's taste:
+- *Conditioning, Calibration, and Control of Feedback for Retrieval-Augmented IT Support*
+- *A Study of Historical Feedback as a Conditional Retrieval Prior*
 
-**Beats.**
-- Enterprise IT support is repetitive but not identical; dense similarity ≠ procedural correctness
-  (the `.ica`-file vs form-redirect example from the SIKDD work is the running anecdote).
-- The seductive idea: past judgments of usefulness should promote procedurally right candidates.
-- The trap, stated as three questions:
-  1. **When** does the signal help? (Answer preview: only when it is resolution-informed; the
-     deployable variant harms.)
-  2. **Why** does it fail? (Preview: zero-inflated scores + an uncalibrated lift; a calibration bug,
-     not a rotten idea.)
-  3. **Can we control it?** (Preview: a gate is risk control; expected-value modelling extracts the
-     remaining per-ticket value.)
-- One-sentence honest positioning: this is a systematic study with positive, null, and negative
-  results, all reported.
+## Abstract (draft, ~200 words)
 
-**Figure/table.** None (or a small schematic of the pipeline + protocols).
+> Historical feedback can promote procedurally correct tickets that text similarity misses. We ask
+> when it helps and when it harms, using 1,595 enterprise IT tickets, two LLM-judge protocols —
+> **conditioned** (the judge sees the historical resolution; an expert-with-answer upper bound) and
+> **blind** (ticket-only; deployable) — and 175,600 judged pairs per protocol. The same fine-scope
+> reranking improves generated first replies under conditioned feedback (eval +0.014/+0.015; BGE
+> p ≤ .001) and harms them blind (−0.038). The failure is mechanical: 59 %/48 % of judge scores are
+> exact zeros, and two negative votes already pin a candidate to the Laplace cap. Empirical-Bayes
+> centering plus pool-relative scaling removes the harm (offline −0.054 → +0.008…+0.015; generated
+> eval +0.002, n.s.). With calibration in place, a gate is risk control rather than gain: it recovers
+> 0.54–0.56 of the oracle ceiling where harm is concentrated and is neutral otherwise; calibration
+> and control are substitutes. For per-ticket decisions, expected-value modelling beats sign
+> classification and turns action selection positive (+0.0116, 95 % CI [0.0034, 0.0205]). Independent
+> metrics, an independent LLM judge, multi-seed, procedure-disjoint, and cross-generator runs
+> (Gemini 3.8 Flash; M4 +0.040) confirm the direction; negative results bound the method.
 
-## 2. Related work — "three conversations we join" (≈1.5–2 pp)
+## The spine (three sentences the reader must remember)
 
-**Job.** Position the paper precisely; avoid overclaiming novelty of feedback reranking per se.
+1. **Historical feedback is a conditional prior, not an oracle.** Whether it helps is controlled by
+   *what the judge knows* (conditioned vs blind), *where it listens* (scope/routing), and *how the
+   evidence becomes a score* (calibration).
+2. **The same reranking flips sign**: +0.014/+0.015 with resolution-informed judging, −0.038
+   ticket-only; the harm is mechanical and fixable for free.
+3. **After calibration the deployable gain is null, so the remaining value is control** — a gate is
+   insurance against concentrated harm, and expected-value selection beats sign classifiers
+   (+0.0116 vs −0.0079).
 
-**Beats.**
+## Narrative devices (recurring through the paper)
+
+- **The running ticket** (R-377, “Connect to Client SW”): baseline retrieves a network-access reply
+  because the words match; the reference is a local software form; conditioned feedback promotes the
+  right candidate (Δ = +0.540). Opened in §1, revisited in §6 and Appendix A.
+- **The two-vote algebra** (§6): with Laplace, a candidate with zero positive and two negative votes
+  reaches exactly the negative cap; 40–50 % of the pool ends up there. One table, no hand-waving.
+- **The decomposition law** (§8): a gate's gain is exactly `−(n_closed/N)·mean_delta_closed`. It
+  explains both why the gate helps on a raw prior and why it cannot help after calibration.
+- **The cross-generator twist** (§9): Gemini answers *change less* than luna's yet gain *more*
+  (M4 +0.040 vs +0.015) — magnitude is generator-dependent, direction is not.
+- **Negative results as a map** (§7): each rejection comes with its mechanism, not an apology.
+
+---
+
+# Section plan (18–20 pp)
+
+## 1. Introduction (1.5–2 pp) — the promise and the trap
+
+**Job.** Motivate feedback reranking; announce the diagnostic question; preview the turn.
+
+- Repetitive-but-not-identical tickets; similarity ≠ procedural correctness.
+- Running example R-377: baseline answer routes to a network form; reference is a software form;
+  conditioned feedback fixes it (Δ = +0.540).
+- Three questions: **when** does it help, **why** does it fail, **can it be controlled**.
+- Answer preview: conditioned +0.014/+0.015 vs blind −0.038 on eval; the harm is calibration; the
+  fix is free; control is insurance.
+- Contributions (5): protocol-conditioning effect; mechanism + fix; scope/retriever/formula map;
+  gate-as-risk-control with the decomposition law and substitution; expected-value decision layer —
+  each validated with independent metrics, an independent judge, seeds, disjoint, second generator.
+- **Data:** 1,595 tickets; 878/319/398; 175,600 judged pairs per protocol; judge AUC 0.90/0.84.
+
+## 2. Related work (1.5–2 pp) — three conversations
+
 - RAG and dense retrieval/reranking (Lewis; Reimers/MiniLM; FAISS; cross-encoders).
-- Learning-to-rank from implicit/feedback signals (the idea is old; what is new here is the
-  *reliability* of the feedback and its *calibration*).
-- LLM-as-judge and judge reliability (Zheng et al.; judge-score biases; why oracle-conditioned
-  judging is an upper bound).
-- Selective prediction / abstention / control policies and decision-theoretic thresholds.
-- Gap statement: prior feedback-reranking work rarely separates *what the judge knows* from *how the
-  signal is turned into a score*, and almost never reports the counterfactual decomposition of where
-  a gate helps or hurts. That is this paper's niche.
+- Learning-to-rank from implicit/feedback signals — the idea is old; the *reliability* of the signal
+  and its *calibration* are the open questions.
+- LLM-as-judge validity; judge biases and oracle-conditioned judging.
+- Selective prediction/abstention and decision-theoretic thresholds.
+- **Gap:** prior work rarely separates what the judge knows from how evidence becomes a score, and
+  almost never reports where a gate removes harm versus where it removes no-ops. That is this paper.
 
-## 3. Data and protocols — "setting the stage honestly" (≈2.5 pp)
+## 3. Data and protocols (2–2.5 pp) — setting the stage, honestly
 
-**Job.** Establish the corpus, the two protocols, and the rules that keep the study leak-free.
+- Corpus: 1,595 anonymized enterprise tickets; 37 teams; 17 intent classes; near-duplicates: 264
+  tickets in (title, subcategory) groups, 88 identical-reply groups covering 922 tickets.
+- Splits: train 878 / dev 319 / eval 398; five seeds; procedure-disjoint 886/319/390.
+- **Baseline difficulty:** the baseline top-1 is the *exact* historical reply for only **30.7 %** of
+  dev tickets — the missing procedural signal feedback must supply.
+- **Two protocols (the paper's core design choice):** conditioned = judge sees query + ground-truth
+  historical reply + candidate (expert-with-answer, upper bound); blind = query + candidate only
+  (deployable user). **175,600 pairs each**, judge at temperature 0.
+- **Judge reliability:** score AUC vs same-reply **0.90 conditioned / 0.84 blind**; exact zeros
+  **58.7 % / 48.3 %**; 24/22 distinct score values.
+- **Generation regime and provenance:** one model + system prompt + response cache; baseline-answer
+  identity matrix verifies that all primary runs share one regime (uncached Sep-14 runs detected and
+  regenerated); Gemini is a separate regime by design. Warm = 0 cache misses.
+- **Statistical protocol:** grouped CV by ticket, dev-frozen thresholds, ticket-clustered bootstrap,
+  paired Wilcoxon, counterfactual decomposition; **MDE ≈ 0.013–0.025** at n = 398.
+- **Figures:** F1 pipeline + protocols; F2 judge distributions/reliability. **Tables:** T1 data/splits;
+  T2 judge reliability.
 
-**Beats.**
-- **Corpus.** 1,595 anonymized enterprise IT tickets (title, description, historical first reply;
-  37 teams, 17 intent classes). Train 878 / dev 319 / eval 398; 5 random seeds; a procedure-disjoint
-  regime (no near-duplicate procedure across splits, 390 eval tickets).
-- **Two judge protocols** (the heart of the paper's identity):
-  - *conditioned*: the judge sees query + **ground-truth historical reply** + candidate — an
-    expert-with-answer simulation, an **upper bound**;
-  - *blind*: query + candidate only — the **deployable** user simulation.
-  - 175,600 judged pairs per protocol; judge `openai/gpt-5.6-luna`, temperature 0.
-- **Judge reliability evidence**: score AUC vs same-reply 0.90 (conditioned) / 0.84 (blind);
-  distribution is zero-inflated → median 0, 58.7% / 48.3% exact zeros. This is foreshadowing, not a
-  digression — it is the mechanism of the later failure.
-- **Generation regime and provenance**: one generator model + system prompt + response cache; every
-  summary records `regime_id`, cache hits/misses, and a `warm` flag; the pre-cache dev runs were
-  regenerated so all compared runs share a regime. State this as a methodological contribution to
-  reproducible LLM experiments.
-- **Statistical protocol**: grouped CV by ticket, dev-frozen thresholds, ticket-clustered bootstrap
-  intervals, open/closed counterfactual decomposition. (This paragraph buys the reader's trust for
-  everything later.)
+## 4. Method (2.5–3 pp) — the machinery, minimally
 
-**Figures/tables.** Corpus/split composition; judge reliability curve; protocol schematic.
+- Retrieval: MiniLM + FAISS, top-100 → top-5; six-retriever ladder.
+- Lift: Laplace, empirical-Bayes Laplace, tanh, Bayesian LCB; cap ±0.20; pool-relative scaling λσ.
+- Routing: M1 global, M2 team, M3 class, M4 team∩class, M5 backoff (finest scope with ≥2
+  observations); blend and semantic filter as tested variants.
+- Control: pre-generation gate over four feature families (baseline quality, intervention shape,
+  cosine, scope evidence); expected-value policy; per-ticket action selection.
+- Evaluation: generated first replies vs the historical reply (MiniLM cosine primary; BGE, ROUGE-L,
+  BERTScore independent); pairwise LLM judge; oracle ceilings.
+- **Figure:** lift shapes; gate schematic. No results here.
 
-## 4. Method — "the machinery" (≈2.5–3 pp)
+## 5. When does feedback help — and when does it hurt? (2.5–3 pp) — the trap
 
-**Job.** Describe retrieval, lift, routing, scaling, gate, and the decision layer, with equations but
-no results yet.
+**Turn:** the same reranking, the opposite sign.
 
-**Beats.**
-- Retrieval: MiniLM dense index (top-100 pool → top-5 context); ladder of six retrievers for
-  sensitivity.
-- Lift: Laplace, empirical-Bayes-centered Laplace, tanh, Bayesian LCB; cap and multiplier; the
-  pool-relative scaling option (`lift = (p−0.5)·min(1,n/2)·m`, scaled to λ·pool-std).
-- Routing scopes: global / class / team / team∩class / hierarchical backoff / learned blend (null).
-- Gate features (pool-distribution, cosine-correlation, routing evidence) and the control policy;
-  the expected-value (magnitude) policy and cost-sensitive cutoff.
-- Evaluation: generated first replies compared to the historical reply with MiniLM cosine (primary),
-  BGE cosine, ROUGE-L, BERTScore; paired Wilcoxon; the independent LLM judge; oracle ceilings.
+| Claim | Data |
+|---|---|
+| Protocol reversal | Dev: M2 **+0.022** (BGE +0.013, p=.005), M4 **+0.031** (BGE +0.018, p<1e-4) conditioned; the same methods blind **−0.034 / −0.051**. Eval: **+0.0138** (p=.012) / **+0.0151** (p=.057; BGE p=.001) vs **−0.038** (p=.017/.010) |
+| Broad scopes never help | Dev, conditioned/blind: M1 −0.028/−0.036, M3 −0.027/−0.060 |
+| Scope ordering is stable — but the proxy lies about signs | Proxy ranks fine > broad under both protocols (M1 +0.012/+0.008, M2 +0.075/+0.010, M3 +0.029/+0.011, M4 +0.087/+0.015, M5 +0.097/+0.013) yet calls every scope positive; generated answers show broad scopes harm. This divergence is a finding: the proxy sees reply text, not procedural poisoning |
+| Retriever dependence | Proxy gains: BM25 +0.097, BGE +0.072, hybrid-BGE +0.060, CE +0.054, dense MiniLM +0.053, hybrid RRF +0.050. Generated blind: dense **+0.007**, hybrid **−0.006** (BGE p=.017), CE **+0.004**; baseline answer quality equal (0.654–0.658) |
+| Formula ordering | EB **0.053/0.011** > tanh 0.046/0.007 > Laplace 0.044/0.006 > LCB 0.036/0.005 (conditioned/blind) |
 
-**Figure/table.** Pipeline schematic; lift-shape figure.
+- **Figures:** F3 protocol reversal (dev); F4 reversal on eval; F5 scope proxy-vs-generated;
+  F6 retriever ladder + generated. **Table:** T3 dev results.
 
-## 5. Analysis I — "the sign flips with what the judge knows" (≈2.5 pp)
+## 6. Why does it hurt? (2–2.5 pp) — the mechanism
 
-**Job.** Deliver the headline discovery.
+**Turn:** a two-vote algebra and a saturated cap.
 
-**Beats.**
-- **Protocol reversal.** Dev, one generation regime: M2 team +0.0220 (BGE +0.0133, p=.005), M4
-  intersection +0.0314 (BGE +0.0183, p<1e-4) conditioned; the same methods blind: −0.0336 and
-  −0.0506 (BGE p=.008/.001). Broad scopes (global, class) are negative under both.
-- **Held-out confirmation.** Eval: M2 +0.0138 (p=.0117; BGE p<1e-4), M4 +0.0151 (p=.057; BGE
-  p=.001); blind −0.0383 (BGE p=.03).
-- **Scope ordering** is stable across six retrievers: fine scopes > broad pooling; the calibrated
-  EB backoff is mildly positive under both protocols (+0.005 conditioned, +0.010 blind).
-- **Retriever strength**: best base top-1 is dense MiniLM (0.799); blind gains are largest on the
-  weakest base (BM25 +0.097) and shrink on stronger ones; generated checks show the calibrated blind
-  gain does **not** transfer to hybrid RRF (−0.006, BGE p=.017) or cross-encoder base (+0.004),
-  while baseline answer quality across retrievers is nearly identical (0.654–0.658).
+- Judge zero-inflation: 58.7 % / 48.3 % exact zeros.
+- Laplace: `p=(pos+1)/(pos+neg+2)`, `lift=(p−0.5)·min(1,n/2)·0.8`, cap ±0.20. With 0 positives and
+  **2 negatives**, lift = (0.25−0.5)·1·0.8 = **−0.20 = the cap**; further negatives change nothing.
+- Saturation: **40–50 %** of pool candidates at the negative cap under Laplace (M1 49.9 %, M5 49.4 %,
+  M4 40.2 %) vs at most 7 % under empirical Bayes; lift/score standard-deviation ratio **1.9–2.2×** vs **1.2–2.0× (1.1–1.7× at κ=10)**.
+- Simulation: two high-similarity candidates with 0/2 vs 2/8 evidence get the *same* −0.20 penalty
+  under Laplace; EB keeps them ordered and below a well-supported candidate.
+- Consequence: the bonus stops being a ranking signal and becomes a near-constant penalty larger than
+  the retrieval-score spread — reordering the pool almost at random.
+- **Figures:** F7 saturation; F8 lift shapes/simulation. Running ticket revisited.
 
-**Figures.** Protocol-reversal bar chart; scope-ordering; retriever-strength curve.
+## 7. The repair — and the map of boundaries (2.5–3 pp)
 
-## 6. Analysis II — "why it fails" (≈2.5 pp)
+**Turn:** calibration fixes the harm for free; the negatives define the method's edge.
 
-**Job.** Turn the reversal into a mechanism, then fix it.
+- **Fix:** empirical-Bayes centering (scope base rate) + pool-relative scaling (bonus in score units).
+  Offline blind **−0.054 → +0.008…+0.015**. Generated: dev **+0.0096** (p=.42), eval **+0.0021**
+  (p=.86), disjoint +0.0051 (p=.16), seeds +0.0049/−0.0009. **MDE = 0.0128** → harm removed, gain
+  below the detection threshold. This is a risk fix, not an alpha generator.
+- **Negative results with mechanisms (dedicated subsection; cross-referenced in Discussion):**
+  - *Semantic filter* worse than base on **all six retrievers and both protocols**; fine-scope
+    metadata already encodes procedural relevance; filtering discards textually distant but
+    procedurally right candidates.
+  - *Blend* weights collapse onto one scope across train bootstraps; lifts are correlated, extra
+    scopes add variance without signal.
+  - *Hybrid transfer* **−0.006** generated (BGE p=.017): lift calibration does not cross score
+    geometries (RRF ranks vs cosine); the alternate-retriever runs also differ in lift configs
+    (confound stated next to the figure).
+  - *Sign multi-action* **−0.0079**: predicted probabilities are not comparable across
+    configurations; argmax picks the most confident, not the best.
+- **Figures:** F9 rescue; F10 negative-results panel. **Table:** T4 rescue/finalists.
 
-**Beats.**
-- **Zero inflation and saturation.** Judge scores cluster at 0; a naive Laplace lift saturates
-  40–50% of pool candidates at the negative cap under global routing; the lift std exceeds the FAISS
-  score std (≈2.1×), so feedback overwhelms similarity.
-- **The harm is mechanical.** Blind feedback therefore pushes good candidates down; the effect is a
-  calibration defect, not evidence that feedback is useless.
-- **The fix.** Empirical-Bayes centering (per-scope prior) + pool-relative scaling: offline blind
-  lift recovers from −0.051 to +0.007…+0.011; generated blind dev +0.0096 (p=.42), eval +0.0021
-  (p=.86), disjoint +0.0051 (p=.16). **Honest framing:** the fix removes harm; the residual gain is
-  not individually significant.
-- **Formula ablation.** Ordering under both protocols: EB > tanh > Laplace > LCB (conditioned
-  0.053/0.046/0.044/0.036; blind 0.011/0.007/0.006/0.005). The formula is a free choice; centering
-  is what matters.
-- **Volume and evidence.** More feedback is better only when it is trustworthy; fine scopes are
-  evidence-limited, which motivates backoff.
+## 8. Controlling harmful feedback (3 pp) — modelling
 
-**Figures.** Saturation; centering/scaling rescue; lift ablation.
+**Turn:** a gate is insurance; expected values decide.
 
-## 7. Modeling the control policy — "who should intervene?" (≈2.5–3 pp)
+- **Gate construction:** one logistic model across all signals/protocols, grouped CV by ticket,
+  threshold frozen on dev; dev OOF AUC **0.699 [0.676, 0.721]**; eval AUC 0.56–0.74. Feature-family
+  ablation: intervention shape **0.681**, baseline quality 0.553, cosine 0.548, scope evidence 0.548
+  → the gate sees *pool reshaping*, not similarity.
+- **Where it helps:** uncalibrated blind policy **+0.0010/+0.0023** vs always-on −0.0383, recovery
+  **0.54/0.56**; calibrated blind **−0.0032**; conditioned **±0.0005**.
+- **The law:** `gain = −(n_closed/N)·mean_delta_closed`. Decomposition: uncalibrated closes 152/235
+  tickets with mean **−0.103/−0.069** (53–60 % harmful); calibrated closes 220 tickets that are
+  **62 % no-ops** (mean +0.006); conditioned closed sets 55–90 % no-ops.
+- **Substitution:** calibration and control fix the same defect; recovery drops from 0.54–0.56 to ≈0.
+  Practical rule: calibrate first; gate only when the prior cannot be trusted.
+- **Magnitude layer:** expected-delta GBR R² 0.47, rank ρ 0.15; closes
+  46–66 tickets with mean **−0.28…−0.35**; blind policies sign→magnitude: intersection +0.0023→
+  **+0.0074** (recovery 0.56→0.63), team +0.0010→+0.0024, backoff −0.0011→+0.0035. **Action
+  selection +0.0116 [0.0034, 0.0205]** (19 % abstain) vs sign −0.0079, best-fixed +0.0002, oracle
+  +0.0571.
+- **Live verification:** gated M4 conditioned eval **+0.0164** (cosine p=.028, BGE +0.0130 p=.0002,
+  BERTScore +0.0160); gated calibrated blind +0.0014 (p=.74); live values match post-hoc to rounding.
+- **Figures:** F11 gate architecture + decomposition; F12 substitution; F13 magnitude + action
+  selection. **Table:** T5 gate + decomposition.
 
-**Job.** The modeling centerpiece. Deliver the "risk, not gain" result and its explanation.
+## 9. Does it hold? (2 pp) — validation
 
-**Beats.**
-- **Framing.** A gate replaces feedback with the baseline on closed tickets, so it can only beat
-  always-on if the closed set has a below-zero mean. This makes the counterfactual decomposition
-  the natural diagnostic (gain = −(n_closed/N)·mean_closed).
-- **Construction.** One general gate across all routing signals and both protocols, trained on dev
-  (ticket × configuration rows) with grouped CV, thresholds frozen on dev; dev OOF AUC **0.699
-  [0.676, 0.721]**; eval AUC 0.56–0.74.
-- **Result.** Uncalibrated blind: policy +0.001…+0.002 vs always-on −0.0383 → recovery **0.54–0.56**
-  (gains +0.039/+0.041). Calibrated blind: −0.003 (slightly worse). Conditioned: ±0.0005 (neutral).
-- **Why — the decomposition.** The gate closes 152–235 tickets whose counterfactual mean is
-  −0.07…−0.10 under uncalibrated blind (56–60% harmful); under the calibrated prior it closes 220
-  tickets that are **62% no-ops** (mean +0.006): it removes a small positive tail. Conditioned closed
-  sets are 55–90% no-ops (mean +0.003). **Law: calibration and control are substitutes.**
-- **Magnitude-aware layer.** Regress expected delta (HistGradientBoosting) on the same features:
-  within-configuration rank correlation ρ=0.17; it beats the sign gate on every blind configuration
-  (intersection +0.0074 [−0.0020, +0.0177] recovery 0.63; team +0.0024; backoff +0.0035) because it
-  closes only 46–66 tickets with means −0.28…−0.35. **Action selection turns positive: +0.0116
-  [0.0034, 0.0205] with 19% abstention, vs −0.0079 for sign-only, +0.0002 best-fixed, +0.0571
-  oracle.** Headroom remains, but the decision layer is settled: predict magnitude, not sign.
-- **Live deployment.** The gate is applied inside the pipeline; live numbers match the dev-frozen
-  post-hoc policy (e.g. intersection conditioned eval +0.0164 live), confirming integration.
+- **Independent metrics:** all four agree in sign (gated M4: cosine +0.0164, BGE +0.0130, ROUGE
+  +0.0179, BERTScore +0.0160); blind negative on all four (cosine −0.038, BGE −0.017).
+- **Independent judge** (Claude Sonnet 5, 100 eval tickets, both orders, strict agreement): net win
+  M2 **+0.18**, M4 **+0.31**, gated **+0.31**, calibrated blind ≈ 0 (gated −0.05, 58 % identical).
+  Position consistency 0.69–0.78; per-ticket sign agreement with cosine 0.35–0.40 conditioned,
+  0.14–0.18 blind (reported).
+- **Robustness:** M4 seeds **+0.0154/+0.0126** (BGE p=.009/.12), disjoint **+0.0152** (BGE p=.0065);
+  M2 seeds +0.0063/−0.0006, disjoint +0.0103 (BGE p=.058); calibrated blind small and mixed.
+- **Cross-generator:** Gemini M2 **+0.0290** (BGE +0.0151, p<1e-4), M4 **+0.0403** (BGE +0.0241,
+  p<1e-4), calibrated blind +0.0073. Gemini's baseline is *better* (0.694 vs 0.634) and changes
+  *less* (context sensitivity 0.13 vs 0.16), yet gains more → direction is generator-independent,
+  magnitude is not.
+- **What is stable vs variable:** sign flip, scope ordering, saturation mechanism, substitution law,
+  sign-vs-magnitude — stable; effect magnitudes — split- and generator-dependent; calibrated blind
+  gain — below MDE.
+- **Figures:** F14 independent metrics + judge + cross-generator (2 panels). **Tables:** T6 eval +
+  independent metrics + judge; T7 robustness.
 
-**Figures/tables.** Gate AUC; decomposition; magnitude policy and action selection.
+## 10. Discussion and limitations (1.5 pp)
 
-## 8. Results and validation — "does it survive?" (≈2 pp)
+- **Practical recipe:** (1) know your feedback's information level; (2) calibrate before reranking;
+  (3) fine scopes, never global pooling; (4) control only as insurance; (5) validate against a
+  stronger retriever.
+- **What we do NOT claim:** no deployable improvement (calibrated blind n.s., below MDE); feedback is
+  LLM-judge simulated, conditioned is oracle-informed; one organizational corpus; reference-similarity
+  quality, not resolution success; per-ticket metric/judge disagreement; same-family judge/generator
+  (mitigated, not eliminated, by Gemini); alternate-retriever comparison confounded by lift configs.
+- **Negative results as boundaries:** semantic filter, blend, hybrid transfer, sign multi-action.
 
-**Job.** Freeze the final story on the untouched split and harden it.
+## 11. Conclusion (0.5 pp)
 
-**Beats.**
-- **Locked configuration** (chosen on dev): EB-centered Laplace, backoff minimum evidence 2,
-  pool-relative scaling in the ticket-only regime; gate only as risk control; expected-value layer
-  for per-ticket actions.
-- **Eval table** with CIs and p-values (conditioned positive, blind negative, calibrated blind null).
-- **Independent metrics**: BGE agrees in direction everywhere; the gated conditioned run is the
-  strongest: cosine +0.0164 (p=.028), BGE +0.0130 (p=.0002), BERTScore +0.0160.
-- **Independent judge** (Claude Sonnet 5, 100-ticket subsample, both orders): M2 net +0.18, M4
-  +0.31, gated +0.31, calibrated blind +0.03 (gated −0.05 with 58% identical answers); position
-  consistency 0.69–0.78. Honest caveat: per-ticket sign agreement with the embedding metric is low
-  (0.35–0.40 conditioned) — aggregate direction agrees, per-ticket does not.
-- **Robustness.** Conditioned seeds: M4 +0.0154/+0.0126, M2 +0.0063/−0.0006; procedure-disjoint:
-  M4 +0.0152 (BGE p=.0065), M2 +0.0103 (BGE p=.058). Calibrated blind seeds +0.0049/−0.0009,
-  disjoint +0.0051.
-- **Cross-generator** (Gemini 3.8 Flash, separate regime): M2 +0.0290 (BGE +0.0151, p<1e-4), M4
-  +0.0403 (BGE +0.0241, p<1e-4), calibrated blind +0.0073. The effect is not a single-model artifact.
-
-**Figures/tables.** Eval table; independent-metrics figure; cross-generator figure; robustness table.
-
-## 9. Discussion — "what a practitioner should take away" (≈1.5 pp)
-
-**Job.** Convert results into guidance and boundaries.
-
-**Beats.**
-- Never evaluate feedback reranking with resolution-informed judging and call it a gain; the
-  oracle-conditioning gap is the effect size (here, a sign flip).
-- If you use LLM-judge feedback, calibrate before you re-rank: center on scope base rates and scale
-  relative to the pool; otherwise the uncalibrated lift harms.
-- A gate is insurance, not alpha: deploy it when feedback is untrustworthy or uncalibrated; once the
-  prior is calibrated, the gate is neutral.
-- For per-ticket decisions, model the expected delta; sign classifiers over-close no-ops and miss
-  magnitude.
-- Retriever choice matters as much as feedback: the feedback bonus shrinks as the base retriever
-  strengthens, and its retention across retrievers is not guaranteed.
-
-## 10. Limitations and conclusion — "the honest reckoning" (≈1 pp)
-
-**Job.** State the boundaries without undermining the contribution; close the loop.
-
-**Beats.**
-- Feedback is **LLM-judge-simulated**, not human; conditioned is oracle-informed and is an upper
-  bound; blind is the deployable setting and its mean effect is null.
-- One organizational corpus and language; effects are small (+0.01–0.04 cosine); the qualitative
-  metric is reference similarity, not resolution success.
-- The judge and the primary generator are the same family; cross-generator replication mitigates but
-  does not eliminate the concern.
-- Per-ticket agreement between embedding metrics and the LLM judge is low even where aggregate
-  directions agree.
-- **Conclusion.** Feedback is a conditional prior: powerful when resolution-informed, harmful when
-  uncalibrated, and controllable only where harm is concentrated — a finding about *when and why*,
-  with a calibrated, risk-aware recipe that transfers.
+Restate the three-sentence spine. One forward step: human annotation study and a second corpus.
 
 ---
 
-## Where the optional/bonus material goes (if produced)
+# Figure plan (final selection, 14)
 
-| Optional item | Placement |
+| # | Message (caption first line) | Source | Section |
+|---|---|---|---|
+| F1 | How feedback is produced: conditioned vs blind judging | `ieee_companion_03_protocols` | 3 |
+| F2 | Judge scores are zero-inflated; conditioned judging is far more reliable | `ieee_companion_03_judge_reliability` | 3 |
+| F3 | The same reranking helps conditioned judging and harms blind judging (dev) | `ieee_companion_06_protocol_reversal_dev` | 5 |
+| F4 | The reversal repeats on the untouched eval split | `ieee_companion_06_protocol_reversal_eval` | 5 |
+| F5 | The proxy ranks fine scopes higher; generated answers show broad pooling harms | `ieee_companion_07_scope` | 5 |
+| F6 | Feedback gains shrink as retrieval strengthens and do not transfer to hybrid RRF | `ieee_companion_08_retriever` | 5 |
+| F7 | Laplace pins 40–50 % of candidates at the negative cap; EB removes it | `ieee_companion_11_saturation` | 6 |
+| F8 | Lift shapes and the two-vote cap (derivation + simulation) | `ieee_companion_09_lift_shapes` | 6 |
+| F9 | Calibration repairs the blind grid | `ieee_companion_12_rescue` | 7 |
+| F10 | Negative results, each with a mechanism | `ieee_companion_13_negative_results` | 7 |
+| F11 | What the gate removes: the open/closed decomposition | `ieee_companion_16_gate_decomposition` | 8 |
+| F12 | Calibration and control are substitutes | `ieee_companion_17_substitution` | 8 |
+| F13 | Expected-value action selection beats sign-only selection | `ieee_companion_18_action_selection` | 8 |
+| F14 | Independent metrics, independent judge, cross-generator | `ieee_companion_20/21/23` (2 panels) | 9 |
+
+Tables: T1 data/splits; T2 judge reliability; T3 dev results (all scopes × protocols); T4 rescue and
+finalists; T5 gate policy + decomposition; T6 eval + independent metrics + judge; T7 robustness
+(seeds, disjoint, cross-generator).
+
+---
+
+# Work order
+
+1. **Story/outline** — this file (approved).
+2. **Figures** — select the 14 above, render vector PDFs at column width with message-first captions,
+   fix layouts where needed (the notebook already produces all panel ingredients).
+3. **Draft** — section by section into a LaTeX scaffold consistent with `access.tex`, using the
+   companion notebook (S1–S28) for every number; negative results in §7.
+4. **Consistency pass** — trace every manuscript number to its companion cell; update the claim
+   ledger; final read for honest framing.
+
+# Mapping to the companion notebook (drafting sources)
+
+| Paper section | Companion sections |
 |---|---|
-| Human annotation study | new subsection in §8 (validation) and a limitation in §10 |
-| Clean same-lift strong-retriever runs | §5 (retriever-strength subsection) |
-| Downstream resolution/ticket-closure proxy | §8 (validation) and §9 (practical guidance) |
-
-## Three sentences a reviewer should remember
-
-1. Conditioned-judging gains do not transfer to the deployable (blind) setting: the sign flips.
-2. The failure is a calibration defect — zero-inflated judge scores saturate a naive lift — and
-   centering + pool-relative scaling fixes it for free.
-3. A gate is risk control, not gain, and expected-value (magnitude) modelling is the right layer for
-   per-ticket decisions.
+| 3 Data & protocols | S2, S3, S4, S5 |
+| 4 Method | S5, S14, S15 |
+| 5 When it helps/hurts | S6, S7, S8, S9 |
+| 6 Why it hurts | S11 |
+| 7 Repair + negatives | S12, S13 |
+| 8 Control | S15–S19 |
+| 9 Validation | S20–S24 |
+| 10 Discussion | S25, S26, S27 |
+| Appendix A | Appendix A (five checked tickets) |

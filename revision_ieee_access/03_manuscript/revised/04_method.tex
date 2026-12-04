@@ -2,15 +2,30 @@
 \section{Method}
 \label{sec:method}
 
+\noindent\textbf{Pipeline.} (i) Build structural groups and group-aware splits.
+(ii) Restrict the feedback database to pairs whose query and candidate are both in
+the training partition, aggregate votes by candidate and scope, and compute scope
+priors. (iii) Embed the query, retrieve $K=100$ candidates from the allowed history,
+route the candidate lift, sort by Eq.~\ref{eq:rank}, and pass the top five to the
+generator. (iv) Generate baseline and feedback replies and score both against the
+recorded reference reply.
+
 \subsection{Retrieval}
 For each query the retriever returns a pool of $K=100$ tickets from the allowed
-history $H$, and the generator receives the top $k=5$. The generator is served through the OpenRouter API; the retriever and encoder use
+history $H$, and the generator receives the top $k=5$. The embedded query and
+candidate text is the ticket title concatenated with its anonymized description.
+The generator sees the query title and description and, for each of the five
+candidates, its title and recorded first reply; team and intent labels are not
+shown to the generator. The generator is served through the OpenRouter API; the retriever and encoder use
 the Hugging Face Transformers library \cite{b29}. The primary retriever is the
-frozen dense MiniLM bi-encoder \cite{b2,b28,b44} over a FAISS index \cite{b3}; BM25
-\cite{b4} and hybrid reciprocal-rank fusion \cite{b5} are used in the matched
-comparison of Section~\ref{sec:repair}. All retrievers return pools of the same
-size. We do not compare retriever strength under different lift configurations,
-because absolute lift units are not comparable across score geometries.
+frozen dense MiniLM bi-encoder \texttt{all-MiniLM-L6-v2} \cite{b2,b28,b44} over a
+FAISS index \cite{b3}; BM25 \cite{b4} and hybrid reciprocal-rank fusion \cite{b5}
+are used in the matched comparison of Section~\ref{sec:repair}. All retrievers
+return pools of the same size. We do not compare retriever strength under different
+lift configurations, because absolute lift units are not comparable across score
+geometries. No cross-encoder is used in any reported run; the implementation
+includes \texttt{cross-encoder/ms-marco-MiniLM-L-6-v2} for a separate retrieval
+ladder, but those runs are not part of this article.
 
 \subsection{Lift}
 Let $s_i\in[0,1]$ be the judge score for candidate $c$ from training query $i$.
@@ -58,10 +73,24 @@ Pool-relative scaling expresses the bounded lift in retrieval-score units:
 where $\sigma_{\mathrm{pool}}$ is the standard deviation of the retrieval scores in
 the pool and $\lambda=1$ in the pool-scaled cells. The finalist uses absolute
 scaling, so Eq.~\ref{eq:pool} is applied only in the ablation. The clamp is applied
-before scaling. The parameters $\kappa$ and $\lambda$ were selected on dev over
-$\{2,5,10,20,50\}$ and $\{0.25,0.5,1,2,4\}$, respectively; the per-cell values are
-in Table~\ref{tab:provenance}. The inherited legacy cell ($m=0.80$, $c=0.20$) is one
-cell in the same sweep, not a special default.
+before scaling. The final score for candidate $c$ is
+\begin{equation}
+s'_{c}=s_{c}+\ell_{c}\quad\text{or}\quad s'_{c}=s_{c}+\ell'_{c},
+\label{eq:rank}
+\end{equation}
+where $s_{c}$ is the retriever score (FAISS cosine, BM25 or hybrid reciprocal-rank
+fusion); candidates are sorted by $s'_{c}$ descending. Tuning used dev only; the evaluation panels were not read by the
+selection script. For each panel, source, scope and lift family, the search budget
+is at most 25 cells. The absolute Laplace cells cross $m\in\{0.2,0.4,0.6,0.8,1.0\}$ with
+$c\in\{0.05,0.10,0.15,0.20,0.30\}$; the pool-scaled Laplace cells cross the same
+$m$ values with $\lambda\in\{0.25,0.5,1,2,4\}$ at $c=0.20$; the empirical-Bayes
+pool cells cross $\kappa\in\{2,5,10,20,50\}$ with the same $\lambda$ values. The
+empirical-Bayes absolute cells use the five $\kappa$ values with $m=0.80$ and
+$c=0.20$ fixed. The four families therefore use 25, 25, 25 and five cells,
+respectively. Selection maximizes the mean dev top-1
+reply-similarity proxy, with the mean top-5 proxy as tie-break. The per-cell values
+are in Supplementary Table~S4. The inherited legacy cell ($m=0.80$, $c=0.20$)
+is one cell in the same sweep, not a special default.
 
 \subsection{Reply-similarity baseline}
 The no-judge baseline replaces the judge score $s_i$ with the similarity of the two
@@ -70,15 +99,20 @@ identical and 0 otherwise; the BGE variant is the cosine of the two reply embedd
 under BAAI/bge-base-en-v1.5, clipped to $[0,1]$. The baseline uses exactly the same
 allowed (query, candidate) pairs, scopes and lift parameters as the conditioned
 finalist; only the evidence source changes. It therefore answers whether an LLM
-judge adds anything beyond matching the recorded reply to the candidate reply.
+judge adds anything beyond matching the recorded reply to the candidate reply. The
+reported reply-similarity column is the BGE variant; the exact-match variant is
+defined but not used in the revision panels. We do not use either variant for
+selection.
 
 \subsection{Scopes}
 The candidate lift is routed by the recorded resolving team and the reply-derived
 intent class. Global counts all training queries; Team restricts to the ticket's
 team; Class to its intent class; Team$\cap$Class to the intersection, the finest
 conventional scope; Backoff uses the finest scope with at least $k_{\min}=3$
-observations, falling back from intersection to team to class to Global. The
-finalist is Team$\cap$Class. The labels are held fixed across panels so that the
+observations, falling back from intersection to team to class to Global. The scope
+filters the historical voting queries; the candidate is not filtered by its own
+team or class. The finalist is Team$\cap$Class. The labels are held fixed across
+panels so that the
 manipulated factor is the data boundary. They are recorded outcomes, not
 predictions from the incoming ticket; results are therefore conditional on them,
 and Section~\ref{sec:discussion} states this limitation.
@@ -92,13 +126,28 @@ ticket $t$,
            - \cos(\text{baseline reply}_t,\text{ref}_t),
 \label{eq:delta}
 \end{equation}
-where $\text{ref}_t$ is the recorded reference reply. ROUGE-L \cite{b27} is
+where $\text{ref}_t$ is the recorded reference reply. For the retrieval-level
+robustness checks, the top-1 proxy is
+\begin{equation}
+\mathrm{proxy}_{1}(t)=\cos\!\left(\mathrm{reply}(c_{1}),\mathrm{reply}(t)\right),
+\label{eq:proxy}
+\end{equation}
+where $c_{1}$ is the first candidate in the ranking being scored. The reported
+change is the paired difference between the feedback and no-feedback values on the
+same ticket; a top-1 change means that $c_{1}$ differs between the two rankings.
+The proxy replies are embedded with \texttt{multi-qa-MiniLM-L6-cos-v1} for the
+MiniLM variant and \texttt{BAAI/bge-base-en-v1.5} for the independent BGE variant.
+Both encoders use their default 512-token maximum sequence length, so longer
+replies are truncated. The harmful cell has short references (377 characters on
+average); the long-reference cells are more exposed to truncation, and we do not
+use reply length as a causal explanation. The generated-answer cosine uses
+\texttt{multi-qa-MiniLM-L6-cos-v1}, a different
+checkpoint from the \texttt{all-MiniLM-L6-v2} retriever. ROUGE-L \cite{b27} is
 reported as a secondary lexical metric. The expert assessment of
 Section~\ref{sec:expert} is the independent check of procedural correctness. The
 automatic evaluation includes every ticket in the panel; unchanged answers
 contribute a difference of zero. The expert study samples changed pairs only, so
-Section~\ref{sec:expert} reports its conditional effect and the implied population
-effect.
+Section~\ref{sec:expert} reports its conditional effect.
 
 The automatic metric compares a generated reply with one recorded reply. It
 rewards similarity, not resolution success, and a ticket may admit several valid

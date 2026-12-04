@@ -30,7 +30,7 @@ The script:
 - matches the common items and reports coverage (`n_common`, `n_rater_1`,
   `n_rater_2`);
 - computes percent agreement, Cohen's κ with a bootstrap interval, weighted κ for
-  correctness, and PABAK/AC1;
+  correctness, and AC1 and binary PABAK;
 - computes the combined per-item estimate as the average of the two raters'
   differences on the common items, with a ticket-level bootstrap interval.
 
@@ -44,7 +44,7 @@ The script:
    agreement beside κ because the prevalence of "both incorrect" and "equal"
    inflates agreement.
 3. **Correctness agreement.** Weighted κ for the ordinal correctness pair
-   (correct / partial / incorrect / cannot judge), plus PABAK/AC1 as a
+   (correct / partial / incorrect / cannot judge), plus AC1 and binary PABAK as a
    prevalence-robust sensitivity.
 4. **Combined effect.** `combined_effect.csv`: per arm, E1 delta, E2 delta,
    combined delta and 95 % CI on the common items.
@@ -73,7 +73,7 @@ The script:
 ## 5. Manuscript updates
 
 - **Table 4:** add an agreement column or a second panel with `n_common`,
-  preference agreement, κ [CI], weighted κ, PABAK/AC1. Keep E1 and E2 separate;
+  preference agreement, κ [CI], weighted κ, AC1 and binary PABAK. Keep E1 and E2 separate;
   the combined estimate goes in a note or a lower panel.
 - **Abstract:** add one clause only if the pattern replicates; otherwise keep the
   current sentence and say the second expert is reported in the table.

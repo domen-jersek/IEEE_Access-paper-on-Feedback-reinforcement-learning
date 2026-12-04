@@ -110,7 +110,7 @@ evidence, so the panel contrast does not isolate overlap.
   and hybrid retrieval.
 - **Table 8 — expert evaluation.** Per arm: baseline/feedback strict correctness,
   interval, McNemar, discordant pairs; per-rater and combined effects; agreement
-  (percent, kappa, PABAK/AC1); lenient correctness; length-matched effect.
+  (percent, kappa, AC1 and binary PABAK); lenient correctness; length-matched effect.
 - **Table 9 — cost.** Requests, wall-clock and amortized time per regime.
 - **Table 10 — seed robustness.** Strict-panel retrieval proxy across five splits.
 - **Table 11 — provenance.** Finalist and ablation configuration parameters.
@@ -143,8 +143,8 @@ evidence, so the panel contrast does not isolate overlap.
 - One corpus, one organisation, one language.
 - The strict panel confounds overlap with evidence density and intervention rate;
   the 2×2 decomposition is descriptive, not a causal identification.
-- No external saturation replication; no public ticket corpus with comparable
-  procedure labels and resolutions was available.
+- No external saturation replication; we did not identify a public ticket corpus
+  with comparable procedure labels and resolutions.
 - Two experts completed, but agreement is low (preference kappa 0.105); combined
   estimate is descriptive.
 - 105 items, 35 per arm, changed pairs only; underpowered for small effects.

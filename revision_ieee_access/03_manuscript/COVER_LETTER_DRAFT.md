@@ -20,7 +20,9 @@ The revision is a restructure, not a new study. The reviewers identified that th
 submitted title claimed a causal effect of the judge, while the evidence supported
 a narrower result: an uncalibrated popularity lift helped under a
 resolution-informed judge and harmed under a ticket-only judge, and the calibrated
-lift produced no confirmed gain under either. They also identified that the
+lift produced no confirmed gain under either. Because the conditioned judge also
+receives the candidate title, we describe the protocol contrast as two information
+configurations rather than an isolation of reference access. They also identified that the
 "procedure-disjoint" split was not procedure-disjoint, that the repair changed
 several factors at once, that the legacy baseline was untuned, and that the
 automatic metric lacked an independent validity check.
@@ -51,17 +53,25 @@ independent BGE rescoring, paired common-ticket protocol contrasts with Holm
 correction and minimum detectable effects, and a blinded expert assessment of
 procedural correctness on 105 changed pairs. Two experts each completed the full
 sample. The study is reported as a validity check, not as confirmation: neither
-expert confirms a difference on new procedures; the familiar-procedure preference
-is rater-dependent and consistent with answer length; expert and cosine judgement
+expert confirms a difference on strict-panel tickets; the familiar-panel
+strict-correctness advantage is rater-dependent and consistent with answer length;
+expert and cosine judgement
 diverge; and inter-rater agreement is low (preference κ=0.105), so the combined
 estimate is descriptive rather than ground truth.
 
 The revised claims are narrower and, we believe, more useful. Blind harm is
-concentrated in tickets without a structural anchor and with dense evidence; the
-strict panel removes the harm but also most of the evidence and most of the
-interventions, so it is not a clean overlap control. No configuration produces a
-gain that replicates across regimes; calibration is a trade-off rather than a
-general repair; and similarity to one recorded reply is not procedural correctness.
+concentrated in tickets without a structural match and with dense evidence; the
+strict panel shows no average loss but also removes most of the evidence and most
+of the interventions, so it is not a clean overlap control. The subgroup spans
+eight teams, survives leave-one-team-out, and replicates under an independent BGE
+encoder. The strict conditioned gain is not selection-independent: 161/427 strict
+tickets were also development tickets in the selection panels, and excluding them
+leaves zero in the interval. Several calibrated
+configurations attenuate but none eliminates the familiar blind loss; Backoff
+increases it, and stronger attenuation generally reduces the conditioned gain;
+calibration is a
+trade-off rather than a general repair; and similarity to one recorded reply does
+not by itself establish procedural correctness.
 The practical recipe is presented as a set of hypotheses
 to test on other corpora, not as a general law. We state the limits of the single
 enterprise corpus, the simulated feedback, the reference-based metric and the

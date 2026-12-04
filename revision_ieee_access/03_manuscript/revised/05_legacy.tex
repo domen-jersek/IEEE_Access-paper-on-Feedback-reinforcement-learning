@@ -12,34 +12,29 @@ properties of each evaluation ticket: whether it has a structural procedure matc
 in the training partition (a shared 300-character reply opening under the prefix
 rule), and whether its top-5 candidate pool carries dense feedback evidence (at
 least 10 intersection-scope votes on average, close to the familiar-panel median
-of 11.9). Blind feedback is near neutral in the matched cells and in the
-low-evidence no-match cell. The harm is concentrated in the 53 tickets that have
+of 11.9). Blind feedback is near neutral in the matched/high-evidence cell and in
+the low-evidence no-match cell; the matched/low-evidence cell is slightly negative
+($-0.0217$) but an order of magnitude smaller than the harmful cell. The harm is
+concentrated in the 53 tickets that have
 no structural match and dense evidence: $-0.2918$ $[-0.3556,-0.2270]$. The same
 decomposition for conditioned feedback shows no such interaction; its four cells
 range from $-0.0038$ to $+0.0271$ and overlap with zero. Thresholds of 5, 15 and
-20 votes give the same ordering (Appendix~\ref{sec:appendix}).
+20 votes give the same ordering (Appendix~B).
 
 The pattern changes the interpretation of the random-split number. Blind harm is
-not a uniform property of the method. It appears when the signal has enough
-evidence to intervene and no structural anchor to keep the intervention on the
-right procedure. A ticket with a close historical match is protected; a ticket
-with dense evidence but no match is where the average loss comes from.
+not a uniform property of the method. It is concentrated where the signal has
+enough evidence to intervene and no structural match is present. A close historical
+match is associated with smaller cosine losses; a ticket with dense evidence but no
+match is where most of the average loss comes from. Structural match is a retrospective diagnostic because it uses
+the evaluation ticket's recorded reply; it is not a feature available for an
+incoming ticket. Evidence density is available at inference from the training
+feedback rows and the baseline pool. The decomposition is diagnostic, not a
+deployment rule. The combined-hash split is not procedure-disjoint
+(Section~\ref{sec:data}), so the strict panel is the control used below.
 
-A random split lets evaluation tickets share procedures or reply templates with
-training. A natural control is to remove evaluation tickets that share a procedure
-or reply template with training. The combined-hash split is one attempt at a
-procedure-disjoint control: it hashes reply prefix, title and subcategory into one
-key. Table~\ref{tab:overlap} shows that it is not procedure-disjoint under any
-component-wise definition. A ticket can share an identical full reply or a
-300-character reply opening with training and still pass the filter. In the
-canonical corpus, 12.8\,\% of the 390 evaluation tickets in such a split share an
-identical full reply, 53.3\,\% share a reply opening, and 22.6\,\% are in the same
-duplicate-union component as training. The random split is similar (14.8\,\%,
-58.3\,\%, 29.1\,\%).
-
-The strict panel removes the overlap, but it also removes most of the feedback
-evidence and most of the interventions. Section~\ref{sec:regime} separates the
-two. The legacy Laplace lift is not the finalist; it is isolated in
+The strict panel has no structural overlap by construction, but it also removes
+most of the feedback evidence and most of the interventions.
+Section~\ref{sec:regime} characterizes their association. The legacy Laplace lift is not the finalist; it is isolated in
 Section~\ref{sec:repair} as a contrast cell, not as the baseline of the data-regime
 comparison. The finalist still harms under blind feedback on the familiar and
 duplicate panels and becomes neutral on strict history. Calibration is therefore

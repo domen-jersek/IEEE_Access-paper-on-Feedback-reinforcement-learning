@@ -1,3 +1,4 @@
+% ---- 00_front.tex ----
 \documentclass{ieeeaccess}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -65,8 +66,10 @@ and innovation programme under grant agreement No~101120218 (HumAIne). Views and
 expressed are however those of the author(s) only and do not necessarily reflect those of the
 European Union or the granting authority. Neither the European Union nor the granting authority
 can be held responsible for them. The authors acknowledge the use of large language models for
-language editing and for the simulated feedback scoring described in the paper; all conceptual
-frameworks, analyses, and interpretations remain the sole responsibility of the authors.}
+language editing, manuscript structuring, implementation support for analysis scripts, and the
+simulated feedback scoring described in the paper; all experimental design, data, results,
+conceptual frameworks, analyses, and interpretations remain the sole responsibility of the
+authors.}
 
 \markboth
 {D. Jer\v{s}ek \headeretal: When Blind Feedback Harms}
@@ -75,42 +78,48 @@ frameworks, analyses, and interpretations remain the sole responsibility of the 
 \corresp{Corresponding author: Domen Jer\v{s}ek (e-mail: domenjersek@gmail.com).}
 
 \begin{abstract}
-Feedback from historical ticket--candidate pairs is widely used to rerank retrieval
-candidates in retrieval-augmented generation for IT support. We show that the blind,
-ticket-only version of this signal does not have a single effect: its harm depends
-on whether the evaluation ticket has a structural procedure match in the historical
-base and on how much feedback evidence reaches its candidate pool. Using 1,595
-enterprise tickets, we rebuild the evaluation so that retrieval, feedback and priors
-use only the training partition, and compare familiar, duplicate-removed and strict
-procedure-disjoint regimes. On the familiar panel, blind feedback harms generated
-replies on average ($-0.044$), but the harm is concentrated in tickets with no
-structural match and dense feedback evidence ($-0.292$); matched tickets are near
-neutral ($-0.004$). The strict panel removes the harm ($+0.001$), but it also
-reduces the mean intersection-scope evidence from 20.1 to 3.9 votes per top-5 pool,
-raises the zero-evidence share from 7\,\% to 54\,\%, and leaves 52\,\% of answers
-unchanged. The panel contrast therefore does not identify overlap alone. Conditioned
-feedback is positive in all panels but small and imprecise; a common-ticket contrast
-includes zero. A pool-scaled variant reduces blind harm but also reduces the
-conditioned gain, so calibration is a trade-off rather than a general repair. A
-blinded assessment by two experts shows low agreement (preference
-$\kappa=0.105$); neither confirms a difference on new procedures, and the
-familiar-procedure preference is rater-dependent and consistent with answer
-length. Random-split feedback results should report evidence density and
-intervention rate alongside overlap; similarity to one recorded reply is not
-procedural correctness.
+Historical feedback can be used to rerank retrieval candidates in
+retrieval-augmented generation (RAG) for IT support. We compare a reference-aware
+judge with a query-reference-blind (blind) judge that sees the query and the
+candidate's recorded reply but not the historical reference or candidate title.
+The blind version of this signal does not have one effect. We define harm as a
+decrease in cosine to the recorded reference reply, and we distinguish it from
+demonstrated procedural harm. The loss depends on whether the evaluation ticket has
+a structural match in the historical base and on how much feedback evidence reaches
+its candidate pool. Using 1,595 enterprise tickets, we restrict
+retrieval, feedback and priors to the training partition and compare familiar,
+duplicate-removed and strict structurally disjoint regimes. On the familiar panel,
+blind feedback lowers cosine by 0.044 on average, but the loss is concentrated in
+tickets with no structural match and dense feedback evidence ($-0.292$); matched
+tickets with dense evidence are near neutral ($-0.004$). The strict panel shows no
+average cosine loss ($+0.001$ $[-0.006,+0.008]$), but the interval also permits small
+negative effects; it also reduces mean intersection-scope votes per candidate from
+20.1 to 3.9 and leaves 52\,\% of answers unchanged, so the contrast does not identify
+overlap alone. Conditioned feedback is positive in all panels but small. On full
+strict history its estimate survives mean-based Holm correction, but 161 strict
+tickets were also development tickets in the selection panels; excluding them
+leaves an interval that includes zero, and the paired common-ticket contrast also
+includes zero. A pool-scaled variant attenuates the blind loss but also
+reduces the conditioned gain, so calibration is a trade-off rather than a general
+repair. A blinded assessment by two experts shows low agreement (preference
+$\kappa=0.105$); neither confirms a difference on strict-panel tickets, and the
+familiar-panel strict-correctness advantage is rater-dependent and consistent with
+answer length. Random-split feedback results should report evidence density and
+intervention rate alongside overlap; similarity to one recorded reply is not a
+direct measure of procedural correctness.
 \end{abstract}
 
 \begin{keywords}
 Feedback reranking, information retrieval, large language models,
-retrieval-augmented generation, evaluation validity, evidence density, ticket
-resolution.
+retrieval-augmented generation, evaluation validity, evidence density, enterprise
+ticket support.
 \end{keywords}
 
 \titlepgskip=-21pt
 
 \maketitle
 
-
+% ---- 01_intro.tex ----
 % ============================================================================
 \section{Introduction}
 \label{sec:introduction}
@@ -131,13 +140,14 @@ missing feedback with large language model (LLM) judges and treat the judge's
 information as an experimental variable.
 
 A random-split evaluation of this pipeline reveals a striking pattern. The same
-fine-scope reranking improves generated first replies when the judge sees the
-historical resolution, and harms them when the judge sees only the ticket. The
-natural reading is that blind feedback is unsafe. We show that this average is a
-mixture. On 1,595 enterprise tickets, the harm is concentrated in evaluation
-tickets that have no structural procedure match in the historical base and whose
-candidate pools carry dense feedback evidence. Tickets with a structural match
-are near neutral. The average is therefore not a property of blind feedback
+fine-scope reranking improves generated first replies when the conditioned judge
+sees the historical reference and candidate title, and harms them when the blind
+judge sees neither but still sees the candidate's recorded reply. The natural
+reading is that blind feedback is unsafe. We show that this average is a mixture.
+On 1,595 enterprise tickets, the harm is concentrated in evaluation tickets that
+have no structural match in the historical base and whose candidate pools carry
+dense feedback evidence. Tickets with a structural match and dense evidence are
+near neutral. The average is therefore not a property of blind feedback
 alone; it is a property of the tickets on which the signal acts.
 
 The paper asks two questions. First, does the effect survive when evaluation
@@ -154,55 +164,28 @@ training-only BM25 statistics, feedback rows with both endpoints in training, an
 priors estimated from exactly those rows. The strict panel is the primary control;
 the familiar panel reproduces the random-split setting.
 
-Under strict disjointness, blind feedback no longer harms: the familiar-panel
-effect of $-0.0444$ becomes $+0.0008$ (p=.86). But the strict panel is not only an
-overlap manipulation. It reduces the mean intersection-scope evidence of the
-top-5 pool from 20.1 to 3.9 votes, raises the share of zero-evidence candidates
-from 7.1\,\% to 54.0\,\%, and leaves 51.8\,\% of answers unchanged against
-12.3\,\% on the familiar panel. The panel contrast therefore cannot attribute the
-disappearance to overlap alone. Within the familiar panel, the decomposition is
-sharper: blind feedback is neutral on tickets with a structural match
-($-0.0037$ $[-0.0220,+0.0139]$, high evidence) and severely harmful on tickets
-without a match and with dense evidence ($-0.2918$ $[-0.3556,-0.2270]$). Blind
-harm needs both the absence of a structural anchor and enough feedback evidence
-to intervene.
-
-The conditioned effect is positive in every regime ($+0.0093$ to $+0.0149$), but
-the overall effect is small and imprecise. On the 117 tickets shared by the
-familiar and strict panels, the paired difference is $-0.0188$
-$[-0.0440,+0.0054]$, so we do not claim that the conditioned gain is stable across
-regimes. Among tickets whose answer actually changes, the strict conditioned
-effect is $+0.0207$; the overall $+0.0093$ is diluted by the 55.0\,\% unchanged
-answers. A reply-similarity baseline that uses no LLM judge matches the
-conditioned judge on the familiar panel ($+0.0143$ versus $+0.0105$) but not on
-the strict panel ($+0.0026$ versus $+0.0093$); the paired strict difference is
-$+0.0067$ $[+0.0004,+0.0133]$ in favor of the judge.
-
-The frozen finalist is the empirical-Bayes configuration ($\kappa=2$,
-Team$\cap$Class, absolute scaling) used in Table~\ref{tab:generated} and in the
-expert study. A generated grid shows that it is not a general harm-removal
-configuration. On familiar data, EB with pool scaling reduces the blind harm to
-$-0.0137$ and tuned Laplace to $-0.0229$, against $-0.0444$ for the finalist; on
-strict history the finalist keeps the largest conditioned effect ($+0.0093$
-versus $+0.0014$ and $-0.0014$). No configuration removes the blind harm and
-preserves the conditioned gain. The share of unchanged answers rises from
-12.3\,\% for the finalist to 24.6\,\% for EB+pool, so the reduction in harm is
-also a reduction in intervention size. Calibration is a dial, not a fix.
+Under strict disjointness the average blind effect is indistinguishable from zero
+($+0.0008$, $p=.86$), but the strict panel also reduces mean intersection-scope
+evidence from 20.1 to 3.9 votes per candidate and leaves most answers unchanged.
+The contrast therefore does not isolate overlap. Within the familiar panel, the
+harm is concentrated in tickets with no structural match and dense evidence;
+these 53 tickets are 13.3\,\% of the panel but account for 87.5\,\% of its net
+blind loss. Conditioned feedback is positive in all regimes but small. On strict
+history it survives mean-based correction, and the paired common-ticket contrast
+includes zero. A generated grid over six
+configurations shows that several calibrated configurations attenuate but none
+eliminates the familiar blind loss; Backoff increases it, and stronger
+attenuation generally reduces the conditioned gain. Calibration changes the
+operating point; it is not a general repair.
 
 A blinded expert assessment of 105 changed pairs completes the picture. Two
-support engineers each rated all 105 items. On new procedures neither expert
-confirms a difference between baseline and feedback: Alberto's strict-blind
-difference is $-0.030$ $[-0.121,+0.061]$ and Timothy's is $-0.088$
-$[-0.235,+0.059]$; for strict conditioned the values are $0.000$
-$[-0.088,+0.088]$ and $+0.114$ $[-0.057,+0.286]$. On familiar procedures Alberto
-prefers feedback by $+0.147$ $[0.000,+0.294]$ and Timothy by $+0.029$
-$[-0.200,+0.257]$; both feedback replies are 173 characters longer, the length
-correlations are $+0.63$ and $+0.30$, and the length-matched differences are near
-zero. The experts agree poorly: overall preference agreement is 31.4\,\% (Cohen
-$\kappa=0.105$), and strict-correct agreement is 63.8\,\% ($\kappa=0.185$). The
-study is a validity check, not a confirmatory trial: the arms contain only 2--13
-discordant pairs per expert, and low agreement means that expert judgement is
-itself a noisy criterion rather than a gold standard.
+support engineers each rated all 105 items. Neither confirms a difference on new
+procedures. On the familiar panel the strict-correctness advantage is
+rater-dependent, both feedback replies are longer, and the length-matched
+differences are near zero. The experts agree poorly (preference
+$\kappa=0.105$); the study is a validity check, not a confirmatory trial, because
+the arms contain only 2--15 discordant pairs per expert and expert judgement is
+itself a noisy criterion.
 
 The paper makes four contributions.
 
@@ -211,33 +194,27 @@ The paper makes four contributions.
 structural groups over identical full replies or identical title and subcategory,
 and a conservative prefix variant; assign whole groups to train, dev and eval; and
 restrict retrieval, BM25 statistics, feedback rows and scope priors to the same
-allowed history. A combined-hash split is shown not to be procedure-disjoint:
-12.8\,\% of its evaluation tickets share an identical full reply and 53.3\,\%
-share a 300-character reply opening with training. Five group-aware splits are
-generated for each rule.
+allowed history. A combined-hash split is shown not to be procedure-disjoint.
+Five group-aware splits are generated for each rule.
 \item \textbf{Blind harm is decomposed.} A two-by-two decomposition of the
 familiar panel crosses structural overlap with feedback evidence. The harm is
 concentrated in tickets without a structural match and with dense evidence; the
-matched and low-evidence cells are near neutral. The strict panel changes both
-factors at once, so we report the panel contrast and the within-panel
-decomposition side by side.
-\item \textbf{Calibration is a trade-off, not a repair.} A one-factor-at-a-time dev
-ablation varies the tuned Laplace baseline, empirical-Bayes centering,
-pool-relative scaling, scope and backoff under a matched selection budget. The
-inherited legacy cell ranks 23rd of 25 Laplace configurations on the strict panel.
-A generated grid over six configurations, both protocols and both panels shows
-that variants that reduce blind harm also reduce the conditioned effect. No
-configuration produces a gain that replicates across regimes. With one feedback
-configuration, the gain does not decrease across dense, BM25 and hybrid retrieval;
-the claim that stronger retrieval reduces the benefit is not supported once the
-lift configuration is held fixed.
+matched/high-evidence and no-match/low-evidence cells are near neutral, while the
+matched/low-evidence cell is less negative than the dominant subgroup. The strict
+panel changes both factors at once, so we report the panel contrast and the
+within-panel decomposition side by side.
+\item \textbf{Calibration is a trade-off, not a repair.} A one-factor dev ablation
+varies the tuned Laplace baseline, empirical-Bayes centering, pool-relative
+scaling, scope and backoff under a matched selection budget. A generated grid
+shows that variants that reduce blind harm also reduce the conditioned effect; the
+familiar loss is attenuated but not eliminated. The matched-retriever
+comparison does not establish a monotone relationship between retriever strength
+and feedback gain once the lift configuration is fixed.
 \item \textbf{An expert validity check separates procedure from similarity.} Two
-blinded experts do not confirm a difference on new procedures; on familiar
-procedures the apparent preference for feedback is rater-dependent and consistent
-with answer length, and expert and cosine judgements diverge. The experts agree
-poorly (preference $\kappa=0.105$), which is itself evidence that the automatic
-metric and human judgement capture different things and that neither is a clean
-criterion.
+blinded experts do not confirm a difference on strict-panel tickets; on familiar-panel
+items the strict-correctness advantage is rater-dependent and consistent with
+answer length. The experts agree poorly (preference $\kappa=0.105$), so the
+combined estimate is descriptive rather than a criterion.
 \end{enumerate}
 
 This article re-uses the retrieval and generation pipeline of our prior
@@ -252,7 +229,7 @@ method; Sections~\ref{sec:baseline}--\ref{sec:validation} the results; and
 Sections~\ref{sec:discussion} and~\ref{sec:conclusion} the discussion and
 conclusion.
 
-
+% ---- 02_related.tex ----
 % ============================================================================
 \section{Related Work}
 \label{sec:related}
@@ -283,32 +260,33 @@ often leaves implicit are the ones we make explicit: \emph{what the feedback sou
 knows}, and \emph{how its evidence is converted into a score}. Feedback in
 recommender systems, for instance, is known to carry popularity and base-rate bias
 \cite{b10}; we show an analogous pathology in judge-driven ticket feedback,
-identify its arithmetic cause, and reduce it without additional human labels. A second strand studies
+trace part of it to the lift arithmetic, and reduce it without additional human
+labels. A second strand studies
 implicit feedback and click models, where exposure and position bias must be
 corrected before interactions can be treated as relevance \cite{b34,b37}. Our
-setting removes exposure bias by judging every candidate in a pool, but it
-introduces a different pathology: the judge's evidence is sparse and zero-heavy,
-and the score construction amplifies that sparsity.
+setting reduces exposure bias within the retrieved pool by judging every candidate,
+but the original top-200 candidate selection still determines which historical
+pairs are judged. It also introduces a different pathology: the judge's evidence is
+sparse and zero-heavy, and the score construction amplifies that sparsity.
 
 \subsection{LLM-as-judge validity}
 Large language models are increasingly used as relevance and quality judges
 \cite{b11,b12,b35,b36}. Their known failure modes include position bias, verbosity
 bias, and self-preference \cite{b13,b14}. Our protocols differ from ordinary LLM
-judging in one decisive respect: the conditioned judge receives the historical
-resolution of the training query, which makes it a \emph{retrospective} judge: it
-scores a historical pair using known resolutions. It is deployable for historical
-pairs, because both tickets in the pair have known resolutions; the conditioned
-votes can be precomputed for the historical base. At inference on a new ticket,
-both protocols use those precomputed historical votes; the difference is that the
-conditioned judge also saw the historical query's resolution. The conditioned
-protocol is therefore a retrospective upper bound on what resolution-aware evidence
-can buy for historical pairs. What is unavailable is a resolution-aware vote about
-the new ticket itself. We therefore report both protocols side by side, state exactly
-what each judge and metric sees, and add an expert assessment of the generated
-answers (Section~\ref{sec:expert}). Judge agreement is usually reported in
-aggregate; per-ticket agreement between an independent judge and the automatic
-metric can be low, which we treat as a limitation of the measurement rather than as
-evidence against the aggregate signal.
+judging in what the judge sees. The conditioned judge receives the historical
+query's recorded reference and the candidate title, which makes it a
+\emph{retrospective} judge: it scores a historical pair using known replies. The
+blind judge receives neither. Because the conditioned judge also sees the
+candidate title, the protocol contrast compares two information configurations
+rather than isolating reference access alone. The signal is deployable for
+historical pairs because the votes are precomputed. What is unavailable is a
+resolution-aware vote about the new ticket itself, so the conditioned effect is
+not an estimate of deployment effectiveness on new tickets.
+We therefore report both protocols side by side and state exactly what each judge
+and metric sees. The
+generated answers are checked separately by two experts
+(Section~\ref{sec:expert}); we do not use an independent LLM judge in this article,
+and we make no claim about judge--human agreement.
 
 \subsection{Calibration, selective prediction, and abstention}
 Converting scores into calibrated quantities is a classical problem
@@ -316,14 +294,15 @@ Converting scores into calibrated quantities is a classical problem
 estimates built from few observations \cite{b18,b19,b38,b39}. Decision theory
 prescribes abstention when expected utility is negative \cite{b20}; selective
 prediction operationalizes this for classifiers \cite{b21}, and cost-sensitive
-learning makes the trade-off explicit \cite{b22}. Selective prediction is the natural
-frame for risk control, but we do not evaluate a feasible gate here. Bayesian
+learning makes the trade-off explicit \cite{b22}. We do not evaluate a gate or an
+abstention policy in this article, and we make no claim that calibration substitutes
+for control. Bayesian
 smoothing with a Beta or Dirichlet prior is standard in
 language modelling and information retrieval \cite{b18,b19}; our empirical-Bayes
 lift is a direct application of that idea to a per-candidate rate estimated from
 very few votes. We do not claim the smoother as a methodological contribution; the
 contribution is the demonstration that calibration is configuration-dependent and
-does not create a gain that replicates across regimes.
+does not remove the blind-harm trade-off.
 
 \subsection{Relationship to prior work}
 \label{sec:prior}
@@ -343,7 +322,7 @@ side by side. No text, tables or figures are reused; the overlap is limited to t
 cited background, and the connection is disclosed here as required for expanded
 conference versions.
 
-\Table[!btp](width=\textwidth){Relationship to the authors' prior conference
+\Table[!btp](width=\textwidth, topskip=8pt){Relationship to the authors' prior conference
 papers. This article shares the corpus and the base pipeline; the data-regime
 control, split audit, controlled repair, reply baseline, matched retrievers,
 statistical sensitivity analysis and expert evaluation are
@@ -359,13 +338,13 @@ Evaluation queries & --- & 250 leave-one-out & History-only 398/398/427; random 
 Judge & --- & gpt-4o-mini, conditioned only & gpt-5.6-luna, conditioned and blind; history only \\
 Feedback pairs & --- & 102,722 conditioned & 94,913 / 52,321 / 58,826 admissible \\
 Lift & --- & Laplace, $m=0.80$, cap $0.20$ & Tuned Laplace, EB, scaling, scope, backoff \\
-Procedure-disjoint & No & No & Versioned groups; duplicate and prefix panels; 5 seeds; combined-hash audit \\
+Structural disjointness & No & No & Versioned groups; duplicate and prefix panels; 5 seeds; combined-hash audit \\
 History-only evidence & No & No & Yes: index, BM25, feedback rows, priors \\
-Reply-similarity baseline & No & No & Exact and BGE reply similarity \\
+Reply-similarity baseline & No & No & Exact and BGE variants; BGE reported \\
 Matched retrievers & No & No & One configuration; dense, BM25, hybrid \\
 Human evaluation & No & No & 105 blinded items; two experts; low agreement \\
-Statistics & --- & Bootstrap CIs; no always-on significance & Pre-specified families, Holm, MDE, exact McNemar \\
-Main finding & Pipeline works & Conditioned feedback helps weak baselines; gates fail & Blind harm concentrated in no-match, evidence-dense tickets; panel contrast confounded by evidence density; calibration trade-off; expert and cosine diverge \\
+Statistics & --- & Bootstrap CIs; no always-on significance & Three Holm-corrected families (not preregistered); Wilcoxon and mean-based tests; MDE; exact McNemar \\
+Main finding & Pipeline works & Conditioned feedback $+0.004$ always-on; best in-sample pool gate $+0.017$; cosine gate fails ($r=0.24$) & Blind harm concentrated in no-match, evidence-dense tickets; panel contrast confounded by evidence density; calibration trade-off; expert and cosine diverge \\
 \bottomrule
 \end{tabularx}}
 
@@ -376,11 +355,18 @@ overlap between evaluation tickets and the historical base is rarely measured.
 A second confound is evidence density: a stricter data boundary can remove feedback
 rows and interventions, so a panel contrast may mix overlap with how often the
 signal acts. This makes ``feedback helps'' and ``feedback hurts'' results hard to
-reconcile.
-It is also rare to report where a control mechanism removes harm and where it
-merely removes no-ops. This paper separates the two axes experimentally and asks
-whether the gain survives a strict data boundary. A practical consequence,
-developed in Section~\ref{sec:repair}, is that calibration and control should be
+reconcile. Work on question-answering test--train overlap separates repeated
+questions and answers from genuinely novel examples \cite{b45}, and train--test
+leakage can change zero-shot retrieval comparisons \cite{b46}. Those studies
+establish overlap as an evaluation problem, but they do not vary the
+feedback-evidence boundary or measure generated replies. Our contribution is not
+the discovery of overlap; it is showing that the historical boundary changes
+structural overlap, evidence availability and the effect of reranking together.
+
+It is also rare to report whether a gain survives a strict data boundary. This
+paper measures both overlap and evidence density and reports a within-panel
+decomposition; the panel contrast itself is observational. A practical consequence,
+developed in Section~\ref{sec:repair}, is that calibration choices should be
 compared as tested configurations rather than assumed to be independent
 improvements.
 
@@ -396,16 +382,16 @@ diagnostic we develop---the share of candidates pinned at the lift cap and the
 share of exact-zero judge scores---is cheap to compute on any feedback source and
 can be used as a pre-deployment check even when no expert is available.
 
-
+% ---- 03_data.tex ----
 % ============================================================================
 \section{Data Regimes and Structural Disjointness}
 \label{sec:data}
 
 \subsection{Corpus and repetition}
-The corpus contains 1,595 anonymized enterprise IT tickets from one support
-organization, each with a title, a description, the recorded resolving team
-(37 teams), a reply-derived intent class (17 classes), and the historical first
-reply that serves as the reference resolution. The source export contained 1,597
+The corpus contains 1,595 anonymized English-language enterprise IT tickets from
+one support organization, each with a title, a description, the recorded resolving
+team (37 teams), a reply-derived intent class (17 classes), and the historical
+first reply that serves as the reference reply. The source export contained 1,597
 rows; two duplicate ticket references were removed. Every artifact in this paper
 uses the same 1,595 canonical identifiers, so counts are comparable across all
 analyses in this article.
@@ -431,17 +417,21 @@ These rules are structural proxies, not semantic proof that two tickets follow t
 same procedure. Two different procedures can share a template opening, and two
 tickets with different wording can require the same action. We therefore call the
 resulting panels \emph{structurally} disjoint and treat procedure identity as a
-proxy, to be validated by the expert assessment in Section~\ref{sec:expert}. The
-important property is that the proxy is defined without looking at any outcome and
-is applied atomically to whole groups.
+proxy. The expert assessment in Section~\ref{sec:expert} rates answer correctness;
+it does not determine whether two tickets share a procedure, so it cannot validate
+this structural proxy. The important property is that the proxy is defined without
+looking at the measured feedback effects; it uses recorded replies and is applied
+atomically to whole groups.
 
 \subsection{Group-aware splits}
 Whole groups are assigned to train, dev or eval, so no group crosses a partition
 boundary. The duplicate split has 878/319/398 tickets; the prefix split has
-856/312/427. The prefix split cannot hit 878/319/398 without cutting the
-299-ticket component, which we refused to do. Five seeds were generated for each
+856/312/427. The prefix split cannot hit 878/319/398 without splitting its
+299-ticket component; we did not split it. Five seeds were generated for each
 rule; the primary analyses use seed 42 and the other seeds are reported as
-robustness. No outcome enters the assignment.
+robustness. No outcome enters the assignment. ``Historical'' means membership in the
+simulated training partition, not chronological precedence; the corpus is not
+partitioned by time.
 
 The strict panel is the primary control because it removes both full-reply and
 300-character-prefix overlap with training. The duplicate panel is the intermediate
@@ -449,19 +439,23 @@ control: it removes full-reply and title+subcategory duplicates but still allows
 shared reply opening. The familiar panel is a random split of the same corpus. Table~\ref{tab:overlap} reports what each split actually guaranteed.
 
 \Table[!btp](width=\textwidth){Evaluation tickets whose training partition contains
-a ticket with the same structural signature. ``Duplicate union'' is the
-connected-component rule over identical full reply or identical title+subcategory.
-Counts are tickets; percentages are of the split size. The prefix panel is the
-strict control: no evaluation ticket shares a full reply, a 300-character reply
-opening, or a title+subcategory signature with training.\label{tab:overlap}}{
-\begin{tabular}{@{}lrrrr@{}}
+a ticket with the same structural signature. ``Reply opening (raw)'' is the
+submitted 300-character raw-cut signature; ``Reply opening (norm.)'' is the
+normalized-cut signature; the versioned prefix rule used in Table~\ref{tab:decomposition}
+is the union of the two. ``Duplicate union'' is the connected-component rule over
+identical full reply or identical title+subcategory. Normalization collapses
+whitespace and applies Unicode case-folding; no punctuation or URL removal is
+applied. Counts are tickets; percentages are of the split size. The prefix panel is the strict control: no
+evaluation ticket shares a full reply, a 300-character reply opening under either
+definition, or a title+subcategory signature with training.\label{tab:overlap}}{
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Split & Full reply & Reply opening & Title+subcat & Duplicate union \\
+Split & Full reply & Opening (raw) & Opening (norm.) & Title+subcat & Duplicate union \\
 \midrule
-Random split (398)   & 59 (14.8\,\%) & 232 (58.3\,\%) & 61 (15.3\,\%) & 116 (29.1\,\%) \\
-Combined-hash split (390) & 50 (12.8\,\%) & 208 (53.3\,\%) & 38 (9.7\,\%) & 88 (22.6\,\%) \\
-Duplicate panel (398)    & 0 & 193 (48.5\,\%) & 0 & 0 \\
-Prefix panel (427)       & 0 & 0 & 0 & 0 \\
+Random split (398)   & 59 (14.8\,\%) & 232 (58.3\,\%) & 251 (63.1\,\%) & 61 (15.3\,\%) & 116 (29.1\,\%) \\
+Combined-hash split (390) & 50 (12.8\,\%) & 208 (53.3\,\%) & 231 (59.2\,\%) & 38 (9.7\,\%) & 88 (22.6\,\%) \\
+Duplicate panel (398)    & 0 & 193 (48.5\,\%) & 203 (51.0\,\%) & 0 & 0 \\
+Prefix panel (427)       & 0 & 0 & 0 & 0 & 0 \\
 \bottomrule
 \end{tabular}}
 
@@ -469,17 +463,22 @@ A combined-hash split that hashes reply prefix, title and subcategory into a
 single key is not procedure-disjoint under any component-wise definition.
 Simultaneous equality is a much weaker condition than group disjointness: 12.8\,\%
 of the 390 evaluation tickets in such a split share an identical full reply,
-53.3\,\% share a reply opening, and 22.6\,\% are in the same duplicate-union
-component as training. The random split is similar (14.8\,\%, 58.3\,\%, 29.1\,\%).
-The sign reversal in the random-split baseline was therefore observed in a regime
-where the evaluation ticket often had a near-duplicate in the historical base. This article keeps those numbers as the familiar-panel result and
-asks what remains when the overlap is removed.
+53.3\,\% share a raw-cut reply opening, 59.2\,\% share a normalized-cut opening,
+and 22.6\,\% are in the same duplicate-union component as training. The random
+split is similar (14.8\,\%, 58.3\,\%, 63.1\,\%, 29.1\,\%). The sign reversal in the
+random-split baseline was therefore observed in a regime where the evaluation
+ticket often had a near-duplicate in the historical base. Table~\ref{tab:decomposition}
+uses the versioned prefix rule, which unions raw-cut and normalized-cut signatures;
+the 19 additional familiar matches relative to the raw-cut column are
+normalized-cut-only matches. This article keeps those numbers as the familiar-panel
+result and asks what remains when the overlap is removed.
 
 \subsection{Allowed history, candidates and evidence}
 For a query $q$ in partition $P$, the retriever may return only tickets in the
 training partition $H$, and $q \notin H$. The dense index is rebuilt from the
 frozen embeddings of $H$; BM25 document frequencies are estimated on $H$ only;
-hybrid fusion and cross-encoder re-ranking operate on the same restricted pool. A
+hybrid fusion operate on the same restricted pool; no cross-encoder is used in the
+reported runs (Section~\ref{sec:method}). A
 feedback row $(q',c',s)$ is admissible only if $q' \in H$ and $c' \in H$, with
 $q' \neq c'$. The scope base rates $\pi_s$ are estimated from exactly the
 admissible rows, so the prior and the counts it centres cannot draw on a different
@@ -493,23 +492,29 @@ data flow.
 \caption{Data regime and allowed history. The retriever, BM25 statistics, feedback
 rows and scope priors see only the training partition $H$; the evaluation ticket's
 reference reply stays outside the boundary. The recorded resolving team and the
-reply-derived intent class are used for routing; the reference text itself is not
-passed to retrieval or generation. The conditioned judge uses a historical query's
-resolution, not the evaluated ticket's reference.}
+reply-derived intent class are used for routing. Dense-index and BM25 retrieval
+scores, historical feedback rows, scope priors and routing labels feed reranking;
+the reference text itself is not passed to retrieval or generation. The conditioned
+judge uses a historical query's resolution and candidate title, not the evaluated
+ticket's reference.}
 \label{fig:regime}
 \end{figure*}
 
 \subsection{Protocols and judges}
-Feedback is produced twice, changing only what the judge sees. In the
-\emph{conditioned} protocol the judge receives the training query, that query's
-recorded resolution, and the candidate, and scores procedural equivalence on a
-0--1 scale. Both the query and the candidate are historical tickets with known
-resolutions, so the conditioned votes can be precomputed and used for a new query;
-the judge never sees the new ticket's resolution. In the \emph{blind} protocol the
-judge receives only the training query and the candidate. Both protocols score
-historical pairs; the manipulation is whether the judge also sees the historical
-resolution. A new ticket's lift uses the precomputed historical votes in either
-case. There is no resolution-aware vote about the new ticket itself.
+Feedback is produced twice, changing only what the judge sees. In both protocols
+the judge receives the training query's title and description and the candidate's
+recorded first reply. In the \emph{conditioned} protocol the judge additionally
+receives the candidate title and the training query's recorded reference reply,
+and scores procedural equivalence on a 0--1 scale. Both the query and the candidate
+are historical tickets with known replies, so the conditioned votes can be
+precomputed and used for a new query; the judge never sees the new ticket's
+reference. In the \emph{blind} protocol the judge receives neither the candidate
+title nor the training query's reference reply. Both protocols score historical
+pairs. The conditioned judge therefore receives two additional inputs, the
+candidate title and the historical reference, so the protocol contrast compares
+two information configurations rather than isolating reference access alone. A new
+ticket's lift uses the precomputed historical votes in either case. There is no
+reference-aware vote about the new ticket itself.
 
 Each protocol scores the 878 original training queries $\times$ 200 candidates
 $=$ 175,600 pairs at temperature 0 with a pinned model and run date. Each training query is
@@ -518,7 +523,7 @@ retain enough documented evidence. The judge is the \texttt{gpt-5.6-luna} model 
 temperature 0, with protocol-specific templates (version \texttt{v1}) whose
 template hashes are \texttt{1058c626093e0866} (conditioned) and
 \texttt{5e0b8fb01848aba8} (blind). The conditioned template contains the reference
-resolution; the blind template does not. The judging cache dates are 12--13
+reply; the blind template does not. The judge cache was built on 12--13
 September 2026. The same model is used for both protocols, so the manipulation is
 what the judge sees, not which model judges.
 
@@ -528,15 +533,17 @@ rows, the conditioned judge assigns 62.9\,\% negative, 12.1\,\% positive and
 The full judged set contains 58.7\,\% and 48.3\,\% exact zeros. This asymmetry is a
 property of the evidence, not of the lift formula, and it drives the saturation
 analysis in Section~\ref{sec:repair}. Evidence also becomes thinner as the data
-boundary tightens: the mean number of intersection-scope votes on the top-5 pool is
-20.1 on the familiar panel, 10.0 on duplicate and 3.9 on strict, and the share of
+boundary tightens: the mean intersection-scope votes per candidate across the
+baseline top-5 pool (before feedback reranking) is 20.1 on the familiar panel,
+10.0 on duplicate and 3.9 on strict, and the share of
 top-5 candidates with no intersection evidence is 7.1\,\%, 16.1\,\% and 54.0\,\%.
 This follows from filtering one feedback database against different allowed
 histories, not from a change in the lift. The database was built on the 878
 familiar-training queries; after group-aware re-splitting, 491 duplicate-training
 and 460 strict-training tickets remain among the judged queries. The rest
-contribute only as candidates. This is part of the evidence-density change and is
-stated as a limitation.
+contribute only as candidates. The original 200-candidate lists were inherited
+rather than recomputed for each partition; only the admissibility filter changes.
+This is part of the evidence-density change and is stated as a limitation.
 
 \subsection{Generation regime and provenance}
 All primary runs share one generation regime: the \texttt{gpt-5.6-luna} model at
@@ -554,18 +561,24 @@ The estimand is the mean paired difference in cosine between the feedback and
 baseline replies on the same tickets. We report a ticket-level paired bootstrap
 interval for the mean and for the median, because the outcome is zero-inflated:
 under conditioned feedback, 55.0\,\% of strict-panel and 22.6\,\% of familiar-panel
-tickets have an unchanged answer. The median is exactly zero in most cells, so a
-rank test has little power even when the mean interval excludes zero; we report the
-Wilcoxon test as a secondary statistic and state which statistic each claim uses.
-The mean is the primary estimand; median intervals are reported in
-Section~\ref{sec:validation}.
+tickets have an unchanged answer. The outcome has a point mass at zero and, in
+several cells, gains and losses offset; a rank test therefore has little power
+even when the mean interval excludes zero. The mean is
+the primary estimand; the primary test is a two-sided sign-flip randomization test
+on the per-ticket mean, and the Wilcoxon test is secondary. Exact sign-flip
+inference assumes symmetry under the null, so we cross-check it with a paired
+t-test and a team-cluster bootstrap that resamples resolving teams. Median
+intervals are reported in Section~\ref{sec:validation}.
 All intervals resample tickets as clusters. Because the data panels share tickets,
 across-panel contrasts use a paired bootstrap on the common tickets rather than an
-independent two-sample bootstrap. Paired tests are two-sided.
+independent two-sample bootstrap. The three paired common-ticket across-panel
+contrasts are exploratory and are not part of the Holm families. Paired tests are
+two-sided.
 
 We fix three families before adjustment: conditioned and blind across
 panels; reply similarity; and the direct conditioned-minus-blind contrast. Holm
-correction is applied within each family. Exploratory analyses (scope grid, formula
+correction is applied within each family to both the mean-based and the Wilcoxon
+tests. Exploratory analyses (scope grid, formula
 ordering, negative results) are labelled as such and are not used for confirmation. The minimum detectable effect (MDE) at 80\,\% power is
 reported for each primary cell; it is a sensitivity floor, not an equivalence
 boundary. The eval split had already been used in the exploratory phase, so the
@@ -575,7 +588,13 @@ the frozen artifact hashes are dated and archived.
 
 \subsection{Data availability and ethics}
 The enterprise tickets are confidential and anonymized and cannot be released.
-Organizational approval was obtained for research use. The code, judge prompts,
+Organizational approval was obtained for research use, including processing the
+anonymized ticket text through the hosted model API and the expert assessment. The
+assessment used internal employees, voluntary participation, anonymized tickets and
+aggregate reporting only; no identifiable personal data were collected. No separate
+ethics-board approval was obtained; the study was conducted under the
+organizational research approval, and the approval letter can be provided on
+request. The code, judge prompts,
 frozen scores, run manifests, aggregate tables and figure generators are released in
 the project repository at
 \url{https://github.com/domen-jersek/IEEE_Access-paper-on-Feedback-reinforcement-learning};
@@ -586,20 +605,35 @@ under CC BY 4.0. The expert study used anonymized tickets, stored ratings withou
 ticket text in any external service, and reports only aggregates. The Appendix
 states exactly what a third party can rerun.
 
-
+% ---- 04_method.tex ----
 % ============================================================================
 \section{Method}
 \label{sec:method}
 
+\noindent\textbf{Pipeline.} (i) Build structural groups and group-aware splits.
+(ii) Restrict the feedback database to pairs whose query and candidate are both in
+the training partition, aggregate votes by candidate and scope, and compute scope
+priors. (iii) Embed the query, retrieve $K=100$ candidates from the allowed history,
+route the candidate lift, sort by Eq.~\ref{eq:rank}, and pass the top five to the
+generator. (iv) Generate baseline and feedback replies and score both against the
+recorded reference reply.
+
 \subsection{Retrieval}
 For each query the retriever returns a pool of $K=100$ tickets from the allowed
-history $H$, and the generator receives the top $k=5$. The generator is served through the OpenRouter API; the retriever and encoder use
+history $H$, and the generator receives the top $k=5$. The embedded query and
+candidate text is the ticket title concatenated with its anonymized description.
+The generator sees the query title and description and, for each of the five
+candidates, its title and recorded first reply; team and intent labels are not
+shown to the generator. The generator is served through the OpenRouter API; the retriever and encoder use
 the Hugging Face Transformers library \cite{b29}. The primary retriever is the
-frozen dense MiniLM bi-encoder \cite{b2,b28,b44} over a FAISS index \cite{b3}; BM25
-\cite{b4} and hybrid reciprocal-rank fusion \cite{b5} are used in the matched
-comparison of Section~\ref{sec:repair}. All retrievers return pools of the same
-size. We do not compare retriever strength under different lift configurations,
-because absolute lift units are not comparable across score geometries.
+frozen dense MiniLM bi-encoder \texttt{all-MiniLM-L6-v2} \cite{b2,b28,b44} over a
+FAISS index \cite{b3}; BM25 \cite{b4} and hybrid reciprocal-rank fusion \cite{b5}
+are used in the matched comparison of Section~\ref{sec:repair}. All retrievers
+return pools of the same size. We do not compare retriever strength under different
+lift configurations, because absolute lift units are not comparable across score
+geometries. No cross-encoder is used in any reported run; the implementation
+includes \texttt{cross-encoder/ms-marco-MiniLM-L-6-v2} for a separate retrieval
+ladder, but those runs are not part of this article.
 
 \subsection{Lift}
 Let $s_i\in[0,1]$ be the judge score for candidate $c$ from training query $i$.
@@ -647,10 +681,24 @@ Pool-relative scaling expresses the bounded lift in retrieval-score units:
 where $\sigma_{\mathrm{pool}}$ is the standard deviation of the retrieval scores in
 the pool and $\lambda=1$ in the pool-scaled cells. The finalist uses absolute
 scaling, so Eq.~\ref{eq:pool} is applied only in the ablation. The clamp is applied
-before scaling. The parameters $\kappa$ and $\lambda$ were selected on dev over
-$\{2,5,10,20,50\}$ and $\{0.25,0.5,1,2,4\}$, respectively; the per-cell values are
-in Table~\ref{tab:provenance}. The inherited legacy cell ($m=0.80$, $c=0.20$) is one
-cell in the same sweep, not a special default.
+before scaling. The final score for candidate $c$ is
+\begin{equation}
+s'_{c}=s_{c}+\ell_{c}\quad\text{or}\quad s'_{c}=s_{c}+\ell'_{c},
+\label{eq:rank}
+\end{equation}
+where $s_{c}$ is the retriever score (FAISS cosine, BM25 or hybrid reciprocal-rank
+fusion); candidates are sorted by $s'_{c}$ descending. Tuning used dev only; the evaluation panels were not read by the
+selection script. For each panel, source, scope and lift family, the search budget
+is at most 25 cells. The absolute Laplace cells cross $m\in\{0.2,0.4,0.6,0.8,1.0\}$ with
+$c\in\{0.05,0.10,0.15,0.20,0.30\}$; the pool-scaled Laplace cells cross the same
+$m$ values with $\lambda\in\{0.25,0.5,1,2,4\}$ at $c=0.20$; the empirical-Bayes
+pool cells cross $\kappa\in\{2,5,10,20,50\}$ with the same $\lambda$ values. The
+empirical-Bayes absolute cells use the five $\kappa$ values with $m=0.80$ and
+$c=0.20$ fixed. The four families therefore use 25, 25, 25 and five cells,
+respectively. Selection maximizes the mean dev top-1
+reply-similarity proxy, with the mean top-5 proxy as tie-break. The per-cell values
+are in Supplementary Table~S4. The inherited legacy cell ($m=0.80$, $c=0.20$)
+is one cell in the same sweep, not a special default.
 
 \subsection{Reply-similarity baseline}
 The no-judge baseline replaces the judge score $s_i$ with the similarity of the two
@@ -659,15 +707,20 @@ identical and 0 otherwise; the BGE variant is the cosine of the two reply embedd
 under BAAI/bge-base-en-v1.5, clipped to $[0,1]$. The baseline uses exactly the same
 allowed (query, candidate) pairs, scopes and lift parameters as the conditioned
 finalist; only the evidence source changes. It therefore answers whether an LLM
-judge adds anything beyond matching the recorded reply to the candidate reply.
+judge adds anything beyond matching the recorded reply to the candidate reply. The
+reported reply-similarity column is the BGE variant; the exact-match variant is
+defined but not used in the revision panels. We do not use either variant for
+selection.
 
 \subsection{Scopes}
 The candidate lift is routed by the recorded resolving team and the reply-derived
 intent class. Global counts all training queries; Team restricts to the ticket's
 team; Class to its intent class; Team$\cap$Class to the intersection, the finest
 conventional scope; Backoff uses the finest scope with at least $k_{\min}=3$
-observations, falling back from intersection to team to class to Global. The
-finalist is Team$\cap$Class. The labels are held fixed across panels so that the
+observations, falling back from intersection to team to class to Global. The scope
+filters the historical voting queries; the candidate is not filtered by its own
+team or class. The finalist is Team$\cap$Class. The labels are held fixed across
+panels so that the
 manipulated factor is the data boundary. They are recorded outcomes, not
 predictions from the incoming ticket; results are therefore conditional on them,
 and Section~\ref{sec:discussion} states this limitation.
@@ -681,13 +734,28 @@ ticket $t$,
            - \cos(\text{baseline reply}_t,\text{ref}_t),
 \label{eq:delta}
 \end{equation}
-where $\text{ref}_t$ is the recorded reference reply. ROUGE-L \cite{b27} is
+where $\text{ref}_t$ is the recorded reference reply. For the retrieval-level
+robustness checks, the top-1 proxy is
+\begin{equation}
+\mathrm{proxy}_{1}(t)=\cos\!\left(\mathrm{reply}(c_{1}),\mathrm{reply}(t)\right),
+\label{eq:proxy}
+\end{equation}
+where $c_{1}$ is the first candidate in the ranking being scored. The reported
+change is the paired difference between the feedback and no-feedback values on the
+same ticket; a top-1 change means that $c_{1}$ differs between the two rankings.
+The proxy replies are embedded with \texttt{multi-qa-MiniLM-L6-cos-v1} for the
+MiniLM variant and \texttt{BAAI/bge-base-en-v1.5} for the independent BGE variant.
+Both encoders use their default 512-token maximum sequence length, so longer
+replies are truncated. The harmful cell has short references (377 characters on
+average); the long-reference cells are more exposed to truncation, and we do not
+use reply length as a causal explanation. The generated-answer cosine uses
+\texttt{multi-qa-MiniLM-L6-cos-v1}, a different
+checkpoint from the \texttt{all-MiniLM-L6-v2} retriever. ROUGE-L \cite{b27} is
 reported as a secondary lexical metric. The expert assessment of
 Section~\ref{sec:expert} is the independent check of procedural correctness. The
 automatic evaluation includes every ticket in the panel; unchanged answers
 contribute a difference of zero. The expert study samples changed pairs only, so
-Section~\ref{sec:expert} reports its conditional effect and the implied population
-effect.
+Section~\ref{sec:expert} reports its conditional effect.
 
 The automatic metric compares a generated reply with one recorded reply. It
 rewards similarity, not resolution success, and a ticket may admit several valid
@@ -697,7 +765,7 @@ computed for the revision panels. The independent check in this article is the
 expert assessment. This is a limitation of the measurement, not a claim that
 cosine is a complete criterion.
 
-
+% ---- 05_legacy.tex ----
 % ============================================================================
 \section{The Random-Split Baseline and Its Heterogeneity}
 \label{sec:baseline}
@@ -712,65 +780,61 @@ properties of each evaluation ticket: whether it has a structural procedure matc
 in the training partition (a shared 300-character reply opening under the prefix
 rule), and whether its top-5 candidate pool carries dense feedback evidence (at
 least 10 intersection-scope votes on average, close to the familiar-panel median
-of 11.9). Blind feedback is near neutral in the matched cells and in the
-low-evidence no-match cell. The harm is concentrated in the 53 tickets that have
+of 11.9). Blind feedback is near neutral in the matched/high-evidence cell and in
+the low-evidence no-match cell; the matched/low-evidence cell is slightly negative
+($-0.0217$) but an order of magnitude smaller than the harmful cell. The harm is
+concentrated in the 53 tickets that have
 no structural match and dense evidence: $-0.2918$ $[-0.3556,-0.2270]$. The same
 decomposition for conditioned feedback shows no such interaction; its four cells
 range from $-0.0038$ to $+0.0271$ and overlap with zero. Thresholds of 5, 15 and
-20 votes give the same ordering (Appendix~\ref{sec:appendix}).
+20 votes give the same ordering (Appendix~B).
 
 The pattern changes the interpretation of the random-split number. Blind harm is
-not a uniform property of the method. It appears when the signal has enough
-evidence to intervene and no structural anchor to keep the intervention on the
-right procedure. A ticket with a close historical match is protected; a ticket
-with dense evidence but no match is where the average loss comes from.
+not a uniform property of the method. It is concentrated where the signal has
+enough evidence to intervene and no structural match is present. A close historical
+match is associated with smaller cosine losses; a ticket with dense evidence but no
+match is where most of the average loss comes from. Structural match is a retrospective diagnostic because it uses
+the evaluation ticket's recorded reply; it is not a feature available for an
+incoming ticket. Evidence density is available at inference from the training
+feedback rows and the baseline pool. The decomposition is diagnostic, not a
+deployment rule. The combined-hash split is not procedure-disjoint
+(Section~\ref{sec:data}), so the strict panel is the control used below.
 
-A random split lets evaluation tickets share procedures or reply templates with
-training. A natural control is to remove evaluation tickets that share a procedure
-or reply template with training. The combined-hash split is one attempt at a
-procedure-disjoint control: it hashes reply prefix, title and subcategory into one
-key. Table~\ref{tab:overlap} shows that it is not procedure-disjoint under any
-component-wise definition. A ticket can share an identical full reply or a
-300-character reply opening with training and still pass the filter. In the
-canonical corpus, 12.8\,\% of the 390 evaluation tickets in such a split share an
-identical full reply, 53.3\,\% share a reply opening, and 22.6\,\% are in the same
-duplicate-union component as training. The random split is similar (14.8\,\%,
-58.3\,\%, 29.1\,\%).
-
-The strict panel removes the overlap, but it also removes most of the feedback
-evidence and most of the interventions. Section~\ref{sec:regime} separates the
-two. The legacy Laplace lift is not the finalist; it is isolated in
+The strict panel has no structural overlap by construction, but it also removes
+most of the feedback evidence and most of the interventions.
+Section~\ref{sec:regime} characterizes their association. The legacy Laplace lift is not the finalist; it is isolated in
 Section~\ref{sec:repair} as a contrast cell, not as the baseline of the data-regime
 comparison. The finalist still harms under blind feedback on the familiar and
 duplicate panels and becomes neutral on strict history. Calibration is therefore
 configuration-dependent, and the finalist is not a general harm-removal
 configuration.
 
-
+% ---- 06_regime.tex ----
 % ============================================================================
 \section{The Data Boundary and the Evidence Confound}
 \label{sec:regime}
 
 Table~\ref{tab:generated} and Figure~\ref{fig:generated} report generated-answer
 effects under the three data regimes with the frozen configuration (empirical Bayes,
-$\kappa=2$, Team$\cap$Class, absolute scaling). Blind feedback costs $-0.0444$
-$[-0.0606,-0.0285]$ on the familiar panel and becomes indistinguishable from zero
+$\kappa=2$, Team$\cap$Class, absolute scaling). Blind feedback changes cosine by
+$-0.0444$ $[-0.0606,-0.0285]$ on the familiar panel and becomes indistinguishable from zero
 under strict disjointness ($+0.0008$ $[-0.0063,+0.0084]$, $p=.86$). The direct
 protocol contrast falls from $+0.0549$ $[+0.0389,+0.0710]$ to $+0.0085$
 $[+0.0016,+0.0158]$. The conditioned effect is positive in every regime
 ($+0.0093$ to $+0.0149$); on the strict panel its cosine interval excludes zero
-while the rank test is marginal ($p=.066$), ROUGE-L is not significant, and the
-estimate lies below the study's 80\,\% MDE (0.0103). We therefore describe it as a
-small, metric-dependent effect, not as a confirmed gain.
+and the mean-based Holm test is significant ($p=.0285$), while the rank test is
+marginal ($p=.066$), ROUGE-L is not significant, and the estimate lies below the
+study's 80\,\% MDE (0.0103). We therefore describe it as a small, metric-dependent
+effect, not as a robust gain.
 
 \Table[!btp](width=\textwidth){Generated-answer cosine difference against the
 no-feedback baseline (paired, per ticket) under three data regimes and three
 evidence sources. Brackets are 95\,\% ticket-level paired bootstrap intervals. The
 finalist is empirical Bayes with $\kappa=2$, Team$\cap$Class scope and absolute
-scaling. The direct contrast is shown in Figure~\ref{fig:generated}b. Wilcoxon $p$
-for conditioned/blind: familiar .029/.00015, duplicate .002/.655, strict
-.066/.856. Holm-adjusted $p$ within the primary family: familiar .117/.001,
-duplicate .011/1.000, strict .197/1.000.\label{tab:generated}}{
+scaling. The direct contrast is shown in Figure~\ref{fig:generated}b. The
+reply-similarity column is the BGE variant (Section~\ref{sec:method}). Full
+Wilcoxon, mean-based and cluster-robust statistics are in Supplementary
+Table~S1.\label{tab:generated}}{
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Regime & $n$ & Conditioned & Blind & Reply similarity \\
@@ -785,21 +849,25 @@ Strict    & 427 & $+0.0093$ $[+0.0026, +0.0169]$ & $+0.0008$ $[-0.0063, +0.0084]
 structural overlap and feedback evidence. ``Match'' means that the evaluation
 ticket shares a 300-character reply opening with a training ticket under the
 prefix rule. ``High evidence'' means at least 10 intersection-scope votes on
-average across the top-5 candidates; the familiar-panel median is 11.9. Entries
-are mean change in cosine with 95\,\% ticket-level bootstrap intervals. The same
-decomposition for conditioned feedback has no comparable interaction: its four
-cells range from $-0.0038$ to $+0.0271$.
-Thresholds of 5, 15 and 20 votes give the same ordering
-(Appendix~\ref{sec:appendix}).\label{tab:decomposition}}{
+average across the \emph{baseline} (pre-reranking) top-5 candidates; the
+familiar-panel median is 11.9. Entries are mean change in cosine with 95\,\%
+ticket-level bootstrap intervals. BGE rows repeat the decomposition under the
+independent encoder. Structural match is a retrospective diagnostic because it
+uses the evaluation ticket's recorded reply. The conditioned interaction is
+$-0.022$ $[-0.074,+0.026]$ under MiniLM and $-0.014$ $[-0.038,+0.009]$ under BGE,
+so there is no comparable conditioned interaction. Thresholds of 5, 15 and 20
+votes give the same ordering (Appendix~B).\label{tab:decomposition}}{
 \scriptsize
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{Low evidence} & \multicolumn{2}{c}{High evidence} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
- & Change [95\,\% CI] & $n$ & Change [95\,\% CI] & $n$ \\
+ & & \multicolumn{2}{c}{Low evidence} & \multicolumn{2}{c}{High evidence} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & Encoder & Change [95\,\% CI] & $n$ & Change [95\,\% CI] & $n$ \\
 \midrule
-Structural match    & $-0.0217$ $[-0.0409,-0.0019]$ & 94  & $-0.0037$ $[-0.0220,+0.0139]$ & 157 \\
-No structural match & $+0.0043$ $[-0.0133,+0.0216]$ & 94  & $-0.2918$ $[-0.3556,-0.2270]$ & 53 \\
+Structural match    & MiniLM & $-0.0217$ $[-0.0409,-0.0019]$ & 94  & $-0.0037$ $[-0.0220,+0.0139]$ & 157 \\
+                    & BGE    & $-0.0069$ $[-0.0172,+0.0035]$ &     & $-0.0034$ $[-0.0124,+0.0063]$ &     \\
+No structural match                & MiniLM & $+0.0043$ $[-0.0133,+0.0216]$ & 94  & $-0.2918$ $[-0.3556,-0.2270]$ & 53 \\
+                    & BGE    & $-0.0042$ $[-0.0131,+0.0047]$ &     & $-0.1394$ $[-0.1691,-0.1087]$ &     \\
 \bottomrule
 \end{tabular}}
 
@@ -807,36 +875,68 @@ No structural match & $+0.0043$ $[-0.0133,+0.0216]$ & 94  & $-0.2918$ $[-0.3556,
 \centering
 \includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig2_generated_effects.pdf}
 \caption{Generated-answer effects by data regime. (a)~Mean change in cosine against
-the no-feedback baseline for conditioned, blind and reply-similarity evidence; bars
-are 95\,\% ticket-level paired bootstrap intervals. (b)~Direct conditioned-minus-blind
-contrast on the same tickets. The blind harm on the familiar panel disappears on
-the strict panel, but the strict panel also removes most feedback evidence and most
+the no-feedback baseline for conditioned, blind and reply-similarity evidence;
+whiskers are 95\,\% ticket-level paired bootstrap intervals. (b)~Direct conditioned-minus-blind
+contrast on the same tickets. The familiar-panel blind loss is not detected on the
+strict panel, but the strict panel also removes most feedback evidence and most
 interventions (Section~\ref{sec:regime}).}
 \label{fig:generated}
 \end{figure*}
 
-The strict panel changes more than overlap. Mean intersection-scope evidence in the
-top-5 pool is 20.1 votes on the familiar panel, 10.0 on duplicate and 3.9 on strict;
+The strict panel changes more than overlap. Mean intersection-scope votes per
+candidate across the baseline top-5 pool (before reranking) are 20.1 on the familiar
+panel, 10.0 on duplicate and 3.9 on strict;
 the share of zero-evidence candidates is 7.1\,\%, 16.1\,\% and 54.0\,\%. The share
 of unchanged answers is 12.3\,\% (familiar blind), 25.4\,\% (duplicate blind) and
 51.8\,\% (strict blind); for conditioned feedback it is 22.6\,\%, 31.9\,\% and
 55.0\,\%. The panel contrast therefore mixes the removal of structural overlap with
 a large reduction in intervention rate. We report both rather than attributing the
-change to overlap alone. A matched high-evidence comparison points the same way:
+change to overlap alone. A high-evidence comparison points the same way:
 the strict panel has 48 tickets with at least 10 intersection votes, and their
 blind effect is $-0.0034$ $[-0.0373,+0.0283]$, against $-0.2918$
-$[-0.3556,-0.2270]$ for the 53 familiar no-match/dense tickets. At comparable
-evidence density, strict history does not produce the harm; this is a descriptive
-subgroup comparison, not a randomized contrast. An OLS model on the
+$[-0.3556,-0.2270]$ for the 53 familiar no-match/dense tickets. These 53 tickets
+are 13.3\,\% of the familiar panel but account for 87.5\,\% of its net aggregate
+blind loss. The two high-evidence groups are not identical: the familiar no-match
+group has mean evidence 26.2 (median 28.8), baseline cosine 0.777 and a 79.2\,\%
+top-1 change rate; the strict group has 18.9 (14.6), 0.757 and 70.8\,\%. The strict
+group does not show harm despite similar baseline quality and frequent intervention,
+although its evidence is less dense and it intervenes less often. This is a
+descriptive subgroup comparison, not a matched control or a randomized contrast.
+The two factors characterize the harmful subset but are not claimed to be a
+necessary or sufficient mechanism. Structural match is retrospective, because it
+requires the evaluation ticket's recorded reply; it is not a deployable routing
+feature. Evidence density is available at inference from the training feedback rows
+and the baseline pool.
+
+The 53 tickets are not one workflow. They span eight resolving teams (largest 17,
+then 8/8/8/7/3/1/1) and five intent classes (23 offboarding, 17 onboarding, 9 VPN,
+3 software, 1 absence). Excluding the largest team reduces the cell mean from
+$-0.292$ to $-0.205$ $[-0.278,-0.133]$; every leave-one-team-out estimate remains
+below $-0.13$. The cell also has the highest mean baseline cosine ($0.778$) and the
+shortest mean reference reply (377 characters), against 0.697/2256 for
+matched/high, 0.583/1368 for matched/low, and 0.513/577 for no-match/low. A strong
+baseline leaves less headroom, and short references may be more sensitive to
+wording changes; both remain possible contributors. A median split of the familiar
+panel places the loss in the high-baseline half ($-0.094$ $[-0.119,-0.069]$) rather
+than the low-baseline half ($+0.005$ $[-0.011,+0.021]$), so baseline quality is a
+marker of where the loss occurs. Because baseline cosine also appears in the
+outcome with a negative sign, this association is partly mathematical coupling and
+is not independent evidence of a mechanism. The cell is a diagnostic subgroup, not
+a causal isolation of baseline quality. Supplementary
+Tables~S6 and~S7 report the cell-level values and the full leave-one-team-out
+sequence.
+
+An OLS model on the
 familiar blind panel with match, high evidence and their interaction gives an
 interaction coefficient of $+0.314$ (ticket bootstrap 95\,\% CI $[+0.242,+0.386]$;
 group-cluster bootstrap $[+0.238,+0.383]$); the interaction is not an artefact of
 the marginal cells. A continuous version using $\log(1+\text{evidence})$ gives an
 interaction of $+0.107$ (SE $0.013$), with a no-match slope of $-0.099$ and a
 match slope of $+0.008$. On the 53 no-match/dense tickets, blind feedback changes
-the top-1 candidate on 42; the mean effect is $-0.355$ among changed tickets and
-$-0.049$ among the 11 unchanged ones. The harm is an intervention effect, not a
-uniform shift of the whole subgroup.
+the top-1 candidate on 42; the mean effect is $-0.355$ among changed top-1
+candidates and $-0.049$ among the 11 tickets whose top-1 candidate is unchanged.
+Top-1 changes are associated with larger losses; this is an association, not a
+causal intervention effect.
 
 The changed-only effects make the same point from the other side. On familiar data
 blind feedback changes 349 answers with a mean of $-0.0506$; on strict it changes
@@ -845,59 +945,71 @@ means are $+0.0135$ (familiar, 308 answers) and $+0.0207$ (strict, 192 answers).
 The overall strict conditioned effect is small partly because more than half of the
 answers do not change. The strict panel is a cleaner test of generalization, but it
 is not an isolated manipulation of procedure overlap. The duplicate blind mean is
-negative while its Wilcoxon $p$ is .655 because the median is zero and the mean is
-driven by the changed subset; the bootstrap interval for the mean is the primary
-statement, and the rank test is secondary.
+negative under the mean-based test ($p=.0039$ raw, Holm $p=.0156$), while its
+Wilcoxon $p$ is .655 because the median is zero and the mean is driven by the
+changed subset. The team-cluster bootstrap interval, however, includes zero
+($[-0.0603,+0.0093]$), so we treat this cell as suggestive rather than robust.
+The bootstrap interval for the mean is the primary statement, and the rank test is
+secondary.
 
-The reply-similarity baseline, which uses no LLM judge, is competitive only where
-procedure overlap remains. On the familiar panel it is at least as large as the
-conditioned judge ($+0.0143$ versus $+0.0105$); on the duplicate panel it is
-smaller ($+0.0081$ versus $+0.0149$); on the strict panel it is $+0.0026$ with an
-interval that includes zero, against $+0.0093$. A direct paired contrast on the
-same tickets makes this explicit: conditioned feedback is $+0.0067$
-$[+0.0004,+0.0133]$ above reply similarity on the strict panel, while the
-difference on the familiar panel is $-0.0038$ $[-0.0123,+0.0046]$.
+The reply-similarity baseline, which uses no LLM judge, is at least as large as
+the conditioned judge on the familiar panel ($+0.0143$ versus $+0.0105$), smaller
+on the duplicate panel ($+0.0081$ versus $+0.0149$), and near zero on the strict
+panel ($+0.0026$, interval includes zero, versus $+0.0093$). The pattern is
+consistent with overlap dependence, but the common-ticket contrast does not
+identify overlap as its cause. On the same tickets, conditioned feedback is
+$+0.0067$ $[+0.0004,+0.0133]$ above reply similarity on the strict panel, while
+the difference on the familiar panel is $-0.0038$ $[-0.0123,+0.0046]$.
 
 The across-panel contrasts must respect the tickets that occur in more than one
-panel. The familiar and strict evaluation sets share 117 tickets; an unpaired
-bootstrap treats them as independent and overstates the precision. On the common
-tickets, the blind effect is $-0.0713$ $[-0.1045,-0.0398]$ lower on strict history,
-the conditioned effect is $-0.0188$ $[-0.0440,+0.0054]$, and the reply-similarity
-advantage is $-0.0121$ $[-0.0347,+0.0115]$. We therefore do not claim that the
-conditioned gain is stable across regimes. The blind change is the only
-across-panel contrast whose interval excludes zero.
+panel. The familiar and strict evaluation sets share 117 tickets. An unpaired
+bootstrap does not estimate the paired contrast on these common tickets, so we
+report a paired bootstrap there. All three differences below are computed as
+familiar minus strict and refer to the same 117 tickets. For blind feedback the
+difference is $-0.0713$ $[-0.1045,-0.0398]$, meaning blind feedback is worse by
+0.0713 on familiar than on strict history. For conditioned feedback it is
+$-0.0188$ $[-0.0440,+0.0054]$, and for the reply-similarity advantage it is
+$-0.0121$ $[-0.0347,+0.0115]$. We therefore do not claim that the conditioned gain
+is stable across regimes. The blind difference is the only one whose interval
+excludes zero (mean-based $p=.0002$).
 
 Three families were fixed before adjustment (conditioned and blind across panels;
-reply similarity; protocol contrast) and Holm-corrected within family. Blind harm
-on the familiar panel survives ($p=.0009$); the conditioned effect on the familiar
-panel does not ($p=.1165$); the duplicate conditioned effect does ($p=.0106$); the
-strict conditioned effect does not ($p=.1965$). The duplicate conditioned effect is
-also above its run-specific MDE (0.0133), so there is one regime with a
-statistically supported positive effect. It does not replicate on strict history,
-where the effect is below its MDE. The strict protocol contrast survives
-($p=.0322$) but lies below its 80\,\% MDE (0.0101). The design is not powered to
-estimate an effect of that size precisely; we report it as small and imprecisely
-estimated, not as evidence of absence.
+reply similarity; protocol contrast) and Holm-corrected within family. Because the
+mean is the primary statistic, the primary test is a two-sided sign-flip
+randomization test on the per-ticket mean; the Wilcoxon test is secondary. In the
+primary family the mean-based Holm $p$-values are .0006 (familiar blind), .0156
+(duplicate blind), .835 (strict blind), .094 (familiar conditioned), .0085
+(duplicate conditioned) and .029 (strict conditioned). The strict conditioned
+effect therefore survives the test that matches the reported mean, although the
+rank test does not ($p=.1965$) and the estimate lies below its run-specific MDE
+(0.0103). ROUGE-L does not confirm it, so we call it small and metric-dependent
+rather than robust. The strict protocol contrast survives both corrections
+($p=.0177$ mean-based, $p=.0322$ rank) but is also below its MDE (0.0101). MDE is a
+design-sensitivity statement, not an additional significance threshold. Two results
+are above their MDE and survive both corrections: familiar blind harm and duplicate
+conditioned gain.
 
 At retrieval level the same pattern appears more strongly. The legacy Laplace
 conditioned top-1 proxy falls from $+0.034$ on the familiar panel to $+0.002$ on
 the strict panel and is significant in 0 of 5 group-aware splits; the calibrated
 lift keeps a small positive point estimate ($+0.009$, 2 of 5 splits). The retrieval
 proxy ranks configurations but does not certify significance. The confirmatory
-claims rest on generated answers and the expert assessment; the proxy is used to
-select and decompose configurations, and Section~\ref{sec:repair} reports a
-generated check of the main cells.
+claims rest on generated answers; the expert assessment is a validity check, not a
+confirmatory test. The proxy is used to select and decompose configurations, and
+Section~\ref{sec:repair} reports a generated check of the main cells.
 
 The interpretation is deliberately narrow. Blind harm is a property of a subset of
-the random-split data, not of blind feedback alone: it requires dense evidence and
-the absence of a structural anchor. The strict panel removes that subset and most
-of the intervention, so the average harm disappears. The conditioned effect is
-positive in every panel but small, metric-dependent and imprecise; we do not claim
-a stable gain. A deployment that expects new procedures should report evidence
-density and intervention rate, not only overlap, and should treat the conditioned
-gain as unconfirmed.
+the random-split data, not of blind feedback alone: it is concentrated where
+evidence is dense and no structural match is present. The strict panel does not
+contain the same subgroup: 48 strict tickets still meet both conditions, but their
+average effect is near zero. The strict panel also removes most of the
+intervention, so the average loss is no longer detected; we do not attribute that
+change to overlap alone. The conditioned effect is positive in every panel but small,
+metric-dependent and imprecise; we do not claim a stable gain. A deployment that
+expects structurally novel tickets should report evidence density and intervention rate, not
+only overlap, and should treat the conditioned gain as unconfirmed.
 
-
+% ---- 07_repair.tex ----
 % ============================================================================
 \section{Controlled Repairs and Their Trade-offs}
 \label{sec:repair}
@@ -911,19 +1023,17 @@ every cell; Table~\ref{tab:generated_ablation} repeats the six main configuratio
 with generated answers.
 
 \Table[!btp](width=\textwidth){Controlled one-factor-at-a-time ablation on dev
-with conditioned feedback (retrieval-level top-1 proxy, 319 duplicate-panel and
-312 prefix-panel queries).
-Every cell uses the same history-only candidate pools, allowed feedback rows and
-selection metric. ``Ratio'' is $\mathrm{SD}(\text{lift})/\mathrm{SD}(\text{retrieval
-score})$ within the pool. Tuned Laplace uses $m=0.60$, cap $=0.15$ on the duplicate
-panel and $m=1.00$, cap $=0.05$ on the prefix panel, selected on dev. The inherited
-legacy cell ($m=0.80$, cap $=0.20$) ranks 9/25 on duplicate and 23/25 on
-prefix.\label{tab:ablation}}{
+with conditioned feedback (retrieval-level top-1 proxy; 319 duplicate and 312
+prefix queries). Every cell uses the same history-only candidate pools, allowed
+feedback rows and selection metric. ``Cap,'' ``Zero,'' ``Ratio'' and the paired
+Wilcoxon $p$ are defined in Supplementary Table~S4, together with the tuned Laplace,
+finalist and legacy settings; the inherited legacy cell ranks 9/25 on duplicate and
+23/25 on prefix.\label{tab:ablation}}{
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
 Configuration & Scope & Change in top-1 [95\,\% CI] & $p$ & Cap (\%) & Zero (\%) & Ratio \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Duplicate panel (398 tickets; 319 dev queries)}} \\
+\multicolumn{7}{@{}l}{\emph{Duplicate panel (319 dev queries)}} \\
 Legacy Laplace            & Team$\cap$Class & $+0.0370$ $[+0.0180, +0.0567]$ & .013 & 42.5 & 17.5 & 2.30 \\
 Tuned Laplace             & Team$\cap$Class & $+0.0423$ $[+0.0248, +0.0614]$ & .001 & 42.5 & 17.5 & 1.72 \\
 Laplace + pool scaling    & Team$\cap$Class & $+0.0273$ $[+0.0146, +0.0420]$ & .001 & 42.5 & 17.5 & 0.50 \\
@@ -932,7 +1042,7 @@ EB $\kappa=2$ + pool       & Team$\cap$Class & $+0.0238$ $[+0.0126, +0.0368]$ & 
 EB $\kappa=2$ + pool       & Team            & $+0.0132$ $[+0.0009, +0.0271]$ & .236 & 11.3 & 7.3 & 0.48 \\
 EB $\kappa=2$ + pool       & Backoff         & $+0.0217$ $[+0.0076, +0.0370]$ & .010 & 18.9 & 0.0 & 0.54 \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Prefix panel (427 tickets; 312 dev queries)}} \\
+\multicolumn{7}{@{}l}{\emph{Prefix panel (312 dev queries)}} \\
 Legacy Laplace            & Team$\cap$Class & $-0.0083$ $[-0.0182, +0.0004]$ & .112 & 18.1 & 68.4 & 0.95 \\
 Tuned Laplace             & Team$\cap$Class & $-0.0023$ $[-0.0110, +0.0054]$ & .954 & 30.8 & 68.4 & 0.27 \\
 Laplace + pool scaling    & Team$\cap$Class & $-0.0042$ $[-0.0112, +0.0013]$ & .085 & 18.1 & 68.4 & 0.21 \\
@@ -948,22 +1058,25 @@ The inherited legacy cell is not the best Laplace configuration. It ranks 9th of
 duplicate proxy from $+0.0370$ to $+0.0423$ and the strict proxy from $-0.0083$ to
 $-0.0023$. Pool-relative scaling alone reduces the lift/score standard-deviation
 ratio from 2.30 to 0.50 on duplicate and from 0.95 to 0.21 on strict. Scale is
-therefore a major cause of the baseline behaviour, and the prior alone is not. On
+therefore a strong candidate explanation for the baseline behaviour; this
+one-factor comparison does not establish that scale is its sole cause, and the
+prior alone is not sufficient. On
 the duplicate panel the empirical-Bayes absolute cell reaches $+0.0497$, but the
 scope change to Team costs about half of that ($+0.0238$ to $+0.0132$) and the
 backoff does not recover it ($+0.0217$). On the strict panel every conditioned cell is at or below zero. The blind proxy
 tells a different story: on the strict panel the legacy, tuned, pool-scaled,
 EB-absolute, EB+pool and Team cells are negative (legacy $-0.0128$ to Team
 $-0.0017$), and Backoff is $+0.0017$ with an interval that includes zero. The
-proxy is not a sign certificate, and the finalist still harms blind on overlapping
+proxy does not certify the sign or significance of an effect, and the finalist
+still harms blind on overlapping
 panels. We therefore describe the candidate repairs as configuration-dependent, not
 as a general harm removal.
 
 \subsection{Generated check}
 Table~\ref{tab:generated_ablation} repeats six configurations with generated
 answers on the familiar and strict panels. The comparison is descriptive: the
-finalist was frozen before these runs, and no cell is used for selection or for a
-confirmatory claim.
+finalist was frozen before these runs, no cell is used for selection, and the
+generated check is not a primary analysis.
 
 On the familiar panel every configuration harms under blind feedback, but the size
 depends on the configuration: from $-0.0535$ for Laplace with Backoff to $-0.0118$
@@ -1022,39 +1135,37 @@ Comparing retrievers under different lift configurations confounds retriever
 strength with calibration. We repeat the comparison with one feedback
 configuration (empirical Bayes, $\kappa=2$, pool-relative scaling
 $\lambda=1$, Team$\cap$Class) across dense MiniLM, BM25 and hybrid RRF.
-Table~\ref{tab:matched} and Figure~\ref{fig:matched} report the result.
+Table~\ref{tab:matched} reports the result; the plotted version is in
+Supplementary Fig.~S1.
 
-\Table[!btp](width=\textwidth){Feedback gain under one configuration (EB
-$\kappa=2$, pool-relative scaling $\lambda=1$, Team$\cap$Class) across retrieval
-families. Brackets are 95\,\% bootstrap intervals. Absolute scaling is omitted
+\Table[!btp](width=\textwidth){Conditioned-feedback change in the top-1
+reply-similarity proxy (Section~\ref{sec:method}) on the familiar and strict
+evaluation panels, one configuration per retriever (EB $\kappa=2$, pool-relative
+scaling $\lambda=1$, Team$\cap$Class; 398 familiar and 427 strict queries).
+Brackets are 95\,\% ticket-level bootstrap intervals. The $p$-value is the paired
+Wilcoxon signed-rank test on per-ticket differences. Absolute scaling is omitted
 because lift units are not comparable across retrievers.\label{tab:matched}}{
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Retriever & Familiar change & $p$ & Strict change & $p$ \\
+Retriever & Base (fam.) & Familiar change & $p$ & Base (strict) & Strict change & $p$ \\
 \midrule
-Dense MiniLM & $+0.0334$ $[+0.0202, +0.0475]$ & $<.001$ & $+0.0078$ $[+0.0030, +0.0137]$ & .131 \\
-BM25         & $+0.0641$ $[+0.0466, +0.0821]$ & $<.001$ & $+0.0088$ $[+0.0021, +0.0167]$ & .054 \\
-Hybrid RRF   & $+0.0595$ $[+0.0426, +0.0771]$ & $<.001$ & $+0.0063$ $[+0.0006, +0.0121]$ & .293 \\
+Dense MiniLM & 0.762 & $+0.0334$ $[+0.0202, +0.0475]$ & $<.001$ & 0.610 & $+0.0078$ $[+0.0030, +0.0137]$ & .131 \\
+BM25         & 0.709 & $+0.0641$ $[+0.0466, +0.0821]$ & $<.001$ & 0.605 & $+0.0088$ $[+0.0021, +0.0167]$ & .054 \\
+Hybrid RRF   & 0.748 & $+0.0595$ $[+0.0426, +0.0771]$ & $<.001$ & 0.608 & $+0.0063$ $[+0.0006, +0.0121]$ & .293 \\
 \bottomrule
 \end{tabular}}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig5_matched_retrievers.pdf}
-\caption{Feedback gain under one configuration (EB $\kappa=2$, pool-relative
-scaling $\lambda=1$) for dense MiniLM, BM25 and hybrid RRF. Bars are 95\,\%
-bootstrap intervals. The claim that stronger retrieval reduces the benefit is not
-supported once the lift configuration is held fixed.}
-\label{fig:matched}
-\end{figure*}
-
-The feedback gain remains positive across retrieval families and does not decrease
-with retriever strength: on the familiar panel $+0.0334$, $+0.0641$ and $+0.0595$;
-on the strict panel $+0.0078$, $+0.0088$ and $+0.0063$. The apparent dependence on
-retriever strength in a comparison that changes lift configuration comes from the
-lift scale: absolute lift units are cosine units and are not meaningful on BM25
-scores. This article does not claim that retriever choice is irrelevant; it claims
-that retriever strength and lift scale must be separated.
+The top-1 proxy change remains positive across retrieval families: on the familiar
+panel $+0.0334$, $+0.0641$ and $+0.0595$; on the strict panel $+0.0078$, $+0.0088$
+and $+0.0063$. Baseline top-1 proxy differs only modestly across retrievers
+(0.762/0.709/0.748 familiar and 0.610/0.605/0.608 strict), so the matched
+comparison does not establish a monotone relationship between retriever strength
+and feedback gain. The apparent dependence in a comparison that changes lift
+configuration is consistent with a lift-scale confound: absolute lift units are
+cosine units and are not meaningful on BM25 scores. The matched comparison removes
+that confound, but it does not establish that scale was the only cause of the
+earlier pattern. This article does not claim that retriever choice is irrelevant;
+it claims that retriever strength and lift scale must be separated.
 
 \subsection{Mechanism}
 The blind failure has an arithmetic component. The judge is
@@ -1068,31 +1179,33 @@ positive cap in exactly the same way. The observed asymmetry is therefore a
 property of the evidence distribution, not of the prior: the judge supplies many
 more negatives than positives.
 
-Figure~\ref{fig:saturation} measures the consequence. Under the legacy lift,
-13.2\,\% of conditioned candidates with two votes sit at the negative cap and
-0.15\,\% at the positive cap; for blind, the shares are 9.1\,\% and 0\,\%. At five
-votes the negative-cap share is 15.6\,\% (conditioned) and 7.0\,\% (blind), while
-the positive-cap share is 0\,\%. The cap turns the bonus into a near-constant
-penalty for a large part of the pool. In the strict dev ablation, the
-empirical-Bayes negative-cap share is 7.9\,\% and the positive cap remains
-negligible. Saturation is therefore a mechanism for the harm where it occurs, not
-a sufficient condition for harm across regimes: the strict panel retains cap mass
-under the legacy lift (18.1\,\%) but does not show the same generated-answer loss.
+Table~\ref{tab:ablation} reports measured cap saturation per configuration: the
+legacy Laplace share is 42.5\,\% on the duplicate dev panel and 18.1\,\% on the
+prefix panel; the empirical-Bayes absolute share is 17.4\,\% and 7.9\,\%. These
+are shares at each configuration's cap, not frequencies by vote count.
+Figure~\ref{fig:saturation}b simulates the vote-count-specific arithmetic by
+drawing from the pooled strict distribution: at two votes, 13.2\,\% of conditioned
+draws and 9.1\,\% of blind draws reach the negative cap; at five votes the shares
+are 15.6\,\% and 7.0\,\%, and the positive cap is negligible. The simulation shows
+how negative-heavy evidence accumulates, but it does not preserve candidate-level
+dependence and does not establish how much of the generated-answer loss is caused
+by saturation. The strict panel retains cap mass under the legacy lift (18.1\,\%)
+yet does not show the same generated-answer loss.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig4_lift_saturation.pdf}
-\caption{Lift saturation. (a)~Judge-score distribution on the allowed strict rows:
-negative, neutral and positive shares for conditioned and blind feedback. (b)~Share
-of candidates at the negative cap as a function of the number of votes. The
-negative-cap mass is a property of the evidence distribution interacting with the
-legacy ramp; the positive cap is negligible in both protocols.}
+\caption{Lift saturation. (a)~Judge-score distribution on the 58{,}826 allowed
+strict-panel rows (460 queries, 856 candidates); negative is $\le 0.4$, neutral is
+$(0.4,0.8)$ and positive is $\ge 0.8$. (b)~Simulated share at the cap in 10{,}000
+bootstrap draws of $n$ scores from that same strict distribution; these are not the
+measured candidate frequencies in Table~\ref{tab:ablation}. The negative-cap mass
+is a property of the evidence distribution interacting with the legacy ramp; the
+positive cap is negligible in both protocols.}
 \label{fig:saturation}
 \end{figure*}
 
-
-
-
+% ---- 08_expert.tex ----
 % ============================================================================
 \section{Expert Assessment of Procedural Correctness}
 \label{sec:expert}
@@ -1100,13 +1213,20 @@ legacy ramp; the positive cap is negligible in both protocols.}
 The automatic metric compares a generated reply with one recorded reply. To check
 whether that similarity tracks procedural correctness, we asked two support
 engineers to rate a blinded sample. The sample contains 105 changed pairs, 35 in
-each of three arms: familiar procedures with blind feedback, new procedures with
-blind feedback, and new procedures with conditioned feedback. A pair is eligible
+each of three arms: familiar-panel tickets with blind feedback, strict-panel
+tickets with blind feedback, and strict-panel tickets with conditioned feedback. A
+pair is eligible
 only if the feedback answer differs from the baseline answer; unchanged pairs would
 add no information. The sample is stratified by resolving team, A/B order is
 randomized and balanced within each arm, and no ticket appears in two arms. Both
-experts rated all 105 items. The study is a validity check, not a confirmatory
-trial: each arm contains only 2--13 discordant pairs per expert.
+experts are support engineers with operational experience in the ticket types
+represented in the corpus. They completed the same written instructions and two
+private practice items, saw only the ticket text and the two candidate replies
+(system identity and routing labels were hidden), and rated independently without
+discussing individual items before both finished. The full rubric is in
+Supplementary Section~S9. Both experts rated all 105 items. The study is a validity
+check, not a confirmatory trial: each arm contains only 2--15 discordant pairs per
+expert.
 
 For each reply the experts marked correct, partially correct, incorrect or cannot
 judge, flagged a wrong or unsafe step and a missing required step, and then chose
@@ -1120,20 +1240,12 @@ Table~\ref{tab:expert} reports both experts and the combined per-item estimate.
 Two experts rated all 105 items (35 per arm). Entries are strict-correctness
 differences with 95\,\% paired bootstrap intervals. The combined column is the
 per-item average of the two raters; it is descriptive, not a truth estimate, because
-agreement is low. Overall preference agreement is 31.4\,\% (Cohen
-$\kappa=0.105$ $[0.002,0.207]$, PABAK $-0.371$, AC1 $0.162$); strict-correct
-agreement is 63.8\,\% ($\kappa=0.185$ $[0.062,0.301]$); the pooled five-category
-weighted $\kappa$ is $0.114$. Per-arm preference $\kappa$: familiar $0.181$,
-strict blind $-0.054$, strict conditioned $0.191$.
-The familiar feedback replies are 173 characters longer; length correlations are
-$+0.63$ and $+0.30$, and the length-matched differences are $0.000$ and $+0.077$.
-Alberto has 34, 33 and 34 usable strict pairs; Timothy has 35, 34 and 35; the
-combined estimate uses the 34, 32 and 34 items with a usable pair for both.
-Lenient correctness leaves every interval overlapping zero for both
-experts.\label{tab:expert}}{
+agreement is low. The combined estimate uses the 34, 32 and 34 items with a usable
+pair for both raters. Per-rater rates, agreement, length and exact McNemar tests are
+in Section VIII and Supplementary Table~S2.\label{tab:expert}}{
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Arm & Alberto [95\,\% CI] & Timothy [95\,\% CI] & Combined [95\,\% CI] \\
+Arm & E1 [95\,\% CI] & E2 [95\,\% CI] & Combined [95\,\% CI] \\
 \midrule
 Familiar, blind
   & $+0.147$ $[0.000,+0.294]$
@@ -1154,73 +1266,97 @@ Strict, conditioned
 \centering
 \includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig3_expert_evaluation.pdf}
 \caption{Expert assessment with two raters. (a)~Strict-correctness difference for
-Alberto and Timothy with 95\,\% paired bootstrap intervals. (b)~Effect among
-length-matched pairs. (c)~Preference $\kappa$ with 95\,\% bootstrap intervals by
-arm; the overall agreement is annotated. The raters disagree substantially; the
-familiar-arm preference is not robust across them.}
+E1, E2 and the combined per-item average, with 95\,\% paired bootstrap intervals.
+(b)~Preference $\kappa$ with
+95\,\% bootstrap intervals by arm; overall preference agreement is 31.4\,\%
+($\kappa=0.11$). The raters disagree substantially; the familiar-arm correctness
+advantage is not robust across them. Length-matched effects are reported in the
+text.}
 \label{fig:expert}
 \end{figure*}
 
-Neither expert confirms a difference on the strict arms. Alberto's strict-blind
-difference is $-0.030$ $[-0.121,+0.061]$, Timothy's is $-0.088$
+Neither expert confirms a difference on the strict arms. E1's strict-blind
+difference is $-0.030$ $[-0.121,+0.061]$, E2's is $-0.088$
 $[-0.235,+0.059]$, and the combined estimate is $-0.078$ $[-0.156,0.000]$.
 For strict conditioned, the respective values are $0.000$ $[-0.088,+0.088]$,
 $+0.114$ $[-0.057,+0.286]$ and $+0.044$ $[-0.074,+0.162]$. Every interval includes
-zero. The familiar arm is not robust either: Alberto prefers feedback by $+0.147$
-$[0.000,+0.294]$, Timothy by $+0.029$ $[-0.200,+0.257]$, and the combined estimate
-is $+0.074$ $[-0.074,+0.235]$. Multiplying these conditional effects by the
-changed shares (87.7\,\%, 49.1\,\% and 45.5\,\%) gives implied population effects
-of $+0.065$, $-0.038$ and $+0.020$; all are near zero and inherit the uncertainty
-of the combined estimates.
+zero. The familiar arm is not robust either: E1 rates feedback replies as strictly
+correct more often by $+0.147$ $[0.000,+0.294]$, E2 by $+0.029$
+$[-0.200,+0.257]$, and the combined estimate is $+0.074$ $[-0.074,+0.235]$.
+The difference between raters is not tested; the apparent familiar advantage is
+sensitive to rater choice. The sample is stratified by team, so we do not
+extrapolate these conditional effects to the panel; they describe changed items
+only.
+
+The familiar arm is not a matched-only sample. Of its 35 items, 21 have a
+structural match with training and 14 do not; 19 are high-evidence. Seven fall in
+the no-match/high-evidence cell that carries most of the automatic loss in
+Table~\ref{tab:decomposition}, with mean automatic $\Delta=-0.433$. The arm
+therefore mixes the four decomposition cells rather than targeting the harmful
+one. This is one reason the expert contrast is imprecise and should not be read as
+a direct test of the subgroup finding. Within the seven harmful-cell items, the
+experts are also mixed: E1 preferred feedback on three, baseline on two, and rated
+both incorrect on two; E2 preferred feedback on two, baseline on three, and rated
+two equal. This small subset does not confirm procedural harm; it reinforces that
+the automatic loss is a loss in reference-reply similarity.
 
 The experts agree poorly. Overall preference agreement is 31.4\,\% (Cohen
-$\kappa=0.105$ $[0.002,0.207]$; PABAK $-0.371$; AC1 $0.162$), and strict-correct
-agreement is 63.8\,\% ($\kappa=0.185$ $[0.062,0.301]$); the pooled five-category
-weighted $\kappa$ is $0.114$. The strict-blind arm is at chance on preference
+$\kappa=0.105$ $[0.002,0.207]$; AC1 $0.162$), and strict-correct agreement is
+63.8\,\% ($\kappa=0.185$ $[0.062,0.301]$; binary PABAK $0.276$). The strict-blind
+arm shows no evidence of agreement beyond chance on preference
 (17.1\,\%, $\kappa=-0.054$). Part of the disagreement is a
-criterion difference: Timothy rated 89 of 105 A-side replies correct against 62 for
-Alberto, and used ``both incorrect'' zero times. The combined estimate is therefore
+criterion difference: E2 rated 89 of 105 A-side replies correct against 62 for
+E1, and used ``both incorrect'' zero times. The combined estimate is therefore
 a descriptive summary, not a consensus truth. On the smaller set where both experts
 chose the same preference, the familiar difference is $+0.286$ $[0.000,+0.536]$
-(n=14), strict blind $-0.100$ $[-0.300,0.000]$ (n=6), and strict conditioned
-$+0.038$ $[-0.192,+0.269]$ (n=13). The familiar signal is larger on consensus
-items but still imprecise; the strict arms remain null.
+(n=14), strict blind $-0.100$ $[-0.300,0.000]$ (six consensus preferences, five with
+usable correctness pairs), and strict conditioned $+0.038$ $[-0.192,+0.269]$
+(n=13). The consensus subset is selected on an observed rating outcome; it is
+exploratory and is not used for confirmation. The familiar signal is larger on
+consensus items but still imprecise; no statistically supported difference was
+detected on the strict arms, so a null effect is not established.
 
 Both experts see a length difference on the familiar arm. The feedback replies are
-173 characters longer, and the length correlations are $+0.63$ for Alberto and
-$+0.30$ for Timothy; among pairs whose lengths differ by at most 100 characters the
-differences are $0.000$ (n=13) and $+0.077$ (n=13). This is consistent with a
-verbosity explanation, but 13 matched pairs cannot separate verbosity from genuinely
-useful additional detail; we treat the length result as suggestive, not decisive.
+173 characters longer, and the length correlations are $+0.63$ for E1 and
+$+0.30$ for E2; among pairs whose lengths differ by at most 100 characters the
+differences are $0.000$ (n=12) and $+0.077$ (n=13, 95\,\% CI $[-0.231,+0.385]$).
+This is consistent with a verbosity explanation, but 12--13 matched pairs cannot
+separate verbosity from genuinely useful additional detail; we treat the length
+result as suggestive, not decisive.
 Under lenient correctness every interval overlaps zero for both experts.
 
 The automatic metric and the experts diverge in a consistent direction on the
-familiar arm: cosine is negative ($-0.088$ for Alberto's items and $-0.090$ for
-Timothy's) while both experts lean positive ($+0.147$ and $+0.029$). On strict arms
+familiar arm: cosine is negative ($-0.088$ for E1's items and $-0.090$ for E2's)
+while both experts lean positive ($+0.147$ and $+0.029$). On strict arms
 there is too little variation to estimate a stable relationship. Neither measure is
 a clean criterion: cosine rewards similarity to one recorded reply, and the experts
 are sensitive to answer length and differ in leniency.
 
 The preference data show why the per-reply correctness rating was necessary. Across
-Alberto's 105 items, 42 were rated equal and 32 both incorrect; Timothy used
-``both incorrect'' zero times and rated many more replies correct. A raw A/B
-preference alone would have hidden a large part of the sample or mistaken a
-criterion difference for agreement. The unsafe-step and missing-step flags were rare
-for both raters, so we report them descriptively and do not treat them as evidence
-of a safety difference. With 2--13 discordant pairs per arm and expert, the study can detect only
+E1's 105 items, 42 were rated equal and 32 both incorrect; E2 used ``both incorrect''
+zero times and rated many more replies correct. A raw A/B preference alone would
+have hidden a large part of the sample or mistaken a criterion difference for
+agreement. The unsafe-step flags were rare: E1 marked 6 baseline and 8 feedback
+replies unsafe, and E2 marked 6 and 6; missing-step flags were 1/0 and 7/3. We
+report these counts descriptively and do not treat them as evidence of a safety
+difference. With 2--15 discordant pairs per arm and expert, the study can detect only
 an almost perfectly consistent advantage; the intervals, not the $p$-values, are the
 result. We do not claim that either expert confirms the automatic harm or benefit,
 and the low agreement means that the expert ratings are not a gold standard.
 
-The blinded answer-only view is itself a limitation. Timothy noted that team,
-service and subcategory context would have resolved some items, because whether a
-reply is correct can depend on whether the ticket was routed correctly. We did not
-provide that context in order to keep the comparison blind to the system that
-produced each reply. The consequence is that some expert uncertainty is caused by
-the design, not by the answers; the study measures procedural plausibility under an
-answer-only view, not routing correctness.
+The blinded answer-only view is itself a limitation. E2 noted that team, service
+and subcategory context would have resolved some items, because whether a reply is
+correct can depend on whether the ticket was routed correctly. We withheld that
+context to keep the judgment focused on the reply text and to avoid priming, but
+this explanation has a limitation: giving both sides the same
+routing context would not have revealed which system produced which answer, and
+could have improved ecological validity. In retrospect the study should have shown
+common routing context to both sides. We report this as a design limitation rather
+than a reason to discount the disagreement: the study measures procedural
+plausibility under an answer-only view, not routing correctness, and some expert
+uncertainty is caused by the design rather than by the answers.
 
-
+% ---- 09_validation.tex ----
 % ============================================================================
 \section{Validation}
 \label{sec:validation}
@@ -1240,8 +1376,10 @@ significant and in the same direction. On strict history the BGE conditioned eff
 is $+0.0041$ $[+0.0004,+0.0080]$ and the blind effect is $+0.0006$
 $[-0.0028,+0.0042]$. The BGE interval excludes zero for the strict conditioned cell,
 but its rank test is marginal ($p=.056$), so we do not treat it as a second
-confirmation. It does remove the concern that the sign is an artefact of using
-MiniLM for both retrieval and evaluation.
+confirmation. It reduces the concern that the sign is an artefact of using MiniLM
+for both retrieval and evaluation; it does not eliminate the underlying
+reference-similarity problem, because both metrics still compare with one recorded
+reply.
 
 Five group-aware splits were generated for each structural rule. On the strict
 panel the legacy Laplace blind proxy is negative and significant in 4 of 5 splits.
@@ -1251,31 +1389,58 @@ in 0 of 5; EB absolute is positive in all five (mean $+0.0088$, range $+0.0058$ 
 $+0.0105$) and significant in 2 of 5; EB+pool is positive in all five (mean
 $+0.0055$, range $+0.0029$ to $+0.0078$) and significant in 1 of 5. The generated
 panels use seed 42; the other seeds test the retrieval-level conclusion and are not
-a second set of generated answers. The direction of the blind result is stable
-across seeds; the conditioned result is small enough that seed variation matters.
+a second set of generated answers. The blind direction is configuration-dependent
+across seeds: legacy Laplace is negative in all five splits and significant in four,
+EB absolute is negative in all five but significant in one and its range approaches
+zero without crossing it, and EB+pool is centered near zero and significant in none. The conditioned
+retrieval proxy is positive in all five calibrated splits but significant in at most
+two, so seed variation matters for its magnitude.
 
-Median intervals are almost degenerate because most answers are unchanged. The
-median change [95\,\% CI] is $0.000$ $[0.000,0.000]$ for familiar conditioned,
-$-0.0001$ $[-0.0089,0.0000]$ for familiar blind, and $0.000$ $[0.000,0.000]$ for
-strict conditioned; Table~\ref{tab:median} reports all nine cells, which are
-similarly concentrated at zero. We therefore use the mean bootstrap as the primary
-statistic and report the median to make the zero-inflation explicit, not as a test
-of the effect.
+Median intervals are almost degenerate because the outcome has a point mass at
+zero and, in several cells, gains and losses offset. The familiar blind cell is
+the clearest case: 87.7\,\% of answers change, but 37.4\,\% improve and 50.3\,\%
+worsen, so the median change is near zero. The strict cells have a genuine
+unchanged majority (51.8\,\% blind and 55.0\,\% conditioned); the duplicate cells
+do not (25.4\,\% and 31.9\,\%). The median change [95\,\% CI] is $0.000$
+$[0.000,0.000]$ for familiar conditioned, $-0.0001$ $[-0.0089,0.0000]$ for
+familiar blind, and $0.000$ $[0.000,0.000]$ for strict conditioned;
+Supplementary Table~S5 reports all nine cells. We therefore use the mean bootstrap
+as the primary statistic and report the median to make the point mass and the
+offsetting changes explicit, not as a test of the effect.
 
 \subsection{Power and multiplicity}
 The minimum detectable effect at 80\,\% power is 0.0103 for the strict conditioned
 cosine effect and 0.0101 for the strict protocol contrast. The observed values are
-0.0093 and 0.0085, so the design is not powered to estimate effects of that size
-precisely. We describe them as small and imprecise, not as evidence of absence. An
+0.0093 and 0.0085, so their magnitudes are estimated with limited precision. We
+describe them as small and imprecise; an MDE is a design-sensitivity statement, not
+an equivalence boundary and not an additional significance threshold. An
 equivalence claim would require a pre-specified margin and a corresponding test; we
-do not make one. Three families were fixed before adjustment (conditioned and blind
-across panels; reply similarity; protocol contrast) and Holm-corrected within
-family. The strict conditioned effect does not survive ($p=.1965$); the strict
-protocol contrast does ($p=.0322$) but lies below its MDE. Two primary results are
-both Holm-significant and above their MDE: familiar blind harm ($p=.0009$) and
-duplicate conditioned gain ($p=.0106$). The latter does not replicate on strict
-history, where the conditioned effect is below its MDE. The conclusion is therefore
-that no gain replicates across regimes, not that no positive result exists.
+do not make one.
+
+Three families were fixed before adjustment (conditioned and blind across panels;
+reply similarity; protocol contrast) and Holm-corrected within family. Because the
+mean is the primary statistic, we report a two-sided sign-flip randomization test
+on the per-ticket mean (10,000 flips, fixed seed) and Holm-correct it within each
+family; the Wilcoxon test is retained as a secondary rank check. In the primary family the
+mean-based Holm $p$-values are .0006 (familiar blind), .0156 (duplicate blind),
+.835 (strict blind), .094 (familiar conditioned), .0085 (duplicate conditioned)
+and .029 (strict conditioned). The paired t-test agrees with the mean-based test
+on every cell's significance before and after Holm correction. The team-cluster
+bootstrap is more conservative: familiar blind $[-0.0816,-0.0023]$, duplicate
+conditioned $[+0.0063,+0.0269]$, strict conditioned $[+0.0024,+0.0192]$ and the
+strict protocol contrast $[+0.0010,+0.0197]$ still exclude zero, while duplicate
+blind $[-0.0603,+0.0093]$ and familiar conditioned $[-0.0008,+0.0204]$ do not. We
+therefore treat the duplicate blind mean as suggestive rather than robust. The
+strict conditioned effect survives the mean-based correction, while the rank test
+does not ($p=.1965$); ROUGE-L does not confirm it, and it lies below its MDE. We
+describe it as small and metric-dependent, not as a robust gain. The strict protocol contrast survives both corrections
+($p=.0177$ mean-based, $p=.0322$ rank) and lies below its MDE. Two results are above
+their MDE and survive both corrections: familiar blind harm and duplicate
+conditioned gain. The duplicate blind effect is also negative under the mean test
+(Holm $p=.0156$) but has a zero median and a non-significant rank test ($p=.655$);
+the mean interval is the primary statement, and the rank test does not turn a
+significant mean into evidence of no effect. The limits of these analyses are
+collected in Section~\ref{sec:discussion}.
 
 \subsection{Cost}
 Table~\ref{tab:cost} reports end-to-end generation cost from the frozen runs.
@@ -1288,10 +1453,10 @@ calibrated lift adds no model call at inference; its cost is the offline feedbac
 construction. Feedback construction is a separate one-off cost: each protocol
 judged 175,600 pairs (878 queries $\times$ 200 candidates). The conditioned run
 took 17.2 hours and the blind run 17.0 hours wall-clock in the same hosted-API
-setup. Monetary cost depends on the provider's price at run time and was not
-recorded in the artifacts; the call count and wall-clock time are reported so that
-it can be recomputed. The generation cost is compatible with batch first-reply
-generation; it is not a real-time guarantee.
+setup. Monetary cost depends on the provider's price and on token consumption.
+Token counts were not recorded in the artifacts, so we report call counts and
+wall-clock time only and do not reconstruct a monetary cost. The generation cost
+is compatible with batch first-reply generation; it is not a real-time guarantee.
 
 \Table[!btp](width=\textwidth){End-to-end generation cost from the frozen runs.
 Seconds is wall-clock over the whole run with six concurrent requests; s/request is
@@ -1301,7 +1466,7 @@ across methods are served from the response cache. Feedback-database preparation
 a separate one-off cost.\label{tab:cost}}{
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Regime / source & Queries & Requests & Seconds & s/request \\
+Regime / source & Queries & Requests & Seconds & Amortized s/req \\
 \midrule
 Familiar / conditioned    & 398 & 709 & 616.6 & 0.87 \\
 Familiar / blind          & 398 & 749 & 363.0 & 0.48 \\
@@ -1315,19 +1480,7 @@ Strict / reply sim.       & 427 & 611 & 436.5 & 0.71 \\
 \bottomrule
 \end{tabular}}
 
-\subsection{What is not validated}
-This article does not have an external corpus, a second organization, or real user
-feedback. It has two expert raters, but their agreement is low (preference
-$\kappa=0.105$), so the expert check is a validity check, not a gold standard. BGE
-cosine is a secondary metric on the same generated answers; it is not a procedural
-ground truth. BERTScore was not computed for the revision panels. The automatic
-metric compares to one recorded reply,
-and the routing labels are recorded outcomes rather than predictions. Hosted models
-can drift; the generation regime and hashes are pinned, but bit-level
-reproducibility is not claimed. These are limits on generalization and measurement,
-not implementation details, and Section~\ref{sec:discussion} states them as such.
-
-
+% ---- 10_discussion.tex ----
 % ============================================================================
 \section{Discussion and Limitations}
 \label{sec:discussion}
@@ -1338,65 +1491,37 @@ reported with evidence density and intervention rate. The familiar blind mean is
 $-0.0444$, but the no-match/high-evidence cell is $-0.2918$ and the
 matched/high-evidence cell is $-0.0037$; the average is a mixture, not a property of
 the method. Second, the strict panel is not a clean overlap control. It also
-reduces mean intersection evidence from 20.1 to 3.9 votes, raises the zero-evidence
+reduces mean intersection-scope votes per candidate across the baseline top-5 pool
+from 20.1 to 3.9, raises the zero-evidence
 share from 7.1\,\% to 54.0\,\%, and leaves 51.8\,\% of answers unchanged against
-12.3\,\% on familiar. The disappearance of harm is consistent with removing the
-harmful subset, but the panel contrast cannot isolate overlap from evidence density.
+12.3\,\% on familiar. The strict panel still contains 48 tickets that meet the same
+structural and evidence criteria, but their average effect is near zero; the
+average harm is therefore not detected, not because the category is absent. The
+panel contrast cannot isolate overlap from evidence density.
 Third, tuning the baseline matters. The inherited Laplace cell ranks 23rd of 25 on
-the strict panel, and no configuration produces a gain that replicates across
-regimes. Similarity to a single recorded reply is not procedural correctness: two
+the strict panel. Several calibrated configurations attenuate but none eliminates
+the familiar blind loss; Backoff increases it, and stronger attenuation generally
+reduces the conditioned gain. Similarity to a single recorded reply is not
+procedural correctness: two
 experts do not confirm the automatic harm or benefit, they agree poorly
-(preference $\kappa=0.105$), and their familiar-arm preference is length-consistent
-but rater-dependent.
+(preference $\kappa=0.105$), and their familiar-arm correctness advantage is
+length-consistent but rater-dependent.
 
-The generated grid shows that the finalist was selected for conditioned gain, not
-for blind safety. On familiar data, EB+pool reduces the blind harm to $-0.0137$ and
+The finalist (EB $\kappa=2$, intersection, absolute) was selected on dev by the
+conditioned top-1 proxy on the familiar and duplicate panels; the strict panel was
+not used for selection. It was selected for conditioned gain, not for blind safety.
+On familiar data, EB+pool reduces the blind harm to $-0.0137$ and
 tuned Laplace to $-0.0229$, against $-0.0444$ for the finalist; on strict history
 the finalist keeps the largest conditioned effect ($+0.0093$ versus $+0.0014$ for
 EB+pool and $-0.0014$ for tuned Laplace). No configuration dominates, and the share
 of unchanged answers rises from 12.3\,\% to 24.6\,\% when EB+pool is used. The
 accurate summary is narrower than ``the judge decides the sign'': blind harm is
-concentrated in tickets without a structural anchor and with dense evidence; the
+concentrated in tickets without a structural match and with dense evidence; the
 panel contrast is confounded by evidence density; the conditioned gain is positive
-but imprecise; and calibration is a dial rather than a general repair.
-
-\subsection{What we do not claim}
-We do not claim a deployable improvement. The finalist still harms under blind
-feedback on the familiar panel and is neutral on strict history; no configuration
-produces a gain that replicates across regimes. We do not claim that the strict
-panel isolates procedure overlap, because it also changes evidence density and the
-intervention rate. The conditioned protocol uses historical resolutions and is a
-retrospective signal for historical pairs, not a claim that a new ticket's
-resolution is available. The feedback is simulated by an LLM judge,
-not collected from users. The findings come from one organizational corpus and one
-language; external validity is untested. The primary quality metric is similarity
-to one recorded reply, not verified resolution success, and per-ticket agreement
-between metrics and the experts is limited even when aggregate directions agree.
-The alternative-retriever comparison is matched on the feedback configuration but
-still uses one corpus and one generator. The secondary analyses (scope grid, formula
-ordering, negative results) are exploratory and are not used for confirmation. We do
-not evaluate a feasible gate on the revised panels; the earlier gate analysis is
-therefore not carried into this article, and we make no claim about gate
-performance.
-
-\subsection{Limitations}
-The corpus is a single enterprise in a single language. We did not run an external
-saturation replication because no public ticket corpus with comparable procedure
-labels and resolutions was available; the diagnostic is released for others to
-compute. The expert study uses 105 changed pairs, 35 per arm; with 2--13 discordant
-pairs per arm and expert it can detect only large differences. Both experts completed the sample, but their agreement is low
-(preference $\kappa=0.105$), so the combined estimate is descriptive rather than a
-consensus truth. The answer-only view omits team, service and subcategory context,
-so some expert uncertainty is caused by the design. Procedural correctness is not
-ticket resolution, and the automatic metric compares
-to one recorded reply. Feedback is simulated by an LLM judge, not collected from
-users. Routing labels are the recorded resolving team and the reply-derived intent
-class, so the results are label-conditional; a production system would need a
-predictor or a human routing step. Hosted-model drift is bounded by a frozen
-generation regime and hashed artifacts, not eliminated. BGE cosine is a secondary
-metric on the same generated answers, not an independent procedural label; BERTScore
-was not computed for the revision panels. The independent check is the expert
-assessment.
+but imprecise; and calibration changes the operating point rather than providing
+a general repair. We do not claim a deployable improvement, a clean overlap
+control, a resolution-aware vote for a new ticket, real user feedback, or a
+gold-standard expert criterion.
 
 \subsection{Threats to validity}
 \textbf{Construct validity.} Cosine similarity to a single reference reply is a
@@ -1405,7 +1530,9 @@ replies. The expert assessment reduces this threat but does not eliminate it: th
 expert judges procedural correctness from the ticket and the two replies, and the
 rubric is sensitive to answer length. The feedback judge is resolution-informed on
 historical pairs, so it measures procedural equivalence to a recorded resolution,
-not the usefulness of a reply to a new user.
+not the usefulness of a reply to a new user. BGE cosine is a secondary metric on the
+same generated answers, not an independent procedural label; BERTScore was not
+computed for the revision panels.
 
 \textbf{Internal validity.} The data regimes share the corpus and the generation
 regime, which strengthens within-study contrasts but limits causal isolation. The
@@ -1414,23 +1541,43 @@ ablation isolates the lift factors, not every possible confound. The split audit
 shows that the combined-hash split was not disjoint, but it does not prove
 that every remaining difference between panels is due to overlap. The matched
 retriever comparison holds the feedback configuration fixed, but it still uses one
-generator and one corpus.
+generator and one corpus. Hosted-model drift is bounded by a frozen generation
+regime and hashed artifacts, not eliminated.
 
 \textbf{External validity.} The corpus is one enterprise in one language; absolute
-effect sizes should not be transferred without re-validation. The saturation
-diagnostic is cheap and portable, and we release it so that others can compute it
-on their own feedback sources. The practical implications below are a set of
-hypotheses to test, not a general law.
+effect sizes should not be transferred without re-validation. We did not identify a
+public ticket corpus with comparable procedure labels and resolutions, so no
+external replication is reported. The saturation diagnostic is cheap and portable,
+and we release it so that others can compute it on their own feedback sources. The
+expert study uses 105 changed pairs, 35 per arm, with 2--15 discordant pairs per arm
+and expert; it can detect only large differences. Both experts completed the sample,
+but agreement is low, so the combined estimate is descriptive. The answer-only view
+omits routing context, and the routing labels are recorded outcomes rather than
+predictions; a production system would need a predictor or a human routing step.
+The practical implications below are a set of hypotheses to test, not a general law.
 
-\textbf{Statistical validity.} The MDE is run-specific and states the effect sizes
-the study could reliably detect; it is not an equivalence boundary. The familiar
-blind harm and the duplicate conditioned effect are above their MDEs and survive
-Holm correction; the strict conditioned effect and the strict protocol contrast do
-not. The zero-inflated outcome explains why the mean interval and the Wilcoxon test
-can disagree: the median is zero in most cells, and the mean is sensitive to the
-subset of answers that change. We therefore use the mean bootstrap as the primary
-statistic and the rank test as secondary, and report changed-only effects alongside
-the overall means.
+\textbf{Statistical validity.} The MDE is a design-sensitivity statement, not an
+equivalence boundary and not a second significance threshold. Family-wise tests,
+the paired t-test and the team-cluster bootstrap are reported in
+Section~\ref{sec:validation} and Supplementary Table~S1; cluster intervals are not
+multiplicity-adjusted tests. The point mass at zero and the offsetting changes in
+the familiar blind cell explain why the median can be near zero when the mean is
+not.
+
+\textbf{Selection overlap.} The finalist was selected on familiar and duplicate
+dev, but 161 of 427 strict evaluation tickets (37.7\,\%) also appear in those dev
+sets (77 familiar dev, 99 duplicate dev, 15 in both). The panels are therefore not
+independent of configuration selection: 89 familiar evaluation tickets (22.4\,\%)
+are duplicate dev and 93 duplicate evaluation tickets (23.4\,\%) are familiar dev.
+Excluding cross-dev tickets, familiar conditioned is $+0.0131$ $[+0.0013,+0.0255]$
+and familiar blind $-0.0367$ $[-0.0542,-0.0199]$; duplicate conditioned is
+$+0.0145$ $[+0.0037,+0.0258]$ and duplicate blind $-0.0203$ $[-0.0367,-0.0048]$.
+The strict conditioned estimate becomes $+0.0060$ $[-0.0034,+0.0161]$, with strict
+blind $-0.0002$ $[-0.0096,+0.0094]$ and strict reply similarity $+0.0033$
+$[-0.0060,+0.0133]$. The familiar and duplicate effects are robust to this
+exclusion, but the strict conditioned gain is not. We therefore describe the strict
+conditioned result as descriptive and do not claim a selection-independent gain
+(Supplementary Table~S8).
 
 \subsection{Practical implications}
 This article suggests a short checklist for teams that use feedback reranking.
@@ -1442,69 +1589,63 @@ evidence}: estimate the scope base rate from exactly the feedback rows that are
 admissible, and state the estimator. (3)~\emph{Tune the baseline}: compare against a
 tuned Laplace cell under a matched selection budget, not only against the inherited
 parameters. (4)~\emph{Add a reply-similarity baseline that uses no LLM judge}: if it
-matches the LLM judge, the judge may be buying overlap rather than procedure.
+matches the LLM judge, the judge's advantage may be explained by matching the
+recorded reply rather than by procedural information.
 (5)~\emph{Check a sample with experts}: use blinded A/B order, per-reply
 correctness, explicit ties and both-incorrect options, and a length control.
 (6)~\emph{Report the intervention rate}: an effect can disappear because the
 feedback stops changing answers rather than because it becomes safer. These are
 hypotheses to test on other corpora, not a guarantee.
 
-
+% ---- 11_conclusion.tex ----
 % ============================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 
-Blind feedback does not have a single effect on ticket resolution. On a random
+Blind feedback does not have a single effect on generated first replies. On a random
 split it harms generated replies on average, but the harm is concentrated in
 evaluation tickets that have no structural procedure match in the historical base
-and whose candidate pools carry dense feedback evidence; matched tickets are near
-neutral. The strict procedure-disjoint panel removes the harm, but it also removes
+and whose candidate pools carry dense feedback evidence; matched tickets with dense
+evidence are near neutral. The strict structurally disjoint panel shows no average
+cosine loss ($+0.001$), but the interval also permits small negative effects; it
+also removes
 most of the feedback evidence and most of the interventions, so the panel contrast
 cannot attribute the improvement to overlap alone. The conditioned effect is
-positive in every panel but small and imprecise; on the tickets shared by the
-familiar and strict panels the paired contrast includes zero. A pool-scaled variant
+positive in every panel but small and imprecise; on full strict history the
+estimate survives mean-based Holm correction, but not after excluding 161 strict
+tickets that were also development tickets in the selection panels, and on the
+tickets shared by the familiar and strict panels the paired contrast includes zero.
+A
+pool-scaled variant
 reduces blind harm but also reduces the conditioned gain, so calibration is a
 trade-off rather than a general repair. Two experts do not confirm harm or benefit
-on new procedures; they agree poorly (preference $\kappa=0.105$), and their
-familiar-procedure preference is rater-dependent and consistent with reply length.
+on strict-panel tickets; they agree poorly (preference $\kappa=0.105$), and their
+familiar-panel correctness advantage is rater-dependent and consistent with reply
+length.
 We conclude that random-split feedback results should report
-evidence density and intervention rate alongside structural overlap, that no tested
-configuration produces a gain that replicates across regimes, and that similarity
-to one recorded reply is not procedural correctness. The practical recipe is a set
+evidence density and intervention rate alongside structural overlap, that several
+calibrated configurations attenuate but none eliminates the familiar blind loss and
+Backoff increases it while stronger attenuation generally reduces the conditioned
+gain, and that similarity to one recorded reply is not a direct measure of procedural
+correctness. The practical recipe is a set
 of hypotheses to test in other corpora, not a general law. The open questions are
 how the findings transfer to a second organization, to real user feedback, and to
 a larger expert sample with routing context; the released artifacts and the frozen
 protocol make those replications directly comparable.
 
-
+% ---- 12_appendix.tex ----
 \appendix
 \section{Supplementary Analyses}
 \label{sec:appendix}
 
 \subsection{Seed robustness}
-Table~\ref{tab:seed} reports the strict-panel retrieval proxy across the five
+Supplementary Table~S3 reports the strict-panel retrieval proxy across the five
 group-aware splits for the three configurations that matter for the argument: the
 legacy Laplace lift, empirical Bayes with absolute scaling, and empirical Bayes with
-pool-relative scaling. The blind harm is significant in 4 of 5 legacy splits and in
-0 of 5 calibrated splits; the conditioned calibrated lift is significant in 2 of 5.
-The table is a robustness check, not a second generated panel.
-
-\Table[!btp](width=\textwidth){Strict-panel retrieval-level robustness across five
-group-aware splits (seed 42 plus four alternatives). Entries are mean top-1 proxy
-differences, with the range across seeds and the number of seeds significant at
-$p<.05$.\label{tab:seed}}{
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Protocol & Configuration & Mean change & Range & Significant \\
-\midrule
-Blind & Legacy Laplace & $-0.0084$ & $[-0.0116, -0.0046]$ & 4/5 \\
-Blind & EB $\kappa=2$, absolute & $-0.0030$ & $[-0.0069, -0.0001]$ & 1/5 \\
-Blind & EB $\kappa=2$, pool & $-0.0005$ & $[-0.0024, +0.0025]$ & 0/5 \\
-Conditioned & Legacy Laplace & $+0.0023$ & $[-0.0057, +0.0055]$ & 0/5 \\
-Conditioned & EB $\kappa=2$, absolute & $+0.0088$ & $[+0.0058, +0.0105]$ & 2/5 \\
-Conditioned & EB $\kappa=2$, pool & $+0.0055$ & $[+0.0029, +0.0078]$ & 1/5 \\
-\bottomrule
-\end{tabular}}
+pool-relative scaling. The blind harm is significant in 4 of 5 legacy splits, 1 of 5
+EB-absolute splits and 0 of 5 EB+pool splits; the conditioned calibrated lift is
+significant in at most 2 of 5. The table is a robustness check, not a second
+generated panel.
 
 \subsection{Overlap--evidence sensitivity}
 The two-by-two decomposition is stable to the evidence threshold. For thresholds of
@@ -1514,20 +1655,34 @@ $-0.037$ and $+0.004$. The threshold of 10 used in Table~\ref{tab:decomposition}
 close to the familiar-panel median of 11.9 votes; the sensitivity check varies it
 after the fact, so the decomposition is descriptive rather than pre-registered.
 
-\subsection{A concrete case}
-Ticket R-1130 has one intersection-scope observation (0.0 positive, 1.0 negative).
-The calibrated lift is bounded, the top-1 candidate is unchanged, and the generated
-reply is identical to the baseline ($\Delta=0$). Calibration does not force a change
-when the evidence does not justify one; this is why the calibrated distribution has
-a large mass at zero rather than a uniform positive shift.
+\subsection{Concrete cases}
+\emph{A blind failure.} Ticket R-1026 is an onboarding device-assignment request.
+The no-feedback ranking puts another onboarding ticket first, and the baseline reply
+reproduces the short reference pointer with cosine $0.905$. Blind feedback promotes
+a different, feedback-heavy onboarding ticket to the first position and produces a
+generic form-completion reply; cosine falls to $0.127$, a change of $-0.778$. The
+ticket has no prefix-group match with training, and every baseline top-5 candidate
+carries 13--14 intersection-scope votes. This is the harmful cell of
+Table~\ref{tab:decomposition} in a single ticket: dense evidence moves the ranking,
+and the moved-to procedure is plausible in tone but wrong for the request. The
+example is paraphrased and contains no personal data.
+
+\emph{A calibrated-neutral case.} Ticket R-1130 has one intersection-scope
+observation (0.0 positive, 1.0 negative). The calibrated lift is bounded, the top-1
+candidate is unchanged, and the generated reply is identical to the baseline
+($\Delta=0$). We observed no change; we cannot establish that an intervention would
+have been unjustified. This is why the calibrated distribution has a large mass at
+zero rather than a uniform positive shift. The two cases are illustrative, not a
+sampling of the distribution.
 
 \subsection{Reproduction and artifacts}
 \label{sec:repro}
 A third party can rerun three levels. (i) From the public repository, without
 confidential data: the aggregate tables and figures, the human-evaluation analysis
-from aggregate or raw ratings on premises, the unit tests, and the data-protocol
-validation on synthetic data. (ii) With the confidential corpus on premises: the
-full pipeline, retrieval panels and generated panels with an API key. (iii) With new
+from committed aggregate tables, the unit tests, and the data-protocol validation
+on synthetic data. (ii) With the confidential corpus and raw ratings on premises:
+the full pipeline, retrieval panels, generated panels with an API key, and
+reanalysis of the raw expert ratings. (iii) With new
 API calls: generation and judging can be repeated, but hosted models may drift; the
 generation regime and hashes are pinned rather than claiming bit-level
 reproducibility. The generator and judge are the \texttt{gpt-5.6-luna} model at
@@ -1541,41 +1696,8 @@ rows, with a global fallback. The repository includes the frozen run manifest, t
 table and figure generators, and a license file (MIT for code; CC BY 4.0 for
 documentation and aggregate tables; confidential data not released).
 
-\Table[!btp](width=\textwidth){Configuration parameters for the finalist and the
-ablation cells. $\pi_s$ is the mean judge score per scope over the allowed training
-rows, with a global fallback. All cells use top-5 context, a 100-candidate pool and
-the same allowed history. ``Dev-selected'' means the multiplier and cap were chosen
-on dev. For the generated check, tuned Laplace uses familiar conditioned $m=0.60$,
-cap $=0.15$; familiar blind $m=1.00$, cap $=0.05$; strict conditioned $m=1.00$,
-cap $=0.05$; and strict blind $m=0.40$, cap $=0.10$. The duplicate-panel proxy uses
-$m=0.60$, cap $=0.15$ for conditioned feedback.\label{tab:provenance}}{
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-Configuration & Scope & Lift & $\kappa$ & $\lambda$ & Scale & $m$ / cap \\
-\midrule
-Finalist              & Team$\cap$Class & EB      & 2 & --- & absolute & 0.80 / 0.20 \\
-EB + pool             & Team$\cap$Class & EB      & 2 & 1   & pool     & 0.80 / 0.20 \\
-EB + pool             & Team            & EB      & 2 & 1   & pool     & 0.80 / 0.20 \\
-Laplace + Backoff     & Backoff         & Laplace & --- & --- & absolute & 0.80 / 0.20 \\
-Legacy Laplace        & Team$\cap$Class & Laplace & --- & --- & absolute & 0.80 / 0.20 \\
-Tuned Laplace         & Team$\cap$Class & Laplace & --- & --- & absolute & dev-selected \\
-\bottomrule
-\end{tabular}}
-
-\Table[!btp](width=\textwidth){Median change in cosine [95\,\% ticket-level
-bootstrap CI] for the primary generated cells. The median is almost degenerate
-because most answers are unchanged; the mean intervals in Table~\ref{tab:generated}
-are the primary statement. Median intervals are reported here for the
-reviewer-requested mean/median comparison.\label{tab:median}}{
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Regime & Conditioned & Blind & Reply similarity \\
-\midrule
-Familiar  & $0.000$ $[0.000,0.000]$ & $-0.0001$ $[-0.0089,0.0000]$ & $0.000$ $[0.000,+0.0031]$ \\
-Duplicate & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ \\
-Strict    & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ \\
-\bottomrule
-\end{tabular}}
+Supplementary Table~S4 lists the per-cell configuration parameters, and
+Supplementary Table~S5 reports median intervals for all nine primary cells.
 
 \subsection{Exploratory analyses}
 The Appendix also records the analyses that are not used for confirmation. The
@@ -1585,8 +1707,8 @@ sign-based multi-action selection are reported with their mechanisms in the
 repository. These results map the boundaries of the method but are not used to
 support the main claim.
 
-
-\begin{thebibliography}{41}
+% ---- 13_bibliography.tex ----
+\begin{thebibliography}{43}
 
 \bibitem{b1} P. Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 33, 2020, pp. 9459--9474.
 
@@ -1654,6 +1776,10 @@ support the main claim.
 
 \bibitem{b22} C. Elkan, ``The foundations of cost-sensitive learning,'' in \emph{Proc. Int. Joint Conf. Artif. Intell. (IJCAI)}, 2001, pp. 973--978.
 
+\bibitem{b45} P. Lewis, P. Stenetorp, and S. Riedel, ``Question and answer test-train overlap in open-domain question answering datasets,'' in \emph{Proc. Conf. Eur. Chapter Assoc. Comput. Linguistics (EACL)}, 2021, pp. 1000--1008.
+
+\bibitem{b46} M. Fr\"obe, C. Akiki, M. Potthast, and M. Hagen, ``How train--test leakage affects zero-shot retrieval,'' in \emph{Proc. Int. Symp. String Process. Inf. Retrieval (SPIRE)}, 2022, pp. 147--161.
+
 \bibitem{b42} J. Chen, H. Lin, X. Han, and L. Sun, ``Benchmarking large language models in retrieval-augmented generation,'' in \emph{Proc. AAAI}, 2024, vol. 38, no. 16, pp. 17754--17762, doi: 10.1609/aaai.v38i16.29728.
 
 \bibitem{b43} N. Thakur, N. Reimers, A. R\"uckl\'e, A. Srivastava, and I. Gurevych, ``BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models,'' in \emph{Proc. NeurIPS Datasets and Benchmarks Track}, 2021.
@@ -1664,7 +1790,7 @@ support the main claim.
 
 \bibitem{b27} C.-Y. Lin, ``ROUGE: A package for automatic evaluation of summaries,'' in \emph{Proc. ACL Workshop Text Summarization Branches Out}, 2004, pp. 74--81.
 
-\bibitem{b25} S. Xiao, Z. Liu, P. Zhang, and N. Muennighoff, ``C-Pack: Packed resources for general Chinese embeddings,'' in \emph{Proc. ACM SIGIR}, 2024, pp. 641--649.
+\bibitem{b25} S. Xiao, Z. Liu, P. Zhang, N. Muennighoff, D. Lian, and J.-Y. Nie, ``C-Pack: Packed resources for general Chinese embeddings,'' in \emph{Proc. ACM SIGIR}, 2024, pp. 641--649.
 
 \bibitem{b26} T. Zhang, V. Kishore, F. Wu, K. Q. Weinberger, and Y. Artzi, ``BERTScore: Evaluating text generation with BERT,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2020.
 
@@ -1672,25 +1798,21 @@ support the main claim.
 
 \end{thebibliography}
 
-
+% ---- 14_bios.tex ----
 \section*{ACKNOWLEDGMENT}
-Large language model assistance (DeepSeek-V4.1 Flash, a variant within the
-DeepSeek-V4 model family \cite{b33}, run in max-reasoning mode via OpenRouter) was
-used for language editing throughout the manuscript. The LLM-judge feedback scoring
-central to the study's methodology is a described experimental component
-(Section~\ref{sec:data}), not AI-generated article text, and is cited at each point
-of use in the main text. All conceptual framing, analysis, and interpretation are
-the authors' own.
+Large language model assistance (including DeepSeek-V4.1 Flash, a variant within
+the DeepSeek-V4 model family \cite{b33}, run in max-reasoning mode via OpenRouter)
+was used for language editing, manuscript structuring and implementation support
+for analysis scripts. The LLM-judge feedback scoring central to the study's methodology
+is a described experimental component (Section~\ref{sec:data}), not AI-generated
+article text, and is cited at each point of use in the main text. All experimental
+design, data collection, results, conceptual framing, analysis and interpretation
+are the authors' own; all reported numbers were checked against the frozen
+artifacts.
 
-% TODO (Overleaf): add the three author photos. Replace
-%   \begin{IEEEbiography}{Name}
-% with
-%   \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{photo.jpg}}]{Name}
-% and upload the photos with the manuscript. The class inserts "PLACE PHOTO HERE"
-% when the optional photo argument is absent.
 \newpage
 
-\begin{IEEEbiography}{Domen Jer\v{s}ek} is completing an undergraduate degree in Applied
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{domen.JPG}}]{Domen Jer\v{s}ek} is completing an undergraduate degree in Applied
 Mathematics at the Faculty of Mathematics and Physics, University of Ljubljana,
 Slovenia, with expected completion in 2027. Since November 2024, he has worked in a
 student research capacity with the Artificial Intelligence Department (E3) at the
@@ -1701,12 +1823,12 @@ feedback-driven ranking for enterprise information systems.
 \end{IEEEbiography}
 
 
-\begin{IEEEbiography}{Blaž Kažič} is a researcher at the Artificial Intelligence Department (E3), Jožef Stefan Institute, Slovenia. He received a degree in electrical engineering from the University of Ljubljana and a Ph.D. in Information and Communication Technologies from the Jožef Stefan International Postgraduate School. His research spans machine learning, probabilistic modeling, and time-series forecasting, with applications in mobility, energy, and manufacturing. His current work focuses on retrieval-augmented generation, knowledge-grounded language models, and the evaluation of agentic systems, including the safety and reliability of language models.
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{blaz.jpg}}]{Blaž Kažič} is a researcher at the Artificial Intelligence Department (E3), Jožef Stefan Institute, Slovenia. He received a degree in electrical engineering from the University of Ljubljana and a Ph.D. in Information and Communication Technologies from the Jožef Stefan International Postgraduate School. His research spans machine learning, probabilistic modeling, and time-series forecasting, with applications in mobility, energy, and manufacturing. His current work focuses on retrieval-augmented generation, knowledge-grounded language models, and the evaluation of agentic systems, including the safety and reliability of language models.
 \end{IEEEbiography}
 
 
 
-\begin{IEEEbiography}{Klemen Kenda} is a researcher at the Artificial
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{klemen.jpg}}]{Klemen Kenda} is a researcher at the Artificial
 Intelligence Department (E3), Jožef Stefan Institute. He received his PhD in
 Information and Communication Technologies from the Jožef Stefan International
 Postgraduate School in 2024, following a diploma in physics from the University of

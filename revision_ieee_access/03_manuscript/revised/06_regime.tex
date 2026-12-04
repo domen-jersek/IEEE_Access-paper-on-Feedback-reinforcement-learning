@@ -4,24 +4,25 @@
 
 Table~\ref{tab:generated} and Figure~\ref{fig:generated} report generated-answer
 effects under the three data regimes with the frozen configuration (empirical Bayes,
-$\kappa=2$, Team$\cap$Class, absolute scaling). Blind feedback costs $-0.0444$
-$[-0.0606,-0.0285]$ on the familiar panel and becomes indistinguishable from zero
+$\kappa=2$, Team$\cap$Class, absolute scaling). Blind feedback changes cosine by
+$-0.0444$ $[-0.0606,-0.0285]$ on the familiar panel and becomes indistinguishable from zero
 under strict disjointness ($+0.0008$ $[-0.0063,+0.0084]$, $p=.86$). The direct
 protocol contrast falls from $+0.0549$ $[+0.0389,+0.0710]$ to $+0.0085$
 $[+0.0016,+0.0158]$. The conditioned effect is positive in every regime
 ($+0.0093$ to $+0.0149$); on the strict panel its cosine interval excludes zero
-while the rank test is marginal ($p=.066$), ROUGE-L is not significant, and the
-estimate lies below the study's 80\,\% MDE (0.0103). We therefore describe it as a
-small, metric-dependent effect, not as a confirmed gain.
+and the mean-based Holm test is significant ($p=.0285$), while the rank test is
+marginal ($p=.066$), ROUGE-L is not significant, and the estimate lies below the
+study's 80\,\% MDE (0.0103). We therefore describe it as a small, metric-dependent
+effect, not as a robust gain.
 
 \Table[!btp](width=\textwidth){Generated-answer cosine difference against the
 no-feedback baseline (paired, per ticket) under three data regimes and three
 evidence sources. Brackets are 95\,\% ticket-level paired bootstrap intervals. The
 finalist is empirical Bayes with $\kappa=2$, Team$\cap$Class scope and absolute
-scaling. The direct contrast is shown in Figure~\ref{fig:generated}b. Wilcoxon $p$
-for conditioned/blind: familiar .029/.00015, duplicate .002/.655, strict
-.066/.856. Holm-adjusted $p$ within the primary family: familiar .117/.001,
-duplicate .011/1.000, strict .197/1.000.\label{tab:generated}}{
+scaling. The direct contrast is shown in Figure~\ref{fig:generated}b. The
+reply-similarity column is the BGE variant (Section~\ref{sec:method}). Full
+Wilcoxon, mean-based and cluster-robust statistics are in Supplementary
+Table~S1.\label{tab:generated}}{
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Regime & $n$ & Conditioned & Blind & Reply similarity \\
@@ -36,21 +37,25 @@ Strict    & 427 & $+0.0093$ $[+0.0026, +0.0169]$ & $+0.0008$ $[-0.0063, +0.0084]
 structural overlap and feedback evidence. ``Match'' means that the evaluation
 ticket shares a 300-character reply opening with a training ticket under the
 prefix rule. ``High evidence'' means at least 10 intersection-scope votes on
-average across the top-5 candidates; the familiar-panel median is 11.9. Entries
-are mean change in cosine with 95\,\% ticket-level bootstrap intervals. The same
-decomposition for conditioned feedback has no comparable interaction: its four
-cells range from $-0.0038$ to $+0.0271$.
-Thresholds of 5, 15 and 20 votes give the same ordering
-(Appendix~\ref{sec:appendix}).\label{tab:decomposition}}{
+average across the \emph{baseline} (pre-reranking) top-5 candidates; the
+familiar-panel median is 11.9. Entries are mean change in cosine with 95\,\%
+ticket-level bootstrap intervals. BGE rows repeat the decomposition under the
+independent encoder. Structural match is a retrospective diagnostic because it
+uses the evaluation ticket's recorded reply. The conditioned interaction is
+$-0.022$ $[-0.074,+0.026]$ under MiniLM and $-0.014$ $[-0.038,+0.009]$ under BGE,
+so there is no comparable conditioned interaction. Thresholds of 5, 15 and 20
+votes give the same ordering (Appendix~B).\label{tab:decomposition}}{
 \scriptsize
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{Low evidence} & \multicolumn{2}{c}{High evidence} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
- & Change [95\,\% CI] & $n$ & Change [95\,\% CI] & $n$ \\
+ & & \multicolumn{2}{c}{Low evidence} & \multicolumn{2}{c}{High evidence} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & Encoder & Change [95\,\% CI] & $n$ & Change [95\,\% CI] & $n$ \\
 \midrule
-Structural match    & $-0.0217$ $[-0.0409,-0.0019]$ & 94  & $-0.0037$ $[-0.0220,+0.0139]$ & 157 \\
-No structural match & $+0.0043$ $[-0.0133,+0.0216]$ & 94  & $-0.2918$ $[-0.3556,-0.2270]$ & 53 \\
+Structural match    & MiniLM & $-0.0217$ $[-0.0409,-0.0019]$ & 94  & $-0.0037$ $[-0.0220,+0.0139]$ & 157 \\
+                    & BGE    & $-0.0069$ $[-0.0172,+0.0035]$ &     & $-0.0034$ $[-0.0124,+0.0063]$ &     \\
+No structural match                & MiniLM & $+0.0043$ $[-0.0133,+0.0216]$ & 94  & $-0.2918$ $[-0.3556,-0.2270]$ & 53 \\
+                    & BGE    & $-0.0042$ $[-0.0131,+0.0047]$ &     & $-0.1394$ $[-0.1691,-0.1087]$ &     \\
 \bottomrule
 \end{tabular}}
 
@@ -58,36 +63,68 @@ No structural match & $+0.0043$ $[-0.0133,+0.0216]$ & 94  & $-0.2918$ $[-0.3556,
 \centering
 \includegraphics[width=\textwidth]{revision_ieee_access/03_manuscript/figures/fig2_generated_effects.pdf}
 \caption{Generated-answer effects by data regime. (a)~Mean change in cosine against
-the no-feedback baseline for conditioned, blind and reply-similarity evidence; bars
-are 95\,\% ticket-level paired bootstrap intervals. (b)~Direct conditioned-minus-blind
-contrast on the same tickets. The blind harm on the familiar panel disappears on
-the strict panel, but the strict panel also removes most feedback evidence and most
+the no-feedback baseline for conditioned, blind and reply-similarity evidence;
+whiskers are 95\,\% ticket-level paired bootstrap intervals. (b)~Direct conditioned-minus-blind
+contrast on the same tickets. The familiar-panel blind loss is not detected on the
+strict panel, but the strict panel also removes most feedback evidence and most
 interventions (Section~\ref{sec:regime}).}
 \label{fig:generated}
 \end{figure*}
 
-The strict panel changes more than overlap. Mean intersection-scope evidence in the
-top-5 pool is 20.1 votes on the familiar panel, 10.0 on duplicate and 3.9 on strict;
+The strict panel changes more than overlap. Mean intersection-scope votes per
+candidate across the baseline top-5 pool (before reranking) are 20.1 on the familiar
+panel, 10.0 on duplicate and 3.9 on strict;
 the share of zero-evidence candidates is 7.1\,\%, 16.1\,\% and 54.0\,\%. The share
 of unchanged answers is 12.3\,\% (familiar blind), 25.4\,\% (duplicate blind) and
 51.8\,\% (strict blind); for conditioned feedback it is 22.6\,\%, 31.9\,\% and
 55.0\,\%. The panel contrast therefore mixes the removal of structural overlap with
 a large reduction in intervention rate. We report both rather than attributing the
-change to overlap alone. A matched high-evidence comparison points the same way:
+change to overlap alone. A high-evidence comparison points the same way:
 the strict panel has 48 tickets with at least 10 intersection votes, and their
 blind effect is $-0.0034$ $[-0.0373,+0.0283]$, against $-0.2918$
-$[-0.3556,-0.2270]$ for the 53 familiar no-match/dense tickets. At comparable
-evidence density, strict history does not produce the harm; this is a descriptive
-subgroup comparison, not a randomized contrast. An OLS model on the
+$[-0.3556,-0.2270]$ for the 53 familiar no-match/dense tickets. These 53 tickets
+are 13.3\,\% of the familiar panel but account for 87.5\,\% of its net aggregate
+blind loss. The two high-evidence groups are not identical: the familiar no-match
+group has mean evidence 26.2 (median 28.8), baseline cosine 0.777 and a 79.2\,\%
+top-1 change rate; the strict group has 18.9 (14.6), 0.757 and 70.8\,\%. The strict
+group does not show harm despite similar baseline quality and frequent intervention,
+although its evidence is less dense and it intervenes less often. This is a
+descriptive subgroup comparison, not a matched control or a randomized contrast.
+The two factors characterize the harmful subset but are not claimed to be a
+necessary or sufficient mechanism. Structural match is retrospective, because it
+requires the evaluation ticket's recorded reply; it is not a deployable routing
+feature. Evidence density is available at inference from the training feedback rows
+and the baseline pool.
+
+The 53 tickets are not one workflow. They span eight resolving teams (largest 17,
+then 8/8/8/7/3/1/1) and five intent classes (23 offboarding, 17 onboarding, 9 VPN,
+3 software, 1 absence). Excluding the largest team reduces the cell mean from
+$-0.292$ to $-0.205$ $[-0.278,-0.133]$; every leave-one-team-out estimate remains
+below $-0.13$. The cell also has the highest mean baseline cosine ($0.778$) and the
+shortest mean reference reply (377 characters), against 0.697/2256 for
+matched/high, 0.583/1368 for matched/low, and 0.513/577 for no-match/low. A strong
+baseline leaves less headroom, and short references may be more sensitive to
+wording changes; both remain possible contributors. A median split of the familiar
+panel places the loss in the high-baseline half ($-0.094$ $[-0.119,-0.069]$) rather
+than the low-baseline half ($+0.005$ $[-0.011,+0.021]$), so baseline quality is a
+marker of where the loss occurs. Because baseline cosine also appears in the
+outcome with a negative sign, this association is partly mathematical coupling and
+is not independent evidence of a mechanism. The cell is a diagnostic subgroup, not
+a causal isolation of baseline quality. Supplementary
+Tables~S6 and~S7 report the cell-level values and the full leave-one-team-out
+sequence.
+
+An OLS model on the
 familiar blind panel with match, high evidence and their interaction gives an
 interaction coefficient of $+0.314$ (ticket bootstrap 95\,\% CI $[+0.242,+0.386]$;
 group-cluster bootstrap $[+0.238,+0.383]$); the interaction is not an artefact of
 the marginal cells. A continuous version using $\log(1+\text{evidence})$ gives an
 interaction of $+0.107$ (SE $0.013$), with a no-match slope of $-0.099$ and a
 match slope of $+0.008$. On the 53 no-match/dense tickets, blind feedback changes
-the top-1 candidate on 42; the mean effect is $-0.355$ among changed tickets and
-$-0.049$ among the 11 unchanged ones. The harm is an intervention effect, not a
-uniform shift of the whole subgroup.
+the top-1 candidate on 42; the mean effect is $-0.355$ among changed top-1
+candidates and $-0.049$ among the 11 tickets whose top-1 candidate is unchanged.
+Top-1 changes are associated with larger losses; this is an association, not a
+causal intervention effect.
 
 The changed-only effects make the same point from the other side. On familiar data
 blind feedback changes 349 answers with a mean of $-0.0506$; on strict it changes
@@ -96,54 +133,66 @@ means are $+0.0135$ (familiar, 308 answers) and $+0.0207$ (strict, 192 answers).
 The overall strict conditioned effect is small partly because more than half of the
 answers do not change. The strict panel is a cleaner test of generalization, but it
 is not an isolated manipulation of procedure overlap. The duplicate blind mean is
-negative while its Wilcoxon $p$ is .655 because the median is zero and the mean is
-driven by the changed subset; the bootstrap interval for the mean is the primary
-statement, and the rank test is secondary.
+negative under the mean-based test ($p=.0039$ raw, Holm $p=.0156$), while its
+Wilcoxon $p$ is .655 because the median is zero and the mean is driven by the
+changed subset. The team-cluster bootstrap interval, however, includes zero
+($[-0.0603,+0.0093]$), so we treat this cell as suggestive rather than robust.
+The bootstrap interval for the mean is the primary statement, and the rank test is
+secondary.
 
-The reply-similarity baseline, which uses no LLM judge, is competitive only where
-procedure overlap remains. On the familiar panel it is at least as large as the
-conditioned judge ($+0.0143$ versus $+0.0105$); on the duplicate panel it is
-smaller ($+0.0081$ versus $+0.0149$); on the strict panel it is $+0.0026$ with an
-interval that includes zero, against $+0.0093$. A direct paired contrast on the
-same tickets makes this explicit: conditioned feedback is $+0.0067$
-$[+0.0004,+0.0133]$ above reply similarity on the strict panel, while the
-difference on the familiar panel is $-0.0038$ $[-0.0123,+0.0046]$.
+The reply-similarity baseline, which uses no LLM judge, is at least as large as
+the conditioned judge on the familiar panel ($+0.0143$ versus $+0.0105$), smaller
+on the duplicate panel ($+0.0081$ versus $+0.0149$), and near zero on the strict
+panel ($+0.0026$, interval includes zero, versus $+0.0093$). The pattern is
+consistent with overlap dependence, but the common-ticket contrast does not
+identify overlap as its cause. On the same tickets, conditioned feedback is
+$+0.0067$ $[+0.0004,+0.0133]$ above reply similarity on the strict panel, while
+the difference on the familiar panel is $-0.0038$ $[-0.0123,+0.0046]$.
 
 The across-panel contrasts must respect the tickets that occur in more than one
-panel. The familiar and strict evaluation sets share 117 tickets; an unpaired
-bootstrap treats them as independent and overstates the precision. On the common
-tickets, the blind effect is $-0.0713$ $[-0.1045,-0.0398]$ lower on strict history,
-the conditioned effect is $-0.0188$ $[-0.0440,+0.0054]$, and the reply-similarity
-advantage is $-0.0121$ $[-0.0347,+0.0115]$. We therefore do not claim that the
-conditioned gain is stable across regimes. The blind change is the only
-across-panel contrast whose interval excludes zero.
+panel. The familiar and strict evaluation sets share 117 tickets. An unpaired
+bootstrap does not estimate the paired contrast on these common tickets, so we
+report a paired bootstrap there. All three differences below are computed as
+familiar minus strict and refer to the same 117 tickets. For blind feedback the
+difference is $-0.0713$ $[-0.1045,-0.0398]$, meaning blind feedback is worse by
+0.0713 on familiar than on strict history. For conditioned feedback it is
+$-0.0188$ $[-0.0440,+0.0054]$, and for the reply-similarity advantage it is
+$-0.0121$ $[-0.0347,+0.0115]$. We therefore do not claim that the conditioned gain
+is stable across regimes. The blind difference is the only one whose interval
+excludes zero (mean-based $p=.0002$).
 
 Three families were fixed before adjustment (conditioned and blind across panels;
-reply similarity; protocol contrast) and Holm-corrected within family. Blind harm
-on the familiar panel survives ($p=.0009$); the conditioned effect on the familiar
-panel does not ($p=.1165$); the duplicate conditioned effect does ($p=.0106$); the
-strict conditioned effect does not ($p=.1965$). The duplicate conditioned effect is
-also above its run-specific MDE (0.0133), so there is one regime with a
-statistically supported positive effect. It does not replicate on strict history,
-where the effect is below its MDE. The strict protocol contrast survives
-($p=.0322$) but lies below its 80\,\% MDE (0.0101). The design is not powered to
-estimate an effect of that size precisely; we report it as small and imprecisely
-estimated, not as evidence of absence.
+reply similarity; protocol contrast) and Holm-corrected within family. Because the
+mean is the primary statistic, the primary test is a two-sided sign-flip
+randomization test on the per-ticket mean; the Wilcoxon test is secondary. In the
+primary family the mean-based Holm $p$-values are .0006 (familiar blind), .0156
+(duplicate blind), .835 (strict blind), .094 (familiar conditioned), .0085
+(duplicate conditioned) and .029 (strict conditioned). The strict conditioned
+effect therefore survives the test that matches the reported mean, although the
+rank test does not ($p=.1965$) and the estimate lies below its run-specific MDE
+(0.0103). ROUGE-L does not confirm it, so we call it small and metric-dependent
+rather than robust. The strict protocol contrast survives both corrections
+($p=.0177$ mean-based, $p=.0322$ rank) but is also below its MDE (0.0101). MDE is a
+design-sensitivity statement, not an additional significance threshold. Two results
+are above their MDE and survive both corrections: familiar blind harm and duplicate
+conditioned gain.
 
 At retrieval level the same pattern appears more strongly. The legacy Laplace
 conditioned top-1 proxy falls from $+0.034$ on the familiar panel to $+0.002$ on
 the strict panel and is significant in 0 of 5 group-aware splits; the calibrated
 lift keeps a small positive point estimate ($+0.009$, 2 of 5 splits). The retrieval
 proxy ranks configurations but does not certify significance. The confirmatory
-claims rest on generated answers and the expert assessment; the proxy is used to
-select and decompose configurations, and Section~\ref{sec:repair} reports a
-generated check of the main cells.
+claims rest on generated answers; the expert assessment is a validity check, not a
+confirmatory test. The proxy is used to select and decompose configurations, and
+Section~\ref{sec:repair} reports a generated check of the main cells.
 
 The interpretation is deliberately narrow. Blind harm is a property of a subset of
-the random-split data, not of blind feedback alone: it requires dense evidence and
-the absence of a structural anchor. The strict panel removes that subset and most
-of the intervention, so the average harm disappears. The conditioned effect is
-positive in every panel but small, metric-dependent and imprecise; we do not claim
-a stable gain. A deployment that expects new procedures should report evidence
-density and intervention rate, not only overlap, and should treat the conditioned
-gain as unconfirmed.
+the random-split data, not of blind feedback alone: it is concentrated where
+evidence is dense and no structural match is present. The strict panel does not
+contain the same subgroup: 48 strict tickets still meet both conditions, but their
+average effect is near zero. The strict panel also removes most of the
+intervention, so the average loss is no longer detected; we do not attribute that
+change to overlap alone. The conditioned effect is positive in every panel but small,
+metric-dependent and imprecise; we do not claim a stable gain. A deployment that
+expects structurally novel tickets should report evidence density and intervention rate, not
+only overlap, and should treat the conditioned gain as unconfirmed.

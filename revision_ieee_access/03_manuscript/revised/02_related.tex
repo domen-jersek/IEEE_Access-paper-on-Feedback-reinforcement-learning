@@ -28,32 +28,33 @@ often leaves implicit are the ones we make explicit: \emph{what the feedback sou
 knows}, and \emph{how its evidence is converted into a score}. Feedback in
 recommender systems, for instance, is known to carry popularity and base-rate bias
 \cite{b10}; we show an analogous pathology in judge-driven ticket feedback,
-identify its arithmetic cause, and reduce it without additional human labels. A second strand studies
+trace part of it to the lift arithmetic, and reduce it without additional human
+labels. A second strand studies
 implicit feedback and click models, where exposure and position bias must be
 corrected before interactions can be treated as relevance \cite{b34,b37}. Our
-setting removes exposure bias by judging every candidate in a pool, but it
-introduces a different pathology: the judge's evidence is sparse and zero-heavy,
-and the score construction amplifies that sparsity.
+setting reduces exposure bias within the retrieved pool by judging every candidate,
+but the original top-200 candidate selection still determines which historical
+pairs are judged. It also introduces a different pathology: the judge's evidence is
+sparse and zero-heavy, and the score construction amplifies that sparsity.
 
 \subsection{LLM-as-judge validity}
 Large language models are increasingly used as relevance and quality judges
 \cite{b11,b12,b35,b36}. Their known failure modes include position bias, verbosity
 bias, and self-preference \cite{b13,b14}. Our protocols differ from ordinary LLM
-judging in one decisive respect: the conditioned judge receives the historical
-resolution of the training query, which makes it a \emph{retrospective} judge: it
-scores a historical pair using known resolutions. It is deployable for historical
-pairs, because both tickets in the pair have known resolutions; the conditioned
-votes can be precomputed for the historical base. At inference on a new ticket,
-both protocols use those precomputed historical votes; the difference is that the
-conditioned judge also saw the historical query's resolution. The conditioned
-protocol is therefore a retrospective upper bound on what resolution-aware evidence
-can buy for historical pairs. What is unavailable is a resolution-aware vote about
-the new ticket itself. We therefore report both protocols side by side, state exactly
-what each judge and metric sees, and add an expert assessment of the generated
-answers (Section~\ref{sec:expert}). Judge agreement is usually reported in
-aggregate; per-ticket agreement between an independent judge and the automatic
-metric can be low, which we treat as a limitation of the measurement rather than as
-evidence against the aggregate signal.
+judging in what the judge sees. The conditioned judge receives the historical
+query's recorded reference and the candidate title, which makes it a
+\emph{retrospective} judge: it scores a historical pair using known replies. The
+blind judge receives neither. Because the conditioned judge also sees the
+candidate title, the protocol contrast compares two information configurations
+rather than isolating reference access alone. The signal is deployable for
+historical pairs because the votes are precomputed. What is unavailable is a
+resolution-aware vote about the new ticket itself, so the conditioned effect is
+not an estimate of deployment effectiveness on new tickets.
+We therefore report both protocols side by side and state exactly what each judge
+and metric sees. The
+generated answers are checked separately by two experts
+(Section~\ref{sec:expert}); we do not use an independent LLM judge in this article,
+and we make no claim about judge--human agreement.
 
 \subsection{Calibration, selective prediction, and abstention}
 Converting scores into calibrated quantities is a classical problem
@@ -61,14 +62,15 @@ Converting scores into calibrated quantities is a classical problem
 estimates built from few observations \cite{b18,b19,b38,b39}. Decision theory
 prescribes abstention when expected utility is negative \cite{b20}; selective
 prediction operationalizes this for classifiers \cite{b21}, and cost-sensitive
-learning makes the trade-off explicit \cite{b22}. Selective prediction is the natural
-frame for risk control, but we do not evaluate a feasible gate here. Bayesian
+learning makes the trade-off explicit \cite{b22}. We do not evaluate a gate or an
+abstention policy in this article, and we make no claim that calibration substitutes
+for control. Bayesian
 smoothing with a Beta or Dirichlet prior is standard in
 language modelling and information retrieval \cite{b18,b19}; our empirical-Bayes
 lift is a direct application of that idea to a per-candidate rate estimated from
 very few votes. We do not claim the smoother as a methodological contribution; the
 contribution is the demonstration that calibration is configuration-dependent and
-does not create a gain that replicates across regimes.
+does not remove the blind-harm trade-off.
 
 \subsection{Relationship to prior work}
 \label{sec:prior}
@@ -88,7 +90,7 @@ side by side. No text, tables or figures are reused; the overlap is limited to t
 cited background, and the connection is disclosed here as required for expanded
 conference versions.
 
-\Table[!btp](width=\textwidth){Relationship to the authors' prior conference
+\Table[!btp](width=\textwidth, topskip=8pt){Relationship to the authors' prior conference
 papers. This article shares the corpus and the base pipeline; the data-regime
 control, split audit, controlled repair, reply baseline, matched retrievers,
 statistical sensitivity analysis and expert evaluation are
@@ -104,13 +106,13 @@ Evaluation queries & --- & 250 leave-one-out & History-only 398/398/427; random 
 Judge & --- & gpt-4o-mini, conditioned only & gpt-5.6-luna, conditioned and blind; history only \\
 Feedback pairs & --- & 102,722 conditioned & 94,913 / 52,321 / 58,826 admissible \\
 Lift & --- & Laplace, $m=0.80$, cap $0.20$ & Tuned Laplace, EB, scaling, scope, backoff \\
-Procedure-disjoint & No & No & Versioned groups; duplicate and prefix panels; 5 seeds; combined-hash audit \\
+Structural disjointness & No & No & Versioned groups; duplicate and prefix panels; 5 seeds; combined-hash audit \\
 History-only evidence & No & No & Yes: index, BM25, feedback rows, priors \\
-Reply-similarity baseline & No & No & Exact and BGE reply similarity \\
+Reply-similarity baseline & No & No & Exact and BGE variants; BGE reported \\
 Matched retrievers & No & No & One configuration; dense, BM25, hybrid \\
 Human evaluation & No & No & 105 blinded items; two experts; low agreement \\
-Statistics & --- & Bootstrap CIs; no always-on significance & Pre-specified families, Holm, MDE, exact McNemar \\
-Main finding & Pipeline works & Conditioned feedback helps weak baselines; gates fail & Blind harm concentrated in no-match, evidence-dense tickets; panel contrast confounded by evidence density; calibration trade-off; expert and cosine diverge \\
+Statistics & --- & Bootstrap CIs; no always-on significance & Three Holm-corrected families (not preregistered); Wilcoxon and mean-based tests; MDE; exact McNemar \\
+Main finding & Pipeline works & Conditioned feedback $+0.004$ always-on; best in-sample pool gate $+0.017$; cosine gate fails ($r=0.24$) & Blind harm concentrated in no-match, evidence-dense tickets; panel contrast confounded by evidence density; calibration trade-off; expert and cosine diverge \\
 \bottomrule
 \end{tabularx}}
 
@@ -121,11 +123,18 @@ overlap between evaluation tickets and the historical base is rarely measured.
 A second confound is evidence density: a stricter data boundary can remove feedback
 rows and interventions, so a panel contrast may mix overlap with how often the
 signal acts. This makes ``feedback helps'' and ``feedback hurts'' results hard to
-reconcile.
-It is also rare to report where a control mechanism removes harm and where it
-merely removes no-ops. This paper separates the two axes experimentally and asks
-whether the gain survives a strict data boundary. A practical consequence,
-developed in Section~\ref{sec:repair}, is that calibration and control should be
+reconcile. Work on question-answering test--train overlap separates repeated
+questions and answers from genuinely novel examples \cite{b45}, and train--test
+leakage can change zero-shot retrieval comparisons \cite{b46}. Those studies
+establish overlap as an evaluation problem, but they do not vary the
+feedback-evidence boundary or measure generated replies. Our contribution is not
+the discovery of overlap; it is showing that the historical boundary changes
+structural overlap, evidence availability and the effect of reranking together.
+
+It is also rare to report whether a gain survives a strict data boundary. This
+paper measures both overlap and evidence density and reports a within-panel
+decomposition; the panel contrast itself is observational. A practical consequence,
+developed in Section~\ref{sec:repair}, is that calibration choices should be
 compared as tested configurations rather than assumed to be independent
 improvements.
 

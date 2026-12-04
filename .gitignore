@@ -49,3 +49,16 @@ study_bundle.zip
 revision_ieee_access/05_overleaf/
 revision_ieee_access/ACCESS_revision_overleaf.zip
 revision_ieee_access/ACCESS_revision.pdf
+
+# Local copies used to compile the IEEE Access class
+t1*.pfb
+t1*.tfm
+t1*.map
+t1*.fd
+logo.png
+notaglinelogo.png
+bullet.png
+access_revision.log
+paper.log
+paper.aux
+paper.out

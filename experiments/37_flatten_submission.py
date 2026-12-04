@@ -28,7 +28,6 @@ def main() -> int:
     mapping = {
         "revision_ieee_access/03_manuscript/figures/fig1_regime.pdf": "figures/fig1_regime.pdf",
         "revision_ieee_access/03_manuscript/figures/fig2_generated_effects.pdf": "figures/fig2_generated.pdf",
-        "revision_ieee_access/03_manuscript/figures/fig5_matched_retrievers.pdf": "figures/fig3_matched.pdf",
         "revision_ieee_access/03_manuscript/figures/fig4_lift_saturation.pdf": "figures/fig4_saturation.pdf",
         "revision_ieee_access/03_manuscript/figures/fig3_expert_evaluation.pdf": "figures/fig5_expert.pdf",
     }
@@ -45,8 +44,20 @@ def main() -> int:
         "revision_ieee_access/03_manuscript/figures/fig5_matched_retrievers.pdf": FIGS / "fig3_matched.pdf",
         "revision_ieee_access/03_manuscript/figures/fig4_lift_saturation.pdf": FIGS / "fig4_saturation.pdf",
         "revision_ieee_access/03_manuscript/figures/fig3_expert_evaluation.pdf": FIGS / "fig5_expert.pdf",
+        "revision_ieee_access/03_manuscript/figures/domen.JPG": FIGS / "domen.JPG",
+        "revision_ieee_access/03_manuscript/figures/blaz.jpg": FIGS / "blaz.jpg",
+        "revision_ieee_access/03_manuscript/figures/klemen.jpg": FIGS / "klemen.jpg",
     }.items():
         shutil.copy2(ROOT / src, dst)
+    shutil.copy2(
+        ROOT / "revision_ieee_access" / "03_manuscript" / "figures"
+        / "fig5_matched_retrievers.pdf",
+        FIGS / "fig5_matched_retrievers.pdf",
+    )
+
+    supp = ROOT / "revision_ieee_access" / "03_manuscript" / "supplementary"
+    shutil.copy2(supp / "supplementary.tex", OUT / "supplementary.tex")
+    shutil.copy2(supp / "supplementary.pdf", OUT / "supplementary.pdf")
     print(f"wrote {OUT}")
     return 0
 

@@ -1,0 +1,357 @@
+\documentclass[10pt]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[font=small,labelfont=bf]{caption}
+\graphicspath{{../revised/figures/}{figures/}}
+
+\title{Supplementary Material for\\When Blind Feedback Harms: Evidence Density,
+Procedure Overlap, and the Data Boundary in RAG for IT Support}
+\author{Domen Jer\v{s}ek, Bla\v{z} Ka\v{z}i\v{c}, and Klemen Kenda}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent This supplement reports the complete statistical tables, the per-rater
+expert detail behind Table~8, the seed-robustness and configuration provenance
+behind Tables~5--6, and the matched-retriever figure. The main article states the
+claims; the tables here supply the full numbers.
+\clearpage
+
+\section{Complete statistical inference}
+\label{sec:s1}
+
+Table~S1 reports every primary, reply-similarity and protocol-contrast cell. The
+mean is the primary estimand. The primary test is a two-sided sign-flip
+randomization test on the per-ticket mean, Holm-corrected within each family;
+the Wilcoxon test is secondary. We also report a paired $t$-test and a
+team-cluster bootstrap that resamples resolving teams. Holm correction is applied
+within each family separately. Values below $0.0001$ are shown as $0.0000$.
+
+\begin{table}[H]
+\centering
+\caption*{Table S1a. Descriptive statistics and design sensitivity. Entries are mean,
+median, standard deviation and minimum detectable effect at 80\,\% power for the
+paired per-ticket cosine difference. Families: A, conditioned and blind across
+panels; B, reply similarity; C, direct conditioned-minus-blind contrast.}
+\label{tab:s1a}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+Family & Panel & Source & $n$ & Mean & Median & SD & MDE \\
+\midrule
+A & Duplicate & Blind & 398 & $-0.021$ & +0.0000 & 0.149 & 0.021 \\
+A & Duplicate & Cond. & 398 & $+0.015$ & +0.0000 & 0.095 & 0.013 \\
+A & Familiar & Blind & 398 & $-0.044$ & $-0.0001$ & 0.161 & 0.023 \\
+A & Familiar & Cond. & 398 & $+0.010$ & +0.0000 & 0.106 & 0.015 \\
+A & Strict & Blind & 427 & $+0.001$ & +0.0000 & 0.078 & 0.011 \\
+A & Strict & Cond. & 427 & $+0.009$ & +0.0000 & 0.076 & 0.010 \\
+B & Duplicate & Reply & 398 & $+0.008$ & +0.0000 & 0.070 & 0.010 \\
+B & Familiar & Reply & 398 & $+0.014$ & +0.0000 & 0.099 & 0.014 \\
+B & Strict & Reply & 427 & $+0.003$ & +0.0000 & 0.073 & 0.010 \\
+C & Duplicate & C$-$B & 398 & $+0.036$ & +0.0000 & 0.153 & 0.022 \\
+C & Familiar & C$-$B & 398 & $+0.055$ & +0.0030 & 0.161 & 0.023 \\
+C & Strict & C$-$B & 427 & $+0.009$ & +0.0000 & 0.075 & 0.010 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption*{Table S1b. Inference for every primary cell. Wilcoxon and mean $p$-values are raw
+and Holm-adjusted within family; $t$ is the paired $t$-test; the cluster interval
+is a 95\,\% team-cluster bootstrap interval for the mean.}
+\label{tab:s1b}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+Family & Panel & Source & $p_{\mathrm{W}}$ & $p_{\mathrm{W,H}}$ &
+$p_{\mathrm{mean}}$ & $p_{\mathrm{mean,H}}$ & $p_t$ & $p_{t,\mathrm{H}}$ &
+Cluster CI \\
+\midrule
+A & Duplicate & Blind & 0.6552 & 1.0000 & 0.0039 & 0.0156 & 0.0044 & 0.0178 & $[-0.0603,+0.0093]$ \\
+A & Duplicate & Cond. & 0.0021 & 0.0106 & 0.0017 & 0.0085 & 0.0018 & 0.0088 & $[+0.0063,+0.0269]$ \\
+A & Familiar & Blind & 0.0002 & 0.0009 & 0.0001 & 0.0006 & 0.0000 & 0.0000 & $[-0.0816,-0.0023]$ \\
+A & Familiar & Cond. & 0.0291 & 0.1165 & 0.0468 & 0.0936 & 0.0496 & 0.0992 & $[-0.0008,+0.0204]$ \\
+A & Strict & Blind & 0.8560 & 1.0000 & 0.8348 & 0.8348 & 0.8328 & 0.8328 & $[-0.0061,+0.0092]$ \\
+A & Strict & Cond. & 0.0655 & 0.1965 & 0.0095 & 0.0285 & 0.0120 & 0.0359 & $[+0.0024,+0.0192]$ \\
+B & Duplicate & Reply & 0.0898 & 0.1797 & 0.0185 & 0.0370 & 0.0205 & 0.0411 & $[+0.0020,+0.0151]$ \\
+B & Familiar & Reply & 0.0092 & 0.0276 & 0.0031 & 0.0093 & 0.0044 & 0.0132 & $[+0.0045,+0.0218]$ \\
+B & Strict & Reply & 0.8430 & 0.8430 & 0.4709 & 0.4709 & 0.4649 & 0.4649 & $[-0.0007,+0.0063]$ \\
+C & Duplicate & C$-$B & 0.0024 & 0.0047 & 0.0001 & 0.0003 & 0.0000 & 0.0000 & $[+0.0029,+0.0831]$ \\
+C & Familiar & C$-$B & 0.0000 & 0.0000 & 0.0001 & 0.0003 & 0.0000 & 0.0000 & $[+0.0082,+0.0981]$ \\
+C & Strict & C$-$B & 0.0322 & 0.0322 & 0.0177 & 0.0177 & 0.0190 & 0.0190 & $[+0.0010,+0.0197]$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Expert assessment detail}
+\label{sec:s2}
+
+Table~S2 reports every per-rater cell behind Table~8, including baseline and
+feedback strict-correctness rates, discordant counts, exact McNemar $p$-values,
+lenient effects, and unsafe- and missing-step flags. E1 and E2 are the two
+blinded experts. The familiar arm is not a matched-only sample: 21 of its 35
+items have a structural match with training, 14 do not, 19 are high-evidence,
+and seven fall in the no-match/high-evidence cell that carries most of the
+automatic loss in Table~4.
+
+\begin{table}[H]
+\centering
+\caption*{Table S2. Per-rater expert assessment. ``Base'' and ``FB'' are the share of
+replies rated strictly correct. Discordant counts are baseline-only/feedback-only
+strict pairs. McNemar is the two-sided exact test. Lenient correctness counts
+``partially correct'' as correct. Unsafe and missing columns are baseline/feedback
+counts.}
+\label{tab:s2}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Arm & Expert & Base & FB & Strict diff. [95\,\% CI] & Discordant & McNemar $p$ &
+Lenient diff. [95\,\% CI] & Unsafe & Missing \\
+\midrule
+Familiar, blind & E1 & 0.647 & 0.794 & $+0.147$ $[0.000,+0.294]$ & 1/6 & .125 & $+0.118$ $[0.000,+0.265]$ & 2/3 & 0/0 \\
+                & E2 & 0.771 & 0.800 & $+0.029$ $[-0.200,+0.257]$ & 7/8 & 1.000 & $-0.029$ $[-0.200,+0.143]$ & 4/2 & 4/1 \\
+Strict, blind   & E1 & 0.545 & 0.515 & $-0.030$ $[-0.121,+0.061]$ & 2/1 & 1.000 & $-0.030$ $[-0.091,0.000]$ & 1/2 & 1/0 \\
+                & E2 & 0.882 & 0.794 & $-0.088$ $[-0.235,+0.059]$ & 5/2 & .453 & $-0.059$ $[-0.147,0.000]$ & 1/4 & 0/1 \\
+Strict, cond.   & E1 & 0.559 & 0.559 & $0.000$ $[-0.088,+0.088]$ & 1/1 & 1.000 & $+0.029$ $[-0.059,+0.147]$ & 3/3 & 0/0 \\
+                & E2 & 0.771 & 0.886 & $+0.114$ $[-0.057,+0.286]$ & 3/7 & .344 & $+0.057$ $[-0.057,+0.171]$ & 1/0 & 3/1 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Seed robustness}
+\label{sec:s3}
+
+Table~S3 reports the strict-panel retrieval proxy across the five group-aware
+splits for the three configurations that matter for the argument. The blind harm
+is significant in 4 of 5 legacy splits, 1 of 5 EB-absolute splits and 0 of 5
+EB+pool splits; the conditioned calibrated lift is significant in at most 2 of 5.
+The table is a robustness check, not a second generated panel.
+
+\begin{table}[H]
+\centering
+\caption*{Table S3. Strict-panel retrieval-level robustness across five group-aware splits
+(seed 42 plus four alternatives). Entries are mean top-1 proxy differences, with
+the range across seeds and the number of seeds significant at $p<.05$.}
+\label{tab:s3}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Protocol & Configuration & Mean change & Range & Significant \\
+\midrule
+Blind & Legacy Laplace & $-0.0084$ & $[-0.0116, -0.0046]$ & 4/5 \\
+Blind & EB $\kappa=2$, absolute & $-0.0030$ & $[-0.0069, -0.0001]$ & 1/5 \\
+Blind & EB $\kappa=2$, pool & $-0.0005$ & $[-0.0024, +0.0025]$ & 0/5 \\
+Conditioned & Legacy Laplace & $+0.0023$ & $[-0.0057, +0.0055]$ & 0/5 \\
+Conditioned & EB $\kappa=2$, absolute & $+0.0088$ & $[+0.0058, +0.0105]$ & 2/5 \\
+Conditioned & EB $\kappa=2$, pool & $+0.0055$ & $[+0.0029, +0.0078]$ & 1/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Configuration provenance}
+\label{sec:s4}
+
+Table~S4 lists the finalist and ablation cells. $\pi_s$ is the mean judge score
+per scope over the allowed training rows, with a global fallback. All cells use
+top-5 context, a 100-candidate pool and the same allowed history. ``Dev-selected''
+means the multiplier and cap were chosen on dev. For the generated check, tuned
+Laplace uses familiar conditioned $m=0.60$, cap $=0.15$; familiar blind $m=1.00$,
+cap $=0.05$; strict conditioned $m=1.00$, cap $=0.05$; and strict blind $m=0.40$,
+cap $=0.10$. The duplicate-panel proxy uses $m=0.60$, cap $=0.15$ for conditioned
+feedback.
+
+\begin{table}[H]
+\centering
+\caption*{Table S4. Configuration parameters for the finalist and the ablation
+cells. In Table~5, ``Cap'' is the share at the configuration's cap, measured on the
+raw lift before pool scaling; ``Zero'' is the share with exactly zero lift;
+``Ratio'' is $\mathrm{SD}(\text{lift})/\mathrm{SD}(\text{retrieval score})$; and
+$p$ is the paired Wilcoxon signed-rank test. Tuned Laplace uses $m=0.60$, cap
+$=0.15$ on the duplicate panel and $m=1.00$, cap $=0.05$ on the prefix panel,
+selected on dev; the finalist uses $\kappa=2$, absolute scaling, Team$\cap$Class,
+top-5 context and a 100-candidate pool.}
+\label{tab:s4}
+\small
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Configuration & Scope & Lift & $\kappa$ & $\lambda$ & Scale & $m$ / cap \\
+\midrule
+Finalist              & Team$\cap$Class & EB      & 2 & --- & absolute & 0.80 / 0.20 \\
+EB + pool             & Team$\cap$Class & EB      & 2 & 1   & pool     & 0.80 / 0.20 \\
+EB + pool             & Team            & EB      & 2 & 1   & pool     & 0.80 / 0.20 \\
+EB + pool + Backoff   & Backoff         & EB      & 2 & 1   & pool     & 0.80 / 0.20 \\
+Laplace + pool        & Team$\cap$Class & Laplace & --- & 1   & pool     & 0.80 / 0.20 \\
+Laplace + Backoff     & Backoff         & Laplace & --- & --- & absolute & 0.80 / 0.20 \\
+Legacy Laplace        & Team$\cap$Class & Laplace & --- & --- & absolute & 0.80 / 0.20 \\
+Tuned Laplace         & Team$\cap$Class & Laplace & --- & --- & absolute & dev-selected \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Median intervals}
+\label{sec:s5}
+
+Table~S5 reports median change in cosine with 95\,\% ticket-level bootstrap
+intervals for all nine primary cells. The median is almost degenerate because the
+outcome has a point mass at zero and, in the familiar blind cell, gains and losses
+offset: 87.7\,\% of answers change, but 37.4\,\% improve and 50.3\,\% worsen. The
+mean intervals in Table~3 are the primary statement.
+
+\begin{table}[H]
+\centering
+\caption*{Table S5. Median change in cosine [95\,\% ticket-level bootstrap CI] for the
+primary generated cells.}
+\label{tab:s5}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Regime & Conditioned & Blind & Reply similarity \\
+\midrule
+Familiar  & $0.000$ $[0.000,0.000]$ & $-0.0001$ $[-0.0089,0.0000]$ & $0.000$ $[0.000,+0.0031]$ \\
+Duplicate & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ \\
+Strict    & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ & $0.000$ $[0.000,0.000]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Subgroup robustness}
+\label{sec:s6}
+
+Table~S6 reports the four decomposition cells under both answer encoders, with
+mean baseline cosine and mean reference-reply length. Table~S7 reports the
+leave-one-team-out sensitivity of the 53-ticket harmful cell.
+
+\begin{table}[H]
+\centering
+\caption*{Table S6. Decomposition cells under MiniLM and BGE cosine, with baseline
+and final cosine, and reference length.}
+\label{tab:s6}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Source & Cell & $n$ & \multicolumn{3}{c}{MiniLM} & \multicolumn{3}{c}{BGE} & Ref. length \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+ & & & Base & $\Delta$ & Final & Base & $\Delta$ & Final & \\
+\midrule
+Blind & No match, low & 94 & 0.513 & $+0.0043$ & 0.517 & 0.746 & $-0.0042$ & 0.742 & 577 \\
+Blind & No match, high & 53 & 0.777 & $-0.2918$ & 0.486 & 0.857 & $-0.1394$ & 0.717 & 377 \\
+Blind & Match, low & 94 & 0.583 & $-0.0217$ & 0.561 & 0.779 & $-0.0069$ & 0.772 & 1368 \\
+Blind & Match, high & 157 & 0.697 & $-0.0037$ & 0.694 & 0.839 & $-0.0034$ & 0.836 & 2256 \\
+Cond. & No match, low & 94 & 0.512 & $-0.0038$ & 0.509 & 0.746 & $-0.0033$ & 0.743 & 577 \\
+Cond. & No match, high & 53 & 0.777 & $+0.0271$ & 0.805 & 0.857 & $+0.0103$ & 0.867 & 377 \\
+Cond. & Match, low & 94 & 0.583 & $+0.0065$ & 0.589 & 0.779 & $+0.0097$ & 0.789 & 1368 \\
+Cond. & Match, high & 157 & 0.697 & $+0.0157$ & 0.713 & 0.839 & $+0.0092$ & 0.848 & 2256 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption*{Table S7. Leave-one-team-out sensitivity of the familiar no-match,
+high-evidence cell. Each row drops one resolving team.}
+\label{tab:s7}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Dropped team & Dropped $n$ & Remaining $n$ & Mean [95\,\% CI] \\
+\midrule
+(GI-UX) File \& Print & 17 & 36 & $-0.205$ $[-0.278,-0.133]$ \\
+(GI-UX) Group & 8 & 45 & $-0.270$ $[-0.336,-0.202]$ \\
+(LF) IT Office Access Italy & 8 & 45 & $-0.280$ $[-0.352,-0.208]$ \\
+(GI-UX) Network Access & 8 & 45 & $-0.346$ $[-0.407,-0.282]$ \\
+(GI-IaaS) Backend Application Srv. \& Project Support & 7 & 46 & $-0.307$ $[-0.376,-0.237]$ \\
+(GI-IaaS) Development Platform & 3 & 50 & $-0.308$ $[-0.373,-0.243]$ \\
+(GI-SaaS) Salesforce & 1 & 52 & $-0.300$ $[-0.363,-0.238]$ \\
+(GI-IaaS) Network On-Prem (LAN,WLAN,WAN 2nd level) & 1 & 52 & $-0.298$ $[-0.361,-0.234]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Matched retrievers}
+\label{sec:s7}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig5_matched_retrievers.pdf}
+\caption*{Fig. S1. Change in top-1 proxy under one configuration (EB $\kappa=2$,
+pool-relative scaling $\lambda=1$, Team$\cap$Class) for dense MiniLM, BM25 and
+hybrid RRF. Whiskers are 95\,\% bootstrap intervals. Baseline top-1 proxy is
+0.762/0.709/0.748 (familiar) and 0.610/0.605/0.608 (strict). The matched
+comparison does not establish a monotone relationship between retriever strength
+and feedback gain.}
+\label{fig:s1}
+\end{figure}
+
+\section{Selection overlap}
+\label{sec:s8}
+
+Table~S8 reports the intersections between each evaluation set and the
+development sets used to select the finalist. Familiar evaluation overlaps
+duplicate dev for 89/398 tickets (22.4\,\%), duplicate evaluation overlaps familiar
+dev for 93/398 tickets (23.4\,\%), and strict evaluation overlaps familiar or
+duplicate dev for 161/427 tickets (37.7\,\%; 77 familiar dev, 99 duplicate dev, 15
+both). The table also reports the sensitivity estimate after excluding these
+cross-dev tickets.
+
+\begin{table}[!t]
+\centering
+\caption*{Table S8. Selection-overlap sensitivity. Each row removes evaluation
+tickets that were development tickets in the other panels used to select the
+finalist. Entries are mean top-1 proxy change [95\,\% ticket-level bootstrap CI].}
+\label{tab:s8}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Panel & Source & Cross-dev $n$ & Full [95\,\% CI] & Excluding [95\,\% CI] \\
+\midrule
+Familiar  & Cond. & 89  & $+0.0105$ $[+0.0005,+0.0212]$ & $+0.0131$ $[+0.0013,+0.0255]$ \\
+Familiar  & Blind & 89  & $-0.0444$ $[-0.0606,-0.0285]$ & $-0.0367$ $[-0.0542,-0.0199]$ \\
+Familiar  & Reply & 89  & $+0.0143$ $[+0.0047,+0.0242]$ & $+0.0171$ $[+0.0056,+0.0291]$ \\
+Duplicate & Cond. & 93  & $+0.0149$ $[+0.0059,+0.0246]$ & $+0.0145$ $[+0.0037,+0.0258]$ \\
+Duplicate & Blind & 93  & $-0.0214$ $[-0.0367,-0.0073]$ & $-0.0203$ $[-0.0367,-0.0048]$ \\
+Duplicate & Reply & 93  & $+0.0081$ $[+0.0016,+0.0152]$ & $+0.0112$ $[+0.0038,+0.0192]$ \\
+Strict    & Cond. & 161 & $+0.0093$ $[+0.0026,+0.0169]$ & $+0.0060$ $[-0.0034,+0.0161]$ \\
+Strict    & Blind & 161 & $+0.0008$ $[-0.0063,+0.0084]$ & $-0.0002$ $[-0.0096,+0.0094]$ \\
+Strict    & Reply & 161 & $+0.0026$ $[-0.0039,+0.0097]$ & $+0.0033$ $[-0.0060,+0.0133]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Expert rubric}
+\label{sec:s9}
+
+The written instructions asked the experts to rate each reply independently before
+choosing a preference, using the ticket text and the two replies only. The rubric
+was:
+\begin{itemize}
+\item \textbf{Correct:} the reply describes the procedure that resolves the ticket
+and is directly usable.
+\item \textbf{Partially correct:} the reply is relevant but omits a required step or
+contains a non-critical error.
+\item \textbf{Incorrect:} the reply describes the wrong procedure or contains a
+wrong or unsafe step.
+\item \textbf{Cannot judge:} the ticket or reply lacks the information needed to
+decide.
+\end{itemize}
+For each reply the expert also marked a wrong or unsafe step and a missing required
+step. After both sides were rated, the expert chose A better, B better, equal, both
+incorrect, or cannot judge. Two private practice items were completed before the
+scored sample; they were not included in the analysis.
+
+\end{document}

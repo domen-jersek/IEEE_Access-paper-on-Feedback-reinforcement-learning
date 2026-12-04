@@ -479,6 +479,7 @@
         \begin{table}[#1]%
         \centering%
         \renewcommand\arraystretch{\tab@arraystretch}%
+        \vspace*{\tab@topskip}%
         \centerline{\parbox{\tab@width}{\caption{#3}}}%\par%
         \ifx\tab@resize\tab@excl%
           {\tablebodyfont#4}%
@@ -490,6 +491,7 @@
         \begin{table*}[#1]%
         \centering%
         \renewcommand\arraystretch{\tab@arraystretch}%
+        \vspace*{\tab@topskip}%
         \centerline{\parbox{\tab@width}{\caption{#3}}}%\par%
         \ifx\tab@resize\tab@excl%
           {\tablebodyfont#4}%

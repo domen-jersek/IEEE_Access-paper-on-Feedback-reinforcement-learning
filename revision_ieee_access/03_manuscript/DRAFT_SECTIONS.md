@@ -375,8 +375,9 @@ precisely. We describe them as small and imprecise, not as evidence of absence. 
 equivalence claim would require a pre-specified margin and a corresponding test;
 we do not make one. Three families were fixed before adjustment (conditioned and
 blind across panels; reply similarity; protocol contrast) and Holm-corrected within
-family. The strict conditioned effect does not survive (p=.1965); the strict
-protocol contrast does (p=.0322) but lies below its MDE.
+family. The strict conditioned effect survives the mean-based correction
+(p=.0285) but not the rank correction (p=.1965); the strict protocol contrast
+survives both (p=.0177 mean-based, p=.0322 rank) but lies below its MDE.
 
 \subsection{Cost}
 End-to-end generation takes 0.48--0.87 seconds per request on CPU, with two

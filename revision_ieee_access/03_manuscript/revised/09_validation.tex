@@ -17,8 +17,10 @@ significant and in the same direction. On strict history the BGE conditioned eff
 is $+0.0041$ $[+0.0004,+0.0080]$ and the blind effect is $+0.0006$
 $[-0.0028,+0.0042]$. The BGE interval excludes zero for the strict conditioned cell,
 but its rank test is marginal ($p=.056$), so we do not treat it as a second
-confirmation. It does remove the concern that the sign is an artefact of using
-MiniLM for both retrieval and evaluation.
+confirmation. It reduces the concern that the sign is an artefact of using MiniLM
+for both retrieval and evaluation; it does not eliminate the underlying
+reference-similarity problem, because both metrics still compare with one recorded
+reply.
 
 Five group-aware splits were generated for each structural rule. On the strict
 panel the legacy Laplace blind proxy is negative and significant in 4 of 5 splits.
@@ -28,31 +30,58 @@ in 0 of 5; EB absolute is positive in all five (mean $+0.0088$, range $+0.0058$ 
 $+0.0105$) and significant in 2 of 5; EB+pool is positive in all five (mean
 $+0.0055$, range $+0.0029$ to $+0.0078$) and significant in 1 of 5. The generated
 panels use seed 42; the other seeds test the retrieval-level conclusion and are not
-a second set of generated answers. The direction of the blind result is stable
-across seeds; the conditioned result is small enough that seed variation matters.
+a second set of generated answers. The blind direction is configuration-dependent
+across seeds: legacy Laplace is negative in all five splits and significant in four,
+EB absolute is negative in all five but significant in one and its range approaches
+zero without crossing it, and EB+pool is centered near zero and significant in none. The conditioned
+retrieval proxy is positive in all five calibrated splits but significant in at most
+two, so seed variation matters for its magnitude.
 
-Median intervals are almost degenerate because most answers are unchanged. The
-median change [95\,\% CI] is $0.000$ $[0.000,0.000]$ for familiar conditioned,
-$-0.0001$ $[-0.0089,0.0000]$ for familiar blind, and $0.000$ $[0.000,0.000]$ for
-strict conditioned; Table~\ref{tab:median} reports all nine cells, which are
-similarly concentrated at zero. We therefore use the mean bootstrap as the primary
-statistic and report the median to make the zero-inflation explicit, not as a test
-of the effect.
+Median intervals are almost degenerate because the outcome has a point mass at
+zero and, in several cells, gains and losses offset. The familiar blind cell is
+the clearest case: 87.7\,\% of answers change, but 37.4\,\% improve and 50.3\,\%
+worsen, so the median change is near zero. The strict cells have a genuine
+unchanged majority (51.8\,\% blind and 55.0\,\% conditioned); the duplicate cells
+do not (25.4\,\% and 31.9\,\%). The median change [95\,\% CI] is $0.000$
+$[0.000,0.000]$ for familiar conditioned, $-0.0001$ $[-0.0089,0.0000]$ for
+familiar blind, and $0.000$ $[0.000,0.000]$ for strict conditioned;
+Supplementary Table~S5 reports all nine cells. We therefore use the mean bootstrap
+as the primary statistic and report the median to make the point mass and the
+offsetting changes explicit, not as a test of the effect.
 
 \subsection{Power and multiplicity}
 The minimum detectable effect at 80\,\% power is 0.0103 for the strict conditioned
 cosine effect and 0.0101 for the strict protocol contrast. The observed values are
-0.0093 and 0.0085, so the design is not powered to estimate effects of that size
-precisely. We describe them as small and imprecise, not as evidence of absence. An
+0.0093 and 0.0085, so their magnitudes are estimated with limited precision. We
+describe them as small and imprecise; an MDE is a design-sensitivity statement, not
+an equivalence boundary and not an additional significance threshold. An
 equivalence claim would require a pre-specified margin and a corresponding test; we
-do not make one. Three families were fixed before adjustment (conditioned and blind
-across panels; reply similarity; protocol contrast) and Holm-corrected within
-family. The strict conditioned effect does not survive ($p=.1965$); the strict
-protocol contrast does ($p=.0322$) but lies below its MDE. Two primary results are
-both Holm-significant and above their MDE: familiar blind harm ($p=.0009$) and
-duplicate conditioned gain ($p=.0106$). The latter does not replicate on strict
-history, where the conditioned effect is below its MDE. The conclusion is therefore
-that no gain replicates across regimes, not that no positive result exists.
+do not make one.
+
+Three families were fixed before adjustment (conditioned and blind across panels;
+reply similarity; protocol contrast) and Holm-corrected within family. Because the
+mean is the primary statistic, we report a two-sided sign-flip randomization test
+on the per-ticket mean (10,000 flips, fixed seed) and Holm-correct it within each
+family; the Wilcoxon test is retained as a secondary rank check. In the primary family the
+mean-based Holm $p$-values are .0006 (familiar blind), .0156 (duplicate blind),
+.835 (strict blind), .094 (familiar conditioned), .0085 (duplicate conditioned)
+and .029 (strict conditioned). The paired t-test agrees with the mean-based test
+on every cell's significance before and after Holm correction. The team-cluster
+bootstrap is more conservative: familiar blind $[-0.0816,-0.0023]$, duplicate
+conditioned $[+0.0063,+0.0269]$, strict conditioned $[+0.0024,+0.0192]$ and the
+strict protocol contrast $[+0.0010,+0.0197]$ still exclude zero, while duplicate
+blind $[-0.0603,+0.0093]$ and familiar conditioned $[-0.0008,+0.0204]$ do not. We
+therefore treat the duplicate blind mean as suggestive rather than robust. The
+strict conditioned effect survives the mean-based correction, while the rank test
+does not ($p=.1965$); ROUGE-L does not confirm it, and it lies below its MDE. We
+describe it as small and metric-dependent, not as a robust gain. The strict protocol contrast survives both corrections
+($p=.0177$ mean-based, $p=.0322$ rank) and lies below its MDE. Two results are above
+their MDE and survive both corrections: familiar blind harm and duplicate
+conditioned gain. The duplicate blind effect is also negative under the mean test
+(Holm $p=.0156$) but has a zero median and a non-significant rank test ($p=.655$);
+the mean interval is the primary statement, and the rank test does not turn a
+significant mean into evidence of no effect. The limits of these analyses are
+collected in Section~\ref{sec:discussion}.
 
 \subsection{Cost}
 Table~\ref{tab:cost} reports end-to-end generation cost from the frozen runs.
@@ -65,10 +94,10 @@ calibrated lift adds no model call at inference; its cost is the offline feedbac
 construction. Feedback construction is a separate one-off cost: each protocol
 judged 175,600 pairs (878 queries $\times$ 200 candidates). The conditioned run
 took 17.2 hours and the blind run 17.0 hours wall-clock in the same hosted-API
-setup. Monetary cost depends on the provider's price at run time and was not
-recorded in the artifacts; the call count and wall-clock time are reported so that
-it can be recomputed. The generation cost is compatible with batch first-reply
-generation; it is not a real-time guarantee.
+setup. Monetary cost depends on the provider's price and on token consumption.
+Token counts were not recorded in the artifacts, so we report call counts and
+wall-clock time only and do not reconstruct a monetary cost. The generation cost
+is compatible with batch first-reply generation; it is not a real-time guarantee.
 
 \Table[!btp](width=\textwidth){End-to-end generation cost from the frozen runs.
 Seconds is wall-clock over the whole run with six concurrent requests; s/request is
@@ -78,7 +107,7 @@ across methods are served from the response cache. Feedback-database preparation
 a separate one-off cost.\label{tab:cost}}{
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Regime / source & Queries & Requests & Seconds & s/request \\
+Regime / source & Queries & Requests & Seconds & Amortized s/req \\
 \midrule
 Familiar / conditioned    & 398 & 709 & 616.6 & 0.87 \\
 Familiar / blind          & 398 & 749 & 363.0 & 0.48 \\
@@ -92,14 +121,4 @@ Strict / reply sim.       & 427 & 611 & 436.5 & 0.71 \\
 \bottomrule
 \end{tabular}}
 
-\subsection{What is not validated}
-This article does not have an external corpus, a second organization, or real user
-feedback. It has two expert raters, but their agreement is low (preference
-$\kappa=0.105$), so the expert check is a validity check, not a gold standard. BGE
-cosine is a secondary metric on the same generated answers; it is not a procedural
-ground truth. BERTScore was not computed for the revision panels. The automatic
-metric compares to one recorded reply,
-and the routing labels are recorded outcomes rather than predictions. Hosted models
-can drift; the generation regime and hashes are pinned, but bit-level
-reproducibility is not claimed. These are limits on generalization and measurement,
-not implementation details, and Section~\ref{sec:discussion} states them as such.
+

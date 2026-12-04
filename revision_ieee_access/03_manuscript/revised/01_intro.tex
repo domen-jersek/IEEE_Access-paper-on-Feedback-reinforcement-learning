@@ -18,13 +18,14 @@ missing feedback with large language model (LLM) judges and treat the judge's
 information as an experimental variable.
 
 A random-split evaluation of this pipeline reveals a striking pattern. The same
-fine-scope reranking improves generated first replies when the judge sees the
-historical resolution, and harms them when the judge sees only the ticket. The
-natural reading is that blind feedback is unsafe. We show that this average is a
-mixture. On 1,595 enterprise tickets, the harm is concentrated in evaluation
-tickets that have no structural procedure match in the historical base and whose
-candidate pools carry dense feedback evidence. Tickets with a structural match
-are near neutral. The average is therefore not a property of blind feedback
+fine-scope reranking improves generated first replies when the conditioned judge
+sees the historical reference and candidate title, and harms them when the blind
+judge sees neither but still sees the candidate's recorded reply. The natural
+reading is that blind feedback is unsafe. We show that this average is a mixture.
+On 1,595 enterprise tickets, the harm is concentrated in evaluation tickets that
+have no structural match in the historical base and whose candidate pools carry
+dense feedback evidence. Tickets with a structural match and dense evidence are
+near neutral. The average is therefore not a property of blind feedback
 alone; it is a property of the tickets on which the signal acts.
 
 The paper asks two questions. First, does the effect survive when evaluation
@@ -41,55 +42,28 @@ training-only BM25 statistics, feedback rows with both endpoints in training, an
 priors estimated from exactly those rows. The strict panel is the primary control;
 the familiar panel reproduces the random-split setting.
 
-Under strict disjointness, blind feedback no longer harms: the familiar-panel
-effect of $-0.0444$ becomes $+0.0008$ (p=.86). But the strict panel is not only an
-overlap manipulation. It reduces the mean intersection-scope evidence of the
-top-5 pool from 20.1 to 3.9 votes, raises the share of zero-evidence candidates
-from 7.1\,\% to 54.0\,\%, and leaves 51.8\,\% of answers unchanged against
-12.3\,\% on the familiar panel. The panel contrast therefore cannot attribute the
-disappearance to overlap alone. Within the familiar panel, the decomposition is
-sharper: blind feedback is neutral on tickets with a structural match
-($-0.0037$ $[-0.0220,+0.0139]$, high evidence) and severely harmful on tickets
-without a match and with dense evidence ($-0.2918$ $[-0.3556,-0.2270]$). Blind
-harm needs both the absence of a structural anchor and enough feedback evidence
-to intervene.
-
-The conditioned effect is positive in every regime ($+0.0093$ to $+0.0149$), but
-the overall effect is small and imprecise. On the 117 tickets shared by the
-familiar and strict panels, the paired difference is $-0.0188$
-$[-0.0440,+0.0054]$, so we do not claim that the conditioned gain is stable across
-regimes. Among tickets whose answer actually changes, the strict conditioned
-effect is $+0.0207$; the overall $+0.0093$ is diluted by the 55.0\,\% unchanged
-answers. A reply-similarity baseline that uses no LLM judge matches the
-conditioned judge on the familiar panel ($+0.0143$ versus $+0.0105$) but not on
-the strict panel ($+0.0026$ versus $+0.0093$); the paired strict difference is
-$+0.0067$ $[+0.0004,+0.0133]$ in favor of the judge.
-
-The frozen finalist is the empirical-Bayes configuration ($\kappa=2$,
-Team$\cap$Class, absolute scaling) used in Table~\ref{tab:generated} and in the
-expert study. A generated grid shows that it is not a general harm-removal
-configuration. On familiar data, EB with pool scaling reduces the blind harm to
-$-0.0137$ and tuned Laplace to $-0.0229$, against $-0.0444$ for the finalist; on
-strict history the finalist keeps the largest conditioned effect ($+0.0093$
-versus $+0.0014$ and $-0.0014$). No configuration removes the blind harm and
-preserves the conditioned gain. The share of unchanged answers rises from
-12.3\,\% for the finalist to 24.6\,\% for EB+pool, so the reduction in harm is
-also a reduction in intervention size. Calibration is a dial, not a fix.
+Under strict disjointness the average blind effect is indistinguishable from zero
+($+0.0008$, $p=.86$), but the strict panel also reduces mean intersection-scope
+evidence from 20.1 to 3.9 votes per candidate and leaves most answers unchanged.
+The contrast therefore does not isolate overlap. Within the familiar panel, the
+harm is concentrated in tickets with no structural match and dense evidence;
+these 53 tickets are 13.3\,\% of the panel but account for 87.5\,\% of its net
+blind loss. Conditioned feedback is positive in all regimes but small. On strict
+history it survives mean-based correction, and the paired common-ticket contrast
+includes zero. A generated grid over six
+configurations shows that several calibrated configurations attenuate but none
+eliminates the familiar blind loss; Backoff increases it, and stronger
+attenuation generally reduces the conditioned gain. Calibration changes the
+operating point; it is not a general repair.
 
 A blinded expert assessment of 105 changed pairs completes the picture. Two
-support engineers each rated all 105 items. On new procedures neither expert
-confirms a difference between baseline and feedback: Alberto's strict-blind
-difference is $-0.030$ $[-0.121,+0.061]$ and Timothy's is $-0.088$
-$[-0.235,+0.059]$; for strict conditioned the values are $0.000$
-$[-0.088,+0.088]$ and $+0.114$ $[-0.057,+0.286]$. On familiar procedures Alberto
-prefers feedback by $+0.147$ $[0.000,+0.294]$ and Timothy by $+0.029$
-$[-0.200,+0.257]$; both feedback replies are 173 characters longer, the length
-correlations are $+0.63$ and $+0.30$, and the length-matched differences are near
-zero. The experts agree poorly: overall preference agreement is 31.4\,\% (Cohen
-$\kappa=0.105$), and strict-correct agreement is 63.8\,\% ($\kappa=0.185$). The
-study is a validity check, not a confirmatory trial: the arms contain only 2--13
-discordant pairs per expert, and low agreement means that expert judgement is
-itself a noisy criterion rather than a gold standard.
+support engineers each rated all 105 items. Neither confirms a difference on new
+procedures. On the familiar panel the strict-correctness advantage is
+rater-dependent, both feedback replies are longer, and the length-matched
+differences are near zero. The experts agree poorly (preference
+$\kappa=0.105$); the study is a validity check, not a confirmatory trial, because
+the arms contain only 2--15 discordant pairs per expert and expert judgement is
+itself a noisy criterion.
 
 The paper makes four contributions.
 
@@ -98,33 +72,27 @@ The paper makes four contributions.
 structural groups over identical full replies or identical title and subcategory,
 and a conservative prefix variant; assign whole groups to train, dev and eval; and
 restrict retrieval, BM25 statistics, feedback rows and scope priors to the same
-allowed history. A combined-hash split is shown not to be procedure-disjoint:
-12.8\,\% of its evaluation tickets share an identical full reply and 53.3\,\%
-share a 300-character reply opening with training. Five group-aware splits are
-generated for each rule.
+allowed history. A combined-hash split is shown not to be procedure-disjoint.
+Five group-aware splits are generated for each rule.
 \item \textbf{Blind harm is decomposed.} A two-by-two decomposition of the
 familiar panel crosses structural overlap with feedback evidence. The harm is
 concentrated in tickets without a structural match and with dense evidence; the
-matched and low-evidence cells are near neutral. The strict panel changes both
-factors at once, so we report the panel contrast and the within-panel
-decomposition side by side.
-\item \textbf{Calibration is a trade-off, not a repair.} A one-factor-at-a-time dev
-ablation varies the tuned Laplace baseline, empirical-Bayes centering,
-pool-relative scaling, scope and backoff under a matched selection budget. The
-inherited legacy cell ranks 23rd of 25 Laplace configurations on the strict panel.
-A generated grid over six configurations, both protocols and both panels shows
-that variants that reduce blind harm also reduce the conditioned effect. No
-configuration produces a gain that replicates across regimes. With one feedback
-configuration, the gain does not decrease across dense, BM25 and hybrid retrieval;
-the claim that stronger retrieval reduces the benefit is not supported once the
-lift configuration is held fixed.
+matched/high-evidence and no-match/low-evidence cells are near neutral, while the
+matched/low-evidence cell is less negative than the dominant subgroup. The strict
+panel changes both factors at once, so we report the panel contrast and the
+within-panel decomposition side by side.
+\item \textbf{Calibration is a trade-off, not a repair.} A one-factor dev ablation
+varies the tuned Laplace baseline, empirical-Bayes centering, pool-relative
+scaling, scope and backoff under a matched selection budget. A generated grid
+shows that variants that reduce blind harm also reduce the conditioned effect; the
+familiar loss is attenuated but not eliminated. The matched-retriever
+comparison does not establish a monotone relationship between retriever strength
+and feedback gain once the lift configuration is fixed.
 \item \textbf{An expert validity check separates procedure from similarity.} Two
-blinded experts do not confirm a difference on new procedures; on familiar
-procedures the apparent preference for feedback is rater-dependent and consistent
-with answer length, and expert and cosine judgements diverge. The experts agree
-poorly (preference $\kappa=0.105$), which is itself evidence that the automatic
-metric and human judgement capture different things and that neither is a clean
-criterion.
+blinded experts do not confirm a difference on strict-panel tickets; on familiar-panel
+items the strict-correctness advantage is rater-dependent and consistent with
+answer length. The experts agree poorly (preference $\kappa=0.105$), so the
+combined estimate is descriptive rather than a criterion.
 \end{enumerate}
 
 This article re-uses the retrieval and generation pipeline of our prior
