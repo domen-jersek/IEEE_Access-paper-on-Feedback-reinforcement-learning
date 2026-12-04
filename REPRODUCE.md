@@ -5,11 +5,14 @@ below. The P0–P6 sections document the submitted study and are kept for
 provenance; they are not the revision pipeline.
 
 The revised manuscript is `access_revision.tex`, assembled from
-`revision_ieee_access/03_manuscript/revised/`; the submitted `access.tex` is
-unchanged. Compile it with the IEEE Access class and the Formata fonts (for
-example in Overleaf). The local syntax check used a standard LaTeX class because
-the Formata fonts are not installed here; the article-level tables and figures
-were rendered and checked separately.
+`revision_ieee_access/03_manuscript/revised/` by `build_access_revision.py`; the
+submitted `access.tex` is unchanged. Do not edit `access_revision.tex` directly:
+run the build script, then compile with the IEEE Access class. The Formata fonts,
+their map files and the journal logos are in
+`revision_ieee_access/05_overleaf/`; copy the `t1-*` files, `logo.png`,
+`notaglinelogo.png` and `bullet.png` beside the class file, or use that folder on
+Overleaf. The article-level tables and figures are rendered and checked from the
+committed aggregate tables.
 
 All commands run from `paper_ieee_access/`. Every script writes an immutable
 `manifest_<run_id>.json`, updates `manifest_latest.json`, and appends a row to
@@ -18,6 +21,21 @@ importing TensorFlow (PowerShell: `$env:USE_TF='0'`). Install the dependencies
 once with `python -m pip install -e ".[dev]"`.
 
 ## Revision — IEEE Access resubmission
+
+### 0. Assemble and compile the manuscript
+
+```powershell
+python build_access_revision.py
+pdflatex -interaction=nonstopmode access_revision.tex
+pdflatex -interaction=nonstopmode access_revision.tex
+cd revision_ieee_access/03_manuscript/supplementary
+pdflatex -interaction=nonstopmode supplementary.tex
+pdflatex -interaction=nonstopmode supplementary.tex
+```
+
+The class needs the maps and fonts from `revision_ieee_access/05_overleaf/` in the
+TeX search path. The section files are the source of truth; the assembled
+`access_revision.tex` is generated.
 
 ### 1. Data layer (no API calls)
 
@@ -91,6 +109,8 @@ study version.
 ```powershell
 python experiments/28_matched_retrievers.py
 python experiments/29_power_multiplicity.py
+python experiments/46_mean_inference.py
+python experiments/48_subgroup_robustness.py
 python experiments/30_decision_and_cost.py
 python experiments/34_lift_diagnostics.py --panel disjoint_prefix
 python experiments/36_revision_figures.py
@@ -106,8 +126,11 @@ python experiments/41_secondary_metrics.py --panels familiar strict
 ```
 
 `28_` runs one feedback configuration across dense, BM25 and hybrid retrieval.
-`29_` writes the pre-specified families, Holm correction and MDE. `30_` writes
-the abstention headroom and generation cost. `34_` writes the score distribution,
+`29_` writes the three analysis families fixed before Holm correction (not
+preregistered), the Wilcoxon Holm correction and the MDE. `46_`
+writes the mean-based sign-flip randomization tests and their Holm correction, plus
+the paired common-ticket across-panel tests; these are the primary inferential
+statistics for the reported means. `30_` writes the generation cost. `34_` writes the score distribution,
 vote saturation and scope priors. `36_` writes the main figures from the
 committed aggregate tables.
 

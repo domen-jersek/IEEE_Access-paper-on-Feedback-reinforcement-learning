@@ -2,7 +2,7 @@
 
 **Status: two evaluators, 105 items each, descriptive analysis.** Both raters
 completed all 105 items. The study is a validity check, not a confirmatory trial:
-the arms contain only 2-13 discordant pairs per rater, and the two raters agree
+the arms contain only 2-15 discordant pairs per rater, and the two raters agree
 poorly. This document reports the complete sample; it does not claim that the
 experts confirm either the harm or the benefit of the automatic results.
 
@@ -66,7 +66,6 @@ Overall, over all 105 common items:
 |---|---:|
 | Preference agreement | 31.4 % |
 | Cohen κ [95 % CI] | 0.105 [0.002, 0.207] |
-| PABAK | −0.371 |
 | Gwet AC1 | 0.162 |
 | Strict-correct agreement (both sides pooled) | 63.8 % |
 | Strict-correct κ [95 % CI] | 0.185 [0.062, 0.301] |
@@ -90,14 +89,16 @@ it shows that expert procedural correctness is itself a noisy criterion.
 On items where both experts chose the same preference (14 familiar, 6 strict blind,
 13 strict conditioned), the familiar strict difference is +0.286 [0.000, +0.536],
 strict blind −0.100 [−0.300, 0.000] and strict conditioned +0.038
-[−0.192, +0.269]. The familiar signal is larger on consensus items but still
-imprecise; the strict arms remain null.
+[−0.192, +0.269]. One of the six strict-blind consensus items has no usable
+correctness pair, so the strict-blind estimate is the mean of five items. The
+familiar signal is larger on consensus items but still imprecise; the strict arms
+remain null.
 
 ## 4. Answer length
 
 | Arm | E1 Spearman | E2 Spearman | E1 matched Δ | E2 matched Δ |
 |---|---:|---:|---:|---:|
-| random / blind | +0.63 (p=.0001) | +0.30 (p=.080) | 0.000 (n=13) | +0.077 (n=13) |
+| random / blind | +0.63 (p=.0001) | +0.30 (p=.080) | 0.000 (n=12) | +0.077 (n=13) |
 | strict / blind | +0.10 (p=.57) | −0.22 (p=.21) | +0.044 (n=25) | −0.083 (n=25) |
 | strict / conditioned | −0.02 (p=.89) | +0.02 (p=.92) | 0.000 (n=22) | +0.227 (n=22) |
 

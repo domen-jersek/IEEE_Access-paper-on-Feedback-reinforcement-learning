@@ -102,7 +102,8 @@ def fig2_generated() -> None:
     ax.set_yticklabels([PANEL_LABELS[p] for p in panels])
     ax.set_xlabel(r"$\Delta$ cosine vs. no-feedback baseline")
     ax.set_title("(a) Generated-answer effect by data regime", loc="left")
-    ax.legend(frameon=False, loc="upper left", ncol=1, handletextpad=0.4)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.24),
+              ncol=3, handletextpad=0.4, columnspacing=1.2)
     ax.set_xlim(-0.075, 0.045)
 
     rows = contrasts.set_index("panel")
@@ -170,7 +171,7 @@ def fig4_saturation() -> None:
     ax2.set_xlim(0.9, 22)
     ax2.set_ylim(-0.6, 17.5)
     ax2.set_xlabel("Number of votes for a candidate")
-    ax2.set_ylabel("Candidates at negative cap (%)")
+    ax2.set_ylabel("Simulated draws at negative cap (%)")
     ax2.set_title("(b) Negative-cap saturation", loc="left")
     ax2.text(3.0, 2.2,
              "at 2 votes: 13.2% conditioned / 9.1% blind\n"
@@ -215,10 +216,6 @@ def fig3_human() -> None:
         .set_index(["panel", "source"])
         for r in raters
     }
-    length = {
-        r: pd.read_csv(HUMAN / f"rater_{r}_length.csv").set_index(["panel", "source"])
-        for r in raters
-    }
     combined = pd.read_csv(HUMAN / "combined_effect.csv").set_index(["panel", "source"])
     agreement = pd.read_csv(HUMAN / "agreement_agreement.csv").set_index(["panel", "source"])
     overall = pd.read_csv(HUMAN / "agreement_overall.csv").iloc[0]
@@ -226,8 +223,8 @@ def fig3_human() -> None:
     arms = [("legacy_random", "blind", "Familiar\nblind"),
             ("disjoint_prefix", "blind", "Strict\nblind"),
             ("disjoint_prefix", "conditioned", "Strict\ncond.")]
-    fig, (ax, ax2, ax3) = plt.subplots(
-        1, 3, figsize=(7.3, 2.7), gridspec_kw={"width_ratios": [1.15, 1.0, 1.0]}
+    fig, (ax, ax3) = plt.subplots(
+        1, 2, figsize=(7.2, 2.8), gridspec_kw={"width_ratios": [1.55, 1.0]}
     )
 
     y = np.arange(len(arms))[::-1]
@@ -235,6 +232,7 @@ def fig3_human() -> None:
     colors = {"e1": "#0072B2", "e2": "#D55E00"}
     markers = {"e1": "o", "e2": "s"}
     offsets = {"e1": 0.16, "e2": -0.16}
+    labels = {"e1": "E1", "e2": "E2"}
     for i, (panel, source, label) in enumerate(arms):
         for r in raters:
             row = summary[r].loc[(panel, source)]
@@ -243,7 +241,7 @@ def fig3_human() -> None:
                     color=colors[r], lw=1.0, alpha=0.85)
             ax.plot(row["delta"], y[i] + offsets[r], markers[r],
                     color=colors[r], markersize=4.2,
-                    label=r.capitalize() if i == 0 else None)
+                    label=labels[r] if i == 0 else None)
         row = combined.loc[(panel, source)]
         ax.plot([row["ci_lower"], row["ci_upper"]], [y[i], y[i]],
                 color="0.25", lw=1.2, zorder=1)
@@ -256,21 +254,9 @@ def fig3_human() -> None:
     ax.set_xlim(-0.27, 0.31)
     ax.set_xlabel("Expert $\\Delta$ strict correctness")
     ax.set_title("(a) Correctness difference", loc="left")
-    ax.legend(frameon=False, fontsize=6.2, loc="lower right")
-
-    x = np.arange(len(arms))
-    width = 0.34
-    for j, r in enumerate(raters):
-        vals = [length[r].loc[(p, s), "delta_matched"] for p, s, _ in arms]
-        ax2.bar(x + (j - 0.5) * width, vals, width, color=colors[r],
-                label=r.capitalize())
-    ax2.axhline(0, color="0.35", lw=0.7, zorder=0)
-    ax2.set_xticks(x)
-    ax2.set_xticklabels(["Familiar", "Strict\nblind", "Strict\ncond."])
-    ax2.set_ylim(-0.25, 0.25)
-    ax2.set_ylabel("Length-matched $\\Delta$")
-    ax2.set_title("(b) Length-matched effect", loc="left")
-    ax2.legend(frameon=False, fontsize=6.2, loc="upper right")
+    ax.legend(frameon=False, fontsize=6.2, ncol=3, loc="upper center",
+              bbox_to_anchor=(0.5, -0.28), columnspacing=1.2,
+              handletextpad=0.4)
 
     kappas = [agreement.loc[(p, s), "preference_kappa"] for p, s, _ in arms]
     lo = [agreement.loc[(p, s), "preference_kappa_ci_lower"] for p, s, _ in arms]
@@ -284,13 +270,9 @@ def fig3_human() -> None:
     ax3.set_yticklabels(["Familiar", "Strict\nblind", "Strict\ncond."])
     ax3.set_xlim(-0.25, 0.45)
     ax3.set_xlabel("Cohen $\\kappa$ (preference)")
-    ax3.set_title("(c) Inter-rater agreement", loc="left")
-    ax3.text(0.97, 0.05,
-             f"overall agreement {overall['preference_agreement']:.1%}\n"
-             f"$\\kappa$ {overall['preference_kappa']:.2f}",
-             transform=ax3.transAxes, va="bottom", ha="right", fontsize=6.3)
+    ax3.set_title("(b) Inter-rater agreement", loc="left")
 
-    fig.tight_layout(w_pad=0.9)
+    fig.tight_layout(w_pad=1.2)
     _save(fig, "fig3_expert_evaluation.pdf")
 
 

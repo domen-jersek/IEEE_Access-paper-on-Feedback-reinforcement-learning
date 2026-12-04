@@ -1,22 +1,23 @@
-# Feedback as a Learnable Retrieval Prior
+# Feedback Reranking and Evaluation Validity for IT Support RAG
 
-> **IEEE Access revision:** the opt-in data-contract implementation and local
-> preflight are documented in
-> [revision_ieee_access/01_data_protocol/README.md](revision_ieee_access/01_data_protocol/README.md).
-> The revision runners in `experiments/` use the contract for the history-only
-> panels; the submitted artifacts remain unchanged.
+> **Current manuscript (IEEE Access resubmission).** The revised paper is
+> *When Blind Feedback Harms: Evidence Density, Procedure Overlap, and the Data
+> Boundary in RAG for IT Support*. Its central claims are that blind-feedback harm
+> is concentrated in structurally unmatched, evidence-dense tickets, that the
+> strict panel also changes evidence density and intervention rate, and that
+> calibration is a trade-off rather than a general repair. The current manuscript
+> does **not** evaluate a gate or claim that calibration substitutes for control.
+> Sections below that describe learned gating, oracle framing or deployable blind
+> feedback are retained as historical provenance for the earlier submission and
+> are not claims of the revised paper.
 
-**A clean, modular research environment for studying LLM-judge feedback-driven retrieval
-re-ranking in retrieval-augmented generation (RAG) for IT support ticket first-reply
-generation.**
-
-> **Framing note.** The feedback signal in this environment is produced by an LLM judge
-> (simulated user/expert feedback), not by human raters. The *conditioned* protocol is
-> resolution-informed (the judge sees the historical ground-truth reply), so it simulates an
-> expert with access to the resolution and is an upper bound; the *blind* protocol is the
-> deployable, ticket-only setting. All generated runs are anchored to one generation regime
-> (model + system prompt + response cache); every summary records a `generation_regime` block
-> with the regime id, cache hit/miss counts, and a `warm` flag.
+> **Protocol note.** Both judges see the training query and the candidate's
+> recorded reply. The *conditioned* judge additionally sees the historical
+> query's reference reply and the candidate title; the *blind* judge sees neither.
+> The protocol contrast therefore compares two information configurations; it is
+> not an isolation of reference access. All generated runs use one pinned
+> generation regime (model, system prompt, response cache); every summary records
+> a `generation_regime` block.
 
 Jožef Stefan Institute, Ljubljana, Slovenia
 
@@ -69,16 +70,17 @@ The idea under study is to **augment retrieval with simulated feedback from an L
 historical candidates that a judge (or, in deployment, past users) rated as useful get promoted
 in the ranking, even if they are less textually similar to the query. The key open questions are:
 
-1. **When** does feedback help, and when does it hurt?
-2. **Can we predict** (before generation) whether feedback will help or hurt a given
-   query — i.e., can we build a *gate* that selectively deploys feedback?
-3. **How is the feedback signal itself best produced** — from an oracle-conditioned
-   judge (that sees the ground-truth reply) or a "blind" judge that simulates a real
-   user with no access to ground truth?
+1. **When** does feedback help, and when does it hurt? In particular, how do
+   structural overlap and feedback-evidence density interact?
+2. **Does the conditioned gain survive** a strict structurally disjoint boundary,
+   and does the strict panel isolate overlap or also change evidence density?
+3. **How do the two judge-information configurations differ**, and what can an
+   independent encoder and a blinded expert assessment verify?
 
-This repository provides the data engineering, retrieval, feedback-generation,
-evaluation, and learned-gate components needed to answer these questions with
-statistical rigor.
+This repository provides the data engineering, retrieval, feedback-generation and
+evaluation code needed to answer these questions. The historical gate and learned
+policy code is kept for provenance; the current manuscript does not evaluate a
+feasible gate.
 
 ## Repository structure
 
@@ -368,8 +370,9 @@ Five random seeds produce independent splits. Headline results are reported as
   harm rates of the tickets it removes (`learned_gate_decomposition.csv`).
 - **Generation regimes.** Runs are comparable only within a regime; summaries record the regime id
   and a warm-cache flag, and the gate study prefers warm, anchored label sources.
-- **Oracle framing.** Conditioned feedback is resolution-informed and reported as an upper bound;
-  the blind protocol is the deployable result.
+- **Protocol framing.** Conditioned feedback is a retrospective information
+  configuration; blind feedback is the deployable feedback construction, but its
+  effect is not assumed. The revised manuscript does not claim an upper bound.
 
 ## How to run the pipeline
 
