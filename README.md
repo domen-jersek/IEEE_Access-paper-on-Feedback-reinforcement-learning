@@ -88,7 +88,7 @@ feasible gate.
 paper_ieee_access/
 ├── data/
 │   ├── raw/                          # Immutable source data (see "The data")
-│   └── processed/                    # Generated artifacts (gitignored, recreatable)
+│   └── processed/                    # Generated artifacts (recreatable; key splits committed)
 │       ├── dataset.parquet           #   Canonicalized ticket table (1,595 rows)
 │       ├── dataset_manifest.json     #   Provenance: source hash, row counts, schema
 │       ├── taxonomy.csv              #   118 raw labels -> 17 intent classes
@@ -111,7 +111,7 @@ paper_ieee_access/
 ├── configs/                          # YAML experiment definitions (base + M1..M4 + gate)
 ├── experiments/                      # CLI entry points 00..06 + shared utils.py
 ├── tests/                            # Unit tests (pytest)
-├── results/                          # All evaluation outputs (gitignored)
+├── results/                          # Evaluation outputs (finalist and provenance runs committed)
 ├── pyproject.toml                    # Package + dependencies
 ├── requirements.txt
 └── README.md
