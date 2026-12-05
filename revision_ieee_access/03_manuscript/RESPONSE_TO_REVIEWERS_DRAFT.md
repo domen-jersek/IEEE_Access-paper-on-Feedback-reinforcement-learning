@@ -424,7 +424,9 @@ replication of the saturation diagnostic.
 and treats the practical recipe as hypotheses to test elsewhere. We did not run
 an external replication. We did not identify a suitable public ticket corpus with
 comparable procedure labels and resolutions within the revision period, and we
-prefer to state that than to substitute a different task. The saturation diagnostic (share of
+prefer to state that than to substitute a different task. External replication would
+test transferability of the findings, not the validity of the within-corpus
+comparison; the revised article no longer makes universal claims. The saturation diagnostic (share of
 candidates at the cap, share of exact zeros, lift/SD ratio) is cheap and is
 released as a function so that others can compute it on their own corpora.
 
@@ -996,7 +998,7 @@ for the central subgroup finding:
 
 ## Final pre-submission corrections
 
-The final pass adds six local clarifications; no experiment, configuration or
+The final pass adds eight local clarifications; no experiment, configuration or
 analysis changed.
 
 1. **Feedback candidate universe.** Section III-E now states that the original
@@ -1018,14 +1020,21 @@ analysis changed.
    familiar is a random split while duplicate and prefix are group-aware, and that
    the evaluation reference is excluded from direct inference while its
    reply-derived intent class is used, with the recorded team, as a routing label.
-   The Acknowledgment discloses that the artwork was generated with an image model
-   and edited and verified by the authors.
-5. **Statistical wording.** The abstract says “no detected average loss”; Section
-   III-C says that no measured feedback effect enters the split assignment; Section
-   VI separates the subgroup robustness result from the strict-conditioned ROUGE-L
-   result and qualifies evidence density by the availability of recorded routing
-   labels.
-6. **Artifact release.** Section III-H states that the organizational approval covers
+5. **Abstract and wording.** The abstract now says "Using 1,595 enterprise tickets
+   and recorded routing labels" and "no detected average loss". The matched-retriever
+   contribution says that the comparison does not establish a general monotone
+   retriever-strength gradient.
+6. **Selection-overlap precision.** Section X-B now says that familiar and duplicate
+   effects retain their directions and ticket-level intervals exclude zero after
+   exclusion, while duplicate blind remains suggestive under the team-cluster
+   bootstrap.
+7. **Method descriptions.** Section III-C no longer claims that the prefix split
+   cannot reach the target sizes without splitting its 299-ticket component; it
+   states that the group-aware assignment produced 856/312/427 without splitting the
+   component. Section VII-A and the Table 6 caption describe a separate
+   six-configuration generated-answer grid, not a repeat of the development-ablation
+   cells.
+8. **Artifact release.** Section III-H states that the organizational approval covers
    public redistribution of the anonymized artifacts, and lists exactly which
    artifacts are released.
 

@@ -10,7 +10,8 @@ selection metric for every cell. The empirical-Bayes rows are a bundled formulat
 change: replacing Laplace with EB alters the prior, the centering point and the
 sparse-evidence ramp together, so those rows are not read as isolating any one of
 these components. Table~\ref{tab:ablation} reports the retrieval-level top-1 proxy for
-every cell; Table~\ref{tab:generated_ablation} repeats the six main configurations
+every cell; Table~\ref{tab:generated_ablation} reports a separate
+six-configuration generated-answer grid
 with generated answers.
 
 \Table[!btp](width=\textwidth){Component-wise configuration ablation on dev
@@ -70,8 +71,8 @@ panels. We therefore describe the candidate repairs as configuration-dependent, 
 as a general harm removal.
 
 \subsection{Generated check}
-Table~\ref{tab:generated_ablation} repeats six configurations with generated
-answers on the familiar and strict panels. The comparison is descriptive: the
+Table~\ref{tab:generated_ablation} reports a separate six-configuration
+generated-answer grid. The comparison is descriptive: the
 finalist was frozen before these runs, no cell is used for selection, and the
 generated check is not a primary analysis.
 
@@ -100,8 +101,8 @@ legacy ($+0.0053$), and near zero or negative for EB+pool intersection
 advantage and shows that the choice of configuration changes which failure mode is
 reduced, not that any configuration removes both.
 
-\Table[!btp](width=\textwidth){Generated-answer check of the six main
-configurations on the familiar and strict panels. Entries are paired mean change
+\Table[!btp](width=\textwidth){Generated-answer configuration grid on the familiar
+and strict panels. Entries are paired mean change
 in cosine [95\,\% ticket-level bootstrap CI] against the no-feedback
 baseline. The familiar panel has 398 tickets and the strict panel 427. The
 finalist was frozen before these runs; the other cells are descriptive and are

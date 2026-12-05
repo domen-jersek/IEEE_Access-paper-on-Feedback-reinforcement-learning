@@ -41,8 +41,8 @@ atomically to whole groups.
 \subsection{Group-aware splits}
 Whole groups are assigned to train, dev or eval, so no group crosses a partition
 boundary. The duplicate split has 878/319/398 tickets; the prefix split has
-856/312/427. The prefix split cannot hit 878/319/398 without splitting its
-299-ticket component; we did not split it. Five seeds were generated for each
+856/312/427. The group-aware assignment produced 856/312/427 without splitting the
+299-ticket component. Five seeds were generated for each
 rule; the primary analyses use seed 42 and the other seeds are reported as
 robustness. No measured feedback effect enters the assignment. ``Historical'' means membership in the
 simulated training partition, not chronological precedence; the corpus is not
