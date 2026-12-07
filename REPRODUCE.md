@@ -133,8 +133,8 @@ writes the mean-based sign-flip randomization tests and their Holm correction, p
 the paired common-ticket across-panel tests; these are the primary inferential
 statistics for the reported means. `30_` writes the generation cost. `34_` writes the score distribution,
 vote saturation and scope priors. `49_` writes the class composition, class-stratified
-effects and baseline-adjusted familiar coefficient for the no-match/high-evidence
-cells. `36_` writes the main figures from the
+effects and baseline-adjusted familiar coefficient (ticket-cluster bootstrap) for the
+no-match/high-evidence cells. `36_` writes the main figures from the
 committed aggregate tables.
 
 ### 6. Human evaluation

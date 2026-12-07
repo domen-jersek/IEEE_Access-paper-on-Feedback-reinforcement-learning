@@ -62,9 +62,12 @@ def ols_familiar(df: pd.DataFrame, controls: list[str]) -> np.ndarray:
 
 def bootstrap_coef(df: pd.DataFrame, controls: list[str], rng: np.random.Generator) -> tuple[float, float, float]:
     estimate = float(ols_familiar(df, controls)[1])
+    ids = df["ticket_id"].unique()
+    rows_by_id = {ticket: np.where(df["ticket_id"].to_numpy() == ticket)[0] for ticket in ids}
     draws = []
     for _ in range(N_BOOT):
-        sample = df.iloc[rng.integers(0, len(df), size=len(df))]
+        sample_ids = rng.choice(ids, len(ids), replace=True)
+        sample = df.iloc[np.concatenate([rows_by_id[ticket] for ticket in sample_ids])]
         try:
             draws.append(float(ols_familiar(sample, controls)[1]))
         except np.linalg.LinAlgError:
@@ -174,7 +177,8 @@ def main() -> int:
         estimate, lower, upper = bootstrap_coef(df, controls, rng)
         regression_rows.append(
             {"model": model, "term": "familiar", "estimate": estimate,
-             "ci_lower": lower, "ci_upper": upper, "n": len(df)}
+             "ci_lower": lower, "ci_upper": upper, "n": len(df),
+             "n_unique": int(df["ticket_id"].nunique())}
         )
     pd.DataFrame(regression_rows).to_csv(table_dir / "subgroup_regression.csv", index=False)
 
