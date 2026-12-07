@@ -7,7 +7,9 @@ provenance; they are not the revision pipeline.
 The revised manuscript is `access_revision.tex`, assembled from
 `revision_ieee_access/03_manuscript/revised/` by `build_access_revision.py`; the
 submitted `access.tex` is unchanged. Do not edit `access_revision.tex` directly:
-run the build script, then compile with the IEEE Access class. The Formata fonts,
+run the build script, then compile with the IEEE Access class. Public
+redistribution of the anonymized artifacts is subject to the authors'
+organizational approval (manuscript Section III-H). The Formata fonts,
 their map files and the journal logos are in
 `revision_ieee_access/05_overleaf/`; copy the `t1-*` files, `logo.png`,
 `notaglinelogo.png` and `bullet.png` beside the class file, or use that folder on

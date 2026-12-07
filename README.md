@@ -4,13 +4,21 @@
 > *When Blind Feedback Harms: Evidence Density, Procedure Overlap, and the Data
 > Boundary in RAG for IT Support*. Its central claims are that blind-feedback harm
 > is concentrated in structurally unmatched, evidence-dense tickets, particularly
-> onboarding and offboarding, that the
-> strict panel also changes evidence density and intervention rate, and that
-> calibration is a trade-off rather than a general repair. The current manuscript
-> does **not** evaluate a gate or claim that calibration substitutes for control.
-> Sections below that describe learned gating, oracle framing or deployable blind
-> feedback are retained as historical provenance for the earlier submission and
-> are not claims of the revised paper.
+> onboarding and offboarding, that the strict panel also changes evidence density
+> and intervention rate, so it is not a clean overlap control, and that pool
+> scaling substantially attenuates the familiar blind loss without a demonstrated
+> conditioned cost while no tested configuration eliminates it. The current
+> manuscript does **not** evaluate a gate or claim that calibration substitutes for
+> control. Sections below that describe learned gating, oracle framing or deployable
+> blind feedback are retained as historical provenance for the earlier submission
+> and are not claims of the revised paper.
+
+> **Artifact status.** The anonymized artifacts described in Section III-H of the
+> manuscript are deposited in this repository. Their public redistribution is
+> subject to the authors' organizational approval; the manuscript states what a
+> third party can rerun and what requires on-premises access. The frozen submission
+> artifacts correspond to the commit identified in the verification report that
+> accompanies the submission package.
 
 > **Protocol note.** Both judges see the training query and the candidate's
 > recorded reply. The *conditioned* judge additionally sees the historical
