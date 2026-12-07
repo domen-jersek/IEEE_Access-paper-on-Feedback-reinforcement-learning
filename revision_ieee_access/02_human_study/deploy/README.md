@@ -1,4 +1,4 @@
-# Deployment on an internal server (Atena)
+# Deployment on an internal server
 
 The application is a small Flask service. It reads the frozen study package and
 writes ratings to SQLite. Ticket text stays on the server; the browser only

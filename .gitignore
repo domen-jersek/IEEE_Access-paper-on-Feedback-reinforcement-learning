@@ -44,6 +44,45 @@ revision_ieee_access/02_human_study/results/e2/
 revision_ieee_access/02_human_study/study_backup.sqlite
 study_bundle.zip
 
+# Private correspondence and internal deployment notes are not published.
+revision_ieee_access/02_human_study/EMAILS.md
+revision_ieee_access/02_human_study/SECOND_RATER_CHECKLIST.md
+
+# Raw enterprise corpus: confidential, supplied on premises, never redistributed.
+notebooks/tickets_large_first_reply_label.csv
+
+# Regenerable judge/validation caches (large, no article text).
+data/processed/judge_cache_*.db
+data/processed/_validate_*.db
+
+# Artifacts that embed ticket or generated-answer text are not published.
+data/processed/**/*.parquet
+results/**/*_details.json
+results/**/_interim.json
+
+# Local session transcripts and generated submission bundles.
+session-*.md
+IEEE_Access_Final_Resubmission/
+IEEE_Access_Verification/
+IEEE_Access_Final_Resubmission_and_Verification.zip
+
+# Local planning, review and build artefacts (not part of the public repository).
+IEEE_ACCESS_*.md
+STATUS_REPORT.md
+PAPER_OUTLINE_JOURNAL.md
+FIGURE_CAPTIONS.md
+FIGURE_SPECS.md
+review/
+revision_ieee_access/04_submission/
+tmp_*
+*.aux
+*.log
+*.out
+hl*.png
+resp-*.png
+zipp*.png
+paper.txt
+
 # Official IEEE Access template assets (Formata fonts) are local-only; do not
 # redistribute them from the public repository.
 revision_ieee_access/05_overleaf/
@@ -62,3 +101,6 @@ access_revision.log
 paper.log
 paper.aux
 paper.out
+
+# Derived per-ticket tables that embed ticket titles.
+notebooks/retrieval_quality_*.csv

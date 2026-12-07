@@ -94,7 +94,7 @@ python revision_ieee_access/02_human_study/app/app.py
 Open `http://127.0.0.1:8050`. Admin pages:
 `/admin/progress?code=...` and `/admin/export.csv?code=...`.
 
-## Deploy on Atena
+## Deploy on an internal server
 
 1. Copy this directory and the frozen package; keep `key.json` outside any web root.
 2. Install `requirements.txt` in a virtual environment.

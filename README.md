@@ -13,12 +13,15 @@
 > blind feedback are retained as historical provenance for the earlier submission
 > and are not claims of the revised paper.
 
-> **Artifact status.** The anonymized artifacts described in Section III-H of the
-> manuscript are deposited in this repository. Their public redistribution is
-> subject to the authors' organizational approval; the manuscript states what a
-> third party can rerun and what requires on-premises access. The frozen submission
-> artifacts correspond to the commit identified in the verification report that
-> accompanies the submission package.
+> **Artifact status.** The de-identified score tables, aggregate results and
+> human-study ratings described in Section III-H of the manuscript are deposited
+> in this repository. Ticket text, reference replies and generated answers are not
+> published. Public redistribution of the anonymized artifacts is subject to the
+> authors' organizational approval; the manuscript states what a third party can
+> rerun and what requires on-premises access.
+
+> **Reviewers:** start with [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) for the
+> claim-to-artifact map, reproduction levels and what is intentionally local-only.
 
 > **Protocol note.** Both judges see the training query and the candidate's
 > recorded reply. The *conditioned* judge additionally sees the historical
@@ -140,9 +143,11 @@ auditable.
 
 ### Source
 
-The raw data is the file `tickets_large_first_reply_label.csv` in the `notebooks/`
-directory of the parent repository. It contains **1,597 rows** of anonymized IT
-support tickets with:
+The raw enterprise corpus is **confidential and is not redistributed**. Under the
+applicable organizational approval, place it at
+`notebooks/tickets_large_first_reply_label.csv` (or point
+`ProjectPaths.source_csv` at it) before running the data preparation steps. It
+contains **1,597 rows** of anonymized IT support tickets with:
 
 | Column | Meaning |
 |--------|---------|
