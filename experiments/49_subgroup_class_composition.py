@@ -153,6 +153,13 @@ def main() -> int:
         {"panel": "familiar", "class": "excluding onboarding/offboarding",
          "n": len(kept), "mean": mean, "ci_lower": lower, "ci_upper": upper}
     )
+    other = familiar[~familiar["class"].isin(["onboarding", "offboarding", "vpn_access"])]
+    if len(other):
+        mean, lower, upper = bootstrap_mean(other["delta"].to_numpy(), rng)
+        effect_rows.append(
+            {"panel": "familiar", "class": "other", "n": len(other), "mean": mean,
+             "ci_lower": lower, "ci_upper": upper}
+        )
     effects = pd.DataFrame(effect_rows)
     effects.to_csv(table_dir / "subgroup_class_effects.csv", index=False)
 
