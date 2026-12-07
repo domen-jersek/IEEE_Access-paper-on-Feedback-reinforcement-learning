@@ -3,7 +3,8 @@
 > **Current manuscript (IEEE Access resubmission).** The revised paper is
 > *When Blind Feedback Harms: Evidence Density, Procedure Overlap, and the Data
 > Boundary in RAG for IT Support*. Its central claims are that blind-feedback harm
-> is concentrated in structurally unmatched, evidence-dense tickets, that the
+> is concentrated in structurally unmatched, evidence-dense tickets, particularly
+> onboarding and offboarding, that the
 > strict panel also changes evidence density and intervention rate, and that
 > calibration is a trade-off rather than a general repair. The current manuscript
 > does **not** evaluate a gate or claim that calibration substitutes for control.

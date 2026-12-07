@@ -111,6 +111,7 @@ python experiments/28_matched_retrievers.py
 python experiments/29_power_multiplicity.py
 python experiments/46_mean_inference.py
 python experiments/48_subgroup_robustness.py
+python experiments/49_subgroup_class_composition.py
 python experiments/30_decision_and_cost.py
 python experiments/34_lift_diagnostics.py --panel disjoint_prefix
 python experiments/36_revision_figures.py
@@ -131,7 +132,9 @@ preregistered), the Wilcoxon Holm correction and the MDE. `46_`
 writes the mean-based sign-flip randomization tests and their Holm correction, plus
 the paired common-ticket across-panel tests; these are the primary inferential
 statistics for the reported means. `30_` writes the generation cost. `34_` writes the score distribution,
-vote saturation and scope priors. `36_` writes the main figures from the
+vote saturation and scope priors. `49_` writes the class composition, class-stratified
+effects and baseline-adjusted familiar coefficient for the no-match/high-evidence
+cells. `36_` writes the main figures from the
 committed aggregate tables.
 
 ### 6. Human evaluation
