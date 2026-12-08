@@ -104,3 +104,7 @@ paper.out
 
 # Derived per-ticket tables that embed ticket titles.
 notebooks/retrieval_quality_*.csv
+
+# Reviewer correspondence and submission drafts are private.
+revision_ieee_access/03_manuscript/COVER_LETTER_DRAFT.md
+revision_ieee_access/03_manuscript/RESPONSE_TO_REVIEWERS_DRAFT.md

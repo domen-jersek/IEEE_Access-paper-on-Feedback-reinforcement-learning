@@ -1,14 +1,13 @@
 # Reviewer guide
 
-This repository contains the code, frozen aggregate tables and de-identified
-human-study records behind the IEEE Access resubmission:
+This repository contains the code and numerical artifacts behind the IEEE Access
+resubmission **When Blind Feedback Harms: Evidence Density, Procedure Overlap, and
+the Data Boundary in RAG for IT Support**.
 
-> **When Blind Feedback Harms: Evidence Density, Procedure Overlap, and the Data
-> Boundary in RAG for IT Support**
-
-The manuscript is `access_revision.tex` (compiled: `paper.pdf`), assembled from
-`revision_ieee_access/03_manuscript/revised/` by `build_access_revision.py`. The
-supplementary material is in `revision_ieee_access/03_manuscript/supplementary/`.
+- Manuscript: `access_revision.tex` (compiled `paper.pdf`, 20 pages)
+- Supplement: `revision_ieee_access/03_manuscript/supplementary/`
+- Offline public verification workflow: see the clean release snapshot
+  `IEEE_Access_Public_Release/` (separate repository).
 
 ## Claim-to-artifact map
 
@@ -16,50 +15,72 @@ supplementary material is in `revision_ieee_access/03_manuscript/supplementary/`
 |---|---|
 | Table 2, split overlap | `revision_ieee_access/01_data_protocol/tables/r1m7_split_overlap.csv` |
 | Table 3, generated effects | `.../tables/generated_deltas.csv`, `generated_protocol_contrast.csv` |
-| Table 4, decomposition | `.../tables/evidence_density.csv`, `subgroup_2x2.csv` |
+| Table 4, decomposition | `.../tables/evidence_density.csv`, `subgroup_2x2.csv`, `overlap_evidence.csv` |
 | Table 5, component ablation | `.../tables/dev_ablation.csv`, `dev_selection.csv` |
-| Table 6, generated grid | `.../tables/generated_ablation.csv`, `generated_ablation_contrast.csv` |
+| Table 6, generated configuration grid | `.../tables/generated_ablation.csv`, `generated_ablation_contrast.csv` |
 | Table 7, matched retrievers | `.../tables/matched_retrievers.csv` |
-| Table 8, expert assessment | `.../tables/human_eval_combined.csv`, `human_eval_e1_summary.csv`, `human_eval_e2_summary.csv`, `human_eval_agreement_*.csv` |
+| Table 8, expert assessment | `.../tables/human_eval_combined.csv`, `human_eval_e1_summary.csv`, `human_eval_e2_summary.csv`, `human_eval_agreement_*.csv`; item-level data in `revision_ieee_access/02_human_study/results/` |
 | Table 9, generation cost | `.../tables/generation_cost.csv` |
 | Subgroup sensitivity | `.../tables/subgroup_class_effects.csv`, `subgroup_leave_one_team_out.csv`, `subgroup_regression.csv` |
 | Statistical protocol | `.../tables/supplementary_statistics.csv`, `power_multiplicity.csv`, `paired_panel_contrasts.csv` |
 | Seed robustness | `.../tables/r1m7_seed_robustness.csv` |
 | Frozen run provenance | `revision_ieee_access/01_data_protocol/frozen_runs_v1.json` |
+| Paired calibration contrasts | `.../tables/calibration_contrasts.csv` |
+| Familiar per-ticket deltas | `.../tables/calibration_tickets_familiar.csv` |
+| Strict per-ticket deltas and cross-development flag | `.../tables/calibration_tickets_strict.csv` |
 
-Human-study item-level ratings and agreement tables are in
-`revision_ieee_access/02_human_study/results/`; the raters are identified only as
-E1 and E2. The study design and rubric are in
-`revision_ieee_access/02_human_study/PROTOCOL.md`.
+All calibration contrasts are **exploratory**; they were computed after
+configuration selection and are not used for confirmation.
 
-## Reproducing the analyses
+## Latest calibration contrasts
 
-`REPRODUCE.md` lists the commands. Three levels are distinguished, matching
-Section III-H of the manuscript:
+Conditioned feedback, finalist minus alternative.
 
-1. **Without confidential data or API calls** — aggregate tables, item-level
-   human ratings, frozen manifests, unit tests and synthetic-data checks.
-2. **With the confidential corpus on premises** — canonicalization, splits,
-   history-only indices, retrieval and generated panels.
-3. **With new hosted API calls** — regeneration and re-judging, subject to model
-   drift; the regime and prompt hashes are pinned.
+| Panel | Contrast | Estimate | 95% CI |
+|---|---|---:|---:|
+| Familiar (398) | finalist − legacy | +0.0036 | [−0.0049, +0.0122] |
+| Familiar (398) | finalist − EB+pool | +0.0036 | [−0.0041, +0.0116] |
+| Familiar (398) | legacy − EB+pool | −0.00004 | [−0.0104, +0.0104] |
+| Strict, full (427) | finalist − EB+pool intersection | +0.0079 | [+0.0018, +0.0146] |
+| Strict, full (427) | finalist − tuned Laplace | +0.0107 | [+0.0038, +0.0182] |
+| Strict, full (427) | finalist − EB+pool Team | +0.0104 | [+0.0024, +0.0190] |
+| Strict, full (427) | finalist − Backoff | +0.0194 | [+0.0091, +0.0299] |
+| Strict, full (427) | finalist − legacy | +0.0040 | [−0.0016, +0.0100] |
+| Strict, excluding cross-dev (266) | finalist − EB+pool intersection | +0.0091 | [+0.0012, +0.0179] |
+| Strict, excluding cross-dev (266) | finalist − tuned Laplace | +0.0085 | [−0.0010, +0.0188] |
+| Strict, excluding cross-dev (266) | finalist − EB+pool Team | +0.0087 | [−0.0021, +0.0200] |
+| Strict, excluding cross-dev (266) | finalist − Backoff | +0.0203 | [+0.0084, +0.0327] |
+| Strict, excluding cross-dev (266) | finalist − legacy | +0.0034 | [−0.0049, +0.0119] |
 
-## What is intentionally not in this repository
+The exclusion set is 161 strict tickets that also appear in either development
+set (77 familiar dev + 99 duplicate dev − 15 in both). Only the EB+pool
+intersection comparison isolates pool scaling; the tuned, Team and Backoff
+comparisons also change the prior, scope or fallback. Both the scaling-only
+EB+pool contrast and the Backoff contrast retain intervals excluding zero after
+exclusion. A change in statistical significance alone does not establish
+selection bias.
 
-- The raw enterprise ticket corpus (`notebooks/tickets_large_first_reply_label.csv`
-  is local-only). It is confidential and is not redistributed.
-- Raw human-study exports and the rating database.
-- Per-ticket run files that embed ticket or generated-answer text; only
-  metric-only score tables and aggregate summaries are published.
-- Judge and validation caches, which are regenerable.
-- Private correspondence and internal deployment notes.
+## Human evaluation
 
-Public redistribution of the anonymized per-ticket revision artifacts is subject
-to the authors' organizational approval, as stated in Section III-H of the
-manuscript. The aggregate tables and de-identified ratings included here are the
-material needed to check every reported number.
+Raters are identified only as E1 and E2. The sample contains 105 changed pairs,
+35 per arm. Protocol and rubric: `revision_ieee_access/02_human_study/PROTOCOL.md`
+and `STUDY_DESIGN.md`. Preference agreement is 31.4 % (Cohen's κ = 0.105).
 
-## Licenses
+## Reproduction levels
 
-Code: MIT (`LICENSE`). Documentation and aggregate tables: CC BY 4.0
-(`LICENSE-DOCS.md`).
+- **Public, offline**: aggregate tables, metric-only calibration tickets,
+  de-identified ratings, splits and the frozen manifest. The clean release
+  snapshot provides an offline verifier that checks all released hashes and
+  recomputes the contrasts.
+- **On premises**: the full pipeline requires the confidential corpus and is not
+  reproducible from this repository alone.
+- **New API calls**: regeneration and re-judging require hosted API access and are
+  subject to model drift; the regime and prompt hashes are pinned.
+
+## Not public
+
+The raw corpus, ticket text, reference replies, generated answers, FAISS metadata,
+judge caches, raw human-study exports, private correspondence, response letter and
+cover letter are not released. Public redistribution of the anonymized artifacts
+remains subject to the authors' organizational approval (manuscript Section
+III-H).

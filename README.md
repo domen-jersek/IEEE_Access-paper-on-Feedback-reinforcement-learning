@@ -494,7 +494,7 @@ binary runs get separate, non-overlapping result folders.
 Useful flags:
 - `--feedback-protocol blind` — use the blind feedback DB instead of conditioned.
 - `--agg-mode binary` — use 0.80/0.40 threshold binarization instead of continuous aggregation.
-- `--regime disjoint` — use the procedure-disjoint split.
+- `--regime disjoint` — use the historical combined-hash split; it is not procedure-disjoint (see the split audit in the current manuscript) and is retained for provenance.
 - `--seed 123` — switch to a different random split seed.
 
 ### 4. Learned gate (optional direction)

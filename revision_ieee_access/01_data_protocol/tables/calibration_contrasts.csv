@@ -1,0 +1,17 @@
+panel,subset,comparison,n,estimate,ci_low,ci_high,isolates_scaling,exploratory,value_source
+familiar,full,finalist-legacy,398,0.0036,-0.0049,0.0122,False,True,reported in manuscript
+familiar,full,finalist-ebpool,398,0.0036,-0.0041,0.0116,False,True,reported in manuscript
+familiar,full,legacy-ebpool,398,-4e-05,-0.0104,0.0104,False,True,reported in manuscript
+familiar,full,finalist-tuned,398,0.004977093953358468,-0.0032359487454327353,0.013227311831819428,False,True,recomputed from frozen per-ticket artifacts
+familiar,full,finalist-team,398,0.005504933518156335,-0.0032561870263749034,0.014324337548000653,False,True,recomputed from frozen per-ticket artifacts
+familiar,full,finalist-backoff,398,0.0023928779696849125,-0.00537340593800398,0.010195690882275225,False,True,recomputed from frozen per-ticket artifacts
+strict,full,finalist-ebpool,427,0.0079,0.0018,0.0146,True,True,reported in manuscript
+strict,full,finalist-tuned,427,0.0107,0.0038,0.0182,False,True,reported in manuscript
+strict,full,finalist-team,427,0.0104,0.0024,0.019,False,True,reported in manuscript
+strict,full,finalist-backoff,427,0.0194,0.0091,0.0299,False,True,reported in manuscript
+strict,full,finalist-legacy,427,0.004,-0.0016,0.01,False,True,reported in manuscript
+strict,excluded,finalist-ebpool,266,0.0091,0.0012,0.0179,True,True,reported in manuscript
+strict,excluded,finalist-tuned,266,0.0085,-0.001,0.0188,False,True,reported in manuscript
+strict,excluded,finalist-team,266,0.0087,-0.0021,0.02,False,True,reported in manuscript
+strict,excluded,finalist-backoff,266,0.0203,0.0084,0.0327,False,True,reported in manuscript
+strict,excluded,finalist-legacy,266,0.0034,-0.0049,0.0119,False,True,reported in manuscript
