@@ -5,8 +5,8 @@ below. The P0–P6 sections document the submitted study and are kept for
 provenance; they are not the revision pipeline.
 
 The revised manuscript is `access_revision.tex`, assembled from
-`revision_ieee_access/03_manuscript/revised/` by `build_access_revision.py`; the
-submitted `access.tex` is unchanged. Do not edit `access_revision.tex` directly:
+`revision_ieee_access/03_manuscript/revised/` by `build_access_revision.py`.
+Do not edit `access_revision.tex` directly:
 run the build script, then compile with pdfLaTeX using the official IEEE Access class. The class, Formata fonts and journal logos are not redistributed here; obtain them from the IEEE Author Center template. The article-level tables and figures are rendered and checked from the committed aggregate tables.
 
 All commands run from `paper_ieee_access/`. Every script writes an immutable

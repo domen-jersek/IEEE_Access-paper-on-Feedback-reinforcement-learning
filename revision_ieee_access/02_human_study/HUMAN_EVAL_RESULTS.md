@@ -142,17 +142,6 @@ variation to estimate a stable relationship.
    depend on whether the ticket was routed correctly. This is a limitation of the
    blinded answer-block design and should be stated.
 
-## 7. Reviewer mapping
-
-| Comment | What this analysis provides | Caveat |
-|---|---|---|
-| R1-M8, R2-1 | 105 ratings from each of two experts, per reply, with flags and preferences | low agreement; task is noisy |
-| R2-16 | direct comparison of expert delta with cosine delta for both raters | strict arms too few non-zero deltas |
-| R1-M6, R2-6, R2-7 | paired bootstrap intervals, exact McNemar, MDE, separate ties/both-bad | underpowered; reported as such |
-| R2-11 | blind arms reported separately, never pooled with conditioned | — |
-| R1-M1, R2-5, R2-20 | no claim of confirmed gain; the familiar-arm signal is length-consistent and rater-dependent | — |
-| R1-M11 | concrete failure/neutral cases exist in the comments and ratings | examples must be anonymised |
-
 ## 8. Reproduction
 
 ```powershell

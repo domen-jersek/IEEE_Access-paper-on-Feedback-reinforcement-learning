@@ -109,6 +109,6 @@ estimate is labelled descriptive because agreement is low.
 
 ## Where to read more
 
-- `HUMAN_EVAL_RESULTS.md` — full tables, agreement, sensitivity, reviewer mapping.
+- `HUMAN_EVAL_RESULTS.md` - full tables, agreement and sensitivity.
 - `results/combined_full/` — aggregate tables for both raters.
 - `STUDY_DESIGN.md` — the design, fixed before the first rating.

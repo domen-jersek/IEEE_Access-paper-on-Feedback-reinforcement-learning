@@ -113,3 +113,7 @@ revision_ieee_access/03_manuscript/RESPONSE_TO_REVIEWERS_DRAFT.md
 READY_TO_UPLOAD/
 SUBMISSION_PRIVATE/
 SUBMISSION_README.md
+access.tex
+build_submission_assets.py
+build_final_package.py
+highlight_manuscript.py
