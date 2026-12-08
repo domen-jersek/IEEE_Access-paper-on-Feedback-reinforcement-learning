@@ -57,7 +57,7 @@ set (77 familiar dev + 99 duplicate dev − 15 in both). Only the EB+pool
 intersection comparison isolates pool scaling; the tuned, Team and Backoff
 comparisons also change the prior, scope or fallback. Both the scaling-only
 EB+pool contrast and the Backoff contrast retain intervals excluding zero after
-exclusion. A change in statistical significance alone does not establish
+exclusion. The change in statistical significance alone does not establish
 selection bias.
 
 ## Human evaluation
