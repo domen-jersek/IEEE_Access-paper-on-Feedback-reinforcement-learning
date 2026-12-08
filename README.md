@@ -221,9 +221,10 @@ Two regimes are produced:
 
 - **`random`** — 5 seeds (42, 123, 456, 789, 1024). Near-duplicates *may* cross splits,
   reflecting a realistic repetitive-ticket stream.
-- **`disjoint`** — group-aware (procedure-level) split keyed on `combined_group_hash`,
-  ensuring no near-duplicate procedure appears in both train and eval. Measures true
-  generalization to *unseen procedures*.
+- **`disjoint`** — historical combined-hash split keyed on `combined_group_hash`
+  (reply prefix + title + subcategory). It requires simultaneous matching and is
+  **not procedure-disjoint**; the current manuscript's split audit explains why it
+  is retained only for provenance.
 
 Each split file (`split_seed{seed}.json`) records train/dev/eval `seq_id` lists plus
 ticket counts; a companion `*_report.csv` records the per-stratum composition for audit.

@@ -28,9 +28,10 @@ pdflatex -interaction=nonstopmode supplementary.tex
 pdflatex -interaction=nonstopmode supplementary.tex
 ```
 
-The class needs the maps and fonts from `revision_ieee_access/05_overleaf/` in the
-TeX search path. The section files are the source of truth; the assembled
-`access_revision.tex` is generated.
+The official IEEE Access class, maps and fonts are not redistributed here. Obtain
+them from the IEEE Author Center template and place them on the TeX search path.
+The section files are the source of truth; the assembled `access_revision.tex` is
+generated.
 
 ### 1. Data layer (no API calls)
 
