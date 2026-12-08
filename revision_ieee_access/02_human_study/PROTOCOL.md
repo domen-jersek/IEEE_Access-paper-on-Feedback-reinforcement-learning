@@ -35,10 +35,9 @@ split into two or three sessions.
 discuss individual tickets with the other evaluator until both of you have
 finished; agreement between independent ratings is part of the result.
 
-**Data.** The tickets are confidential. The application runs on the institute’s
-server; only anonymised tickets are shown; ratings are stored without ticket text
-in any external service. No files need to be downloaded and nothing is installed
-on your machine.
+**Data.** The application displays anonymized ticket text; ratings are stored
+without ticket text and are not sent to any external service. No files need to be
+downloaded and nothing is installed on your machine.
 
 **If something is unclear.** Use “cannot judge” only when the ticket genuinely does
 not allow a decision. Use the comment box for anything the rubric does not capture

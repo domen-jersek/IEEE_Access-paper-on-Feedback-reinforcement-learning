@@ -45,7 +45,7 @@
   "total_skipped": 0,
   "retriever": "dense_minilm",
   "generation_cache": {
-    "path": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\data\\cache\\generation_cache.db",
+    "path": "paper_ieee_access\\data\\cache\\generation_cache.db",
     "hits": 38,
     "misses": 623
   },
@@ -54,7 +54,7 @@
     "model": "google/gemini-3.8-flash",
     "temperature": 0.0,
     "system_prompt_sha256": "524098066b407de3",
-    "cache_path": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\data\\cache\\generation_cache.db",
+    "cache_path": "paper_ieee_access\\data\\cache\\generation_cache.db",
     "cache_enabled": true,
     "cache_rows_before": 8982,
     "cache_rows_after": 10293,

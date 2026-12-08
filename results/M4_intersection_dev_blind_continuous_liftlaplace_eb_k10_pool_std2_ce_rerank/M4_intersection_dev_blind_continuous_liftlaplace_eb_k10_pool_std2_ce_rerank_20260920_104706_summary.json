@@ -46,7 +46,7 @@
   "total_skipped": 0,
   "retriever": "ce_rerank",
   "generation_cache": {
-    "path": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\data\\cache\\generation_cache.db",
+    "path": "paper_ieee_access\\data\\cache\\generation_cache.db",
     "hits": 0,
     "misses": 596
   },

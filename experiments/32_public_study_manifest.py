@@ -51,8 +51,8 @@ def main() -> None:
             }
             for label, entry in manifest["runs"].items()
         },
-        "note": ("Sanitized provenance record. The package itself contains confidential "
-                 "ticket text and is not distributed with the repository."),
+        "note": ("Sanitized provenance record. The package itself contains ticket "
+                 "text and is not distributed with the repository."),
     }
     write_once_json(args.out, public)
     print(f"wrote {args.out}")

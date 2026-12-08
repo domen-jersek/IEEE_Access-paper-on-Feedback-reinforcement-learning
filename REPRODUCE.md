@@ -7,7 +7,7 @@ provenance; they are not the revision pipeline.
 The revised manuscript is `access_revision.tex`, assembled from
 `revision_ieee_access/03_manuscript/revised/` by `build_access_revision.py`; the
 submitted `access.tex` is unchanged. Do not edit `access_revision.tex` directly:
-run the build script, then compile with pdfLaTeX using the official IEEE Access class. The class, Formata fonts and journal logos are not redistributed here; obtain them from the IEEE Author Center template. Public redistribution of the anonymized artifacts remains subject to the authors' organizational approval (manuscript Section III-H). The article-level tables and figures are rendered and checked from the committed aggregate tables.
+run the build script, then compile with pdfLaTeX using the official IEEE Access class. The class, Formata fonts and journal logos are not redistributed here; obtain them from the IEEE Author Center template. The article-level tables and figures are rendered and checked from the committed aggregate tables.
 
 All commands run from `paper_ieee_access/`. Every script writes an immutable
 `manifest_<run_id>.json`, updates `manifest_latest.json`, and appends a row to
@@ -152,8 +152,9 @@ python experiments/33_human_eval.py --package data/processed/revision/study/v1 `
 
 The raw rating exports and the study package are git-ignored. De-identified item-level
 ratings and aggregate tables are committed under
-`revision_ieee_access/02_human_study/results/`; the anonymized per-ticket score
-artifacts are prepared for release, subject to the authors' organizational approval (manuscript Section III-H), and the original un-anonymized corpus is not redistributed.
+`revision_ieee_access/02_human_study/results/`; the evaluation artifacts and
+`feedback-score` databases are included in the repository, while the raw source
+ticket table, per-ticket generated-answer files and raw rating exports are not.
 
 ### 7. Tests
 
@@ -166,7 +167,7 @@ human-eval analysis (including two-rater agreement) and the frozen configuration
 The human-eval tests are `tests/test_human_eval.py`; the data-boundary tests are
 `tests/test_data_protocol.py` and `tests/test_revision_boundaries.py`.
 
-### 8. What is reproducible without the confidential corpus
+### 8. What is reproducible without the raw source corpus
 
 - All aggregate tables and figures from the committed CSVs.
 - The human-evaluation analysis from aggregate or raw ratings on premises.

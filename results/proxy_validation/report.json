@@ -1,7 +1,7 @@
 {
   "runs": {
     "M1_global_dev_blind_binary": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M1_global_dev_blind_binary\\M1_global_dev_blind_binary_20260919_144738_details.json",
+      "details": "paper_ieee_access\\results\\M1_global_dev_blind_binary\\M1_global_dev_blind_binary_20260919_144738_details.json",
       "n": 319,
       "mean_delta_cosine": -0.02176119447875546,
       "pct_top1_changed": 0.25705329153605017,
@@ -270,7 +270,7 @@
       }
     },
     "M1_global_dev_blind_continuous": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M1_global_dev_blind_continuous\\M1_global_dev_blind_continuous_20260914_064433_details.json",
+      "details": "paper_ieee_access\\results\\M1_global_dev_blind_continuous\\M1_global_dev_blind_continuous_20260914_064433_details.json",
       "n": 319,
       "mean_delta_cosine": -0.031920251077432245,
       "pct_top1_changed": 0.40752351097178685,
@@ -539,7 +539,7 @@
       }
     },
     "M1_global_dev_conditioned_binary": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M1_global_dev_conditioned_binary\\M1_global_dev_conditioned_binary_20260914_065816_details.json",
+      "details": "paper_ieee_access\\results\\M1_global_dev_conditioned_binary\\M1_global_dev_conditioned_binary_20260914_065816_details.json",
       "n": 319,
       "mean_delta_cosine": -0.028582335429318647,
       "pct_top1_changed": 0.3667711598746082,
@@ -804,7 +804,7 @@
       }
     },
     "M1_global_dev_conditioned_continuous": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M1_global_dev_conditioned_continuous\\M1_global_dev_conditioned_continuous_20260914_062910_details.json",
+      "details": "paper_ieee_access\\results\\M1_global_dev_conditioned_continuous\\M1_global_dev_conditioned_continuous_20260914_062910_details.json",
       "n": 319,
       "mean_delta_cosine": -0.035617800622150815,
       "pct_top1_changed": 0.45141065830721006,
@@ -1073,7 +1073,7 @@
       }
     },
     "M2_team_dev_blind_continuous": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M2_team_dev_blind_continuous\\M2_team_dev_blind_continuous_20260919_145629_details.json",
+      "details": "paper_ieee_access\\results\\M2_team_dev_blind_continuous\\M2_team_dev_blind_continuous_20260919_145629_details.json",
       "n": 319,
       "mean_delta_cosine": -0.03360587145934658,
       "pct_top1_changed": 0.5924764890282131,
@@ -1342,7 +1342,7 @@
       }
     },
     "M2_team_dev_conditioned_continuous": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M2_team_dev_conditioned_continuous\\M2_team_dev_conditioned_continuous_20260914_071111_details.json",
+      "details": "paper_ieee_access\\results\\M2_team_dev_conditioned_continuous\\M2_team_dev_conditioned_continuous_20260914_071111_details.json",
       "n": 319,
       "mean_delta_cosine": 0.01939115082395488,
       "pct_top1_changed": 0.6238244514106583,
@@ -1611,7 +1611,7 @@
       }
     },
     "M3_class_dev_blind_continuous": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M3_class_dev_blind_continuous\\M3_class_dev_blind_continuous_20260919_150423_details.json",
+      "details": "paper_ieee_access\\results\\M3_class_dev_blind_continuous\\M3_class_dev_blind_continuous_20260919_150423_details.json",
       "n": 319,
       "mean_delta_cosine": -0.06040340298815954,
       "pct_top1_changed": 0.5203761755485894,
@@ -1880,7 +1880,7 @@
       }
     },
     "M3_class_dev_conditioned_continuous": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M3_class_dev_conditioned_continuous\\M3_class_dev_conditioned_continuous_20260914_072535_details.json",
+      "details": "paper_ieee_access\\results\\M3_class_dev_conditioned_continuous\\M3_class_dev_conditioned_continuous_20260914_072535_details.json",
       "n": 319,
       "mean_delta_cosine": -0.02496532511935339,
       "pct_top1_changed": 0.5266457680250783,
@@ -2149,7 +2149,7 @@
       }
     },
     "M4_intersection_dev_blind_continuous": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M4_intersection_dev_blind_continuous\\M4_intersection_dev_blind_continuous_20260919_151416_details.json",
+      "details": "paper_ieee_access\\results\\M4_intersection_dev_blind_continuous\\M4_intersection_dev_blind_continuous_20260919_151416_details.json",
       "n": 319,
       "mean_delta_cosine": -0.05061848172012915,
       "pct_top1_changed": 0.5642633228840125,
@@ -2418,7 +2418,7 @@
       }
     },
     "M4_intersection_dev_conditioned_continuous": {
-      "details": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\M4_intersection_dev_conditioned_continuous\\M4_intersection_dev_conditioned_continuous_20260914_073841_details.json",
+      "details": "paper_ieee_access\\results\\M4_intersection_dev_conditioned_continuous\\M4_intersection_dev_conditioned_continuous_20260914_073841_details.json",
       "n": 319,
       "mean_delta_cosine": 0.021884093697541934,
       "pct_top1_changed": 0.47962382445141066,

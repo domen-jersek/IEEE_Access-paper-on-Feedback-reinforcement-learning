@@ -32,11 +32,11 @@ experiments/experiment_table_idea.md
 data/cache/
 results/retriever_ladder/pools/
 
-# Revision artifacts may contain confidential ticket data and local identifiers.
+# Revision artifacts may contain ticket text and local identifiers.
 # Keep implementation/configuration/docs tracked; publish only explicitly approved exports.
 data/processed/revision/
 results/revision/
-# Revision generated runs contain confidential ticket text and answers.
+# Revision generated runs contain ticket text and answers.
 results/M4_intersection_eval_*_rev_*/
 # Raw human-study ratings stay local; aggregate results are committed.
 revision_ieee_access/02_human_study/evaluation_*/
@@ -48,7 +48,7 @@ study_bundle.zip
 revision_ieee_access/02_human_study/EMAILS.md
 revision_ieee_access/02_human_study/SECOND_RATER_CHECKLIST.md
 
-# Raw enterprise corpus: confidential, supplied on premises, never redistributed.
+# Raw source corpus: not included; supplied on premises for full reproduction.
 notebooks/tickets_large_first_reply_label.csv
 
 # Regenerable judge/validation caches (large, no article text).
@@ -108,3 +108,8 @@ notebooks/retrieval_quality_*.csv
 # Reviewer correspondence and submission drafts are private.
 revision_ieee_access/03_manuscript/COVER_LETTER_DRAFT.md
 revision_ieee_access/03_manuscript/RESPONSE_TO_REVIEWERS_DRAFT.md
+
+# Local submission materials and verification bundles.
+READY_TO_UPLOAD/
+SUBMISSION_PRIVATE/
+SUBMISSION_README.md

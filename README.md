@@ -13,12 +13,12 @@
 > blind feedback are retained as historical provenance for the earlier submission
 > and are not claims of the revised paper.
 
-> **Artifact status.** The de-identified score tables, aggregate results and
-> human-study ratings described in Section III-H of the manuscript are deposited
-> in this repository. Ticket text, reference replies and generated answers are not
-> published. Public redistribution of the anonymized artifacts is subject to the
-> authors' organizational approval; the manuscript states what a third party can
-> rerun and what requires on-premises access.
+> **Artifact status.** This repository contains the code, configurations, prompts,
+> aggregate tables, figures, run manifests, feedback-score databases, retrieval
+> indices, evaluation outputs and de-identified human-study ratings. The raw source
+> ticket table, per-ticket generated-answer files and raw human-study exports are
+> not included. See `REVIEWER_GUIDE.md` for the artifact map and reproduction
+> levels.
 
 > **Reviewers:** start with [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) for the
 > claim-to-artifact map, reproduction levels and what is intentionally local-only.
@@ -143,8 +143,8 @@ auditable.
 
 ### Source
 
-The raw enterprise corpus is **confidential and is not redistributed**. Under the
-applicable organizational approval, place it at
+The raw source ticket table is **not included in this repository**. To rerun the
+full pipeline on premises, place it at
 `notebooks/tickets_large_first_reply_label.csv` (or point
 `ProjectPaths.source_csv` at it) before running the data preparation steps. It
 contains **1,597 rows** of anonymized IT support tickets with:

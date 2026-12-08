@@ -15,6 +15,7 @@ Suggested attribution:
 > in RAG for IT Support," 2026. Aggregate tables and documentation licensed
 > under CC BY 4.0.
 
-This license does not cover the confidential enterprise ticket text, the
-feedback pair databases, or the generated answers. Those artifacts are not
-released; see the data availability statement in the manuscript.
+This license does not cover the raw source ticket text, generated answers or raw
+human-study exports, which are not included. The feedback-score databases contain
+identifiers and scores but no ticket text; consult the repository documentation for
+their status.

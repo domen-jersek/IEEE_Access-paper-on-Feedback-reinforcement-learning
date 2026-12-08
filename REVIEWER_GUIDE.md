@@ -6,8 +6,7 @@ the Data Boundary in RAG for IT Support**.
 
 - Manuscript: `access_revision.tex` (compiled `paper.pdf`, 20 pages)
 - Supplement: `revision_ieee_access/03_manuscript/supplementary/`
-- Offline public verification workflow: see the clean release snapshot
-  `IEEE_Access_Public_Release/` (separate repository).
+- Reproduction: `REPRODUCE.md`; claim-to-artifact map below.
 
 ## Claim-to-artifact map
 
@@ -69,18 +68,16 @@ and `STUDY_DESIGN.md`. Preference agreement is 31.4 % (Cohen's κ = 0.105).
 ## Reproduction levels
 
 - **Public, offline**: aggregate tables, metric-only calibration tickets,
-  de-identified ratings, splits and the frozen manifest. The clean release
-  snapshot provides an offline verifier that checks all released hashes and
-  recomputes the contrasts.
-- **On premises**: the full pipeline requires the confidential corpus and is not
-  reproducible from this repository alone.
+  de-identified ratings, feedback-score databases, retrieval indices, splits and
+  the frozen manifest. Commands are in `REPRODUCE.md`.
+- **On premises**: the full pipeline requires the raw source corpus, which is not
+  included in this repository.
 - **New API calls**: regeneration and re-judging require hosted API access and are
   subject to model drift; the regime and prompt hashes are pinned.
 
-## Not public
+## Not included
 
-The raw corpus, ticket text, reference replies, generated answers, FAISS metadata,
-judge caches, raw human-study exports, private correspondence, response letter and
-cover letter are not released. Public redistribution of the anonymized artifacts
-remains subject to the authors' organizational approval (manuscript Section
-III-H).
+The raw source ticket table, per-ticket generated-answer files, raw human-study
+exports, private correspondence, response letter and cover letter are not included
+in this repository. The released evaluation artifacts and feedback-score databases
+contain identifiers, scores and labels but no ticket text.

@@ -38,8 +38,8 @@
     "xgboost": null
   },
   "inputs": {
-    "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\gate_study_general\\features_dev.parquet": "fac2165b35725a7d883f03854cd96e4393703cb457be5669415376104d66cad8",
-    "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\gate_study_general\\features_eval.parquet": "24cf9df9a838fd3b7d7108f29eff2d4d5a41dd56c06711592c4804894a440239"
+    "paper_ieee_access\\results\\gate_study_general\\features_dev.parquet": "fac2165b35725a7d883f03854cd96e4393703cb457be5669415376104d66cad8",
+    "paper_ieee_access\\results\\gate_study_general\\features_eval.parquet": "24cf9df9a838fd3b7d7108f29eff2d4d5a41dd56c06711592c4804894a440239"
   },
   "extra": {
     "n_features": 34,

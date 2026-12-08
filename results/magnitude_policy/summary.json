@@ -1,6 +1,6 @@
 {
   "run_id": "magnitude_policy_20260922_145812",
-  "source_features": "C:\\Users\\ailab\\Documents\\code\\financial-pilot-ea\\paper_ieee_access\\results\\gate_study_general",
+  "source_features": "paper_ieee_access\\results\\gate_study_general",
   "cv": "GroupKFold(n_splits=5) by ticket",
   "n_dev_samples": 4147,
   "n_eval_samples": 2388,
