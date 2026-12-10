@@ -10,10 +10,9 @@ changes were made.
 
 Suggested attribution:
 
-> Domen Jeršek, Blaž Kažič, and Klemen Kenda, "When Feedback Gains Are Borrowed:
-> Procedure Overlap, Calibration, and the Limits of Similarity-Based Evaluation
-> in RAG for IT Support," 2026. Aggregate tables and documentation licensed
-> under CC BY 4.0.
+> Domen Jeršek, Blaž Kažič, and Klemen Kenda, "When Blind Feedback Harms:
+> Evidence Density, Procedure Overlap, and the Data Boundary in RAG for IT
+> Support," 2026. Aggregate tables and documentation licensed under CC BY 4.0.
 
 This license does not cover the raw source ticket text, generated answers or raw
 human-study exports, which are not included. The feedback-score databases contain
