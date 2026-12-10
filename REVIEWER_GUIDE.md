@@ -68,10 +68,11 @@ and `STUDY_DESIGN.md`. Preference agreement is 31.4 % (Cohen's κ = 0.105).
 ## Reproduction levels
 
 - **Public, offline**: aggregate tables, metric-only calibration tickets,
-  de-identified ratings, feedback-score databases, retrieval indices, splits and
-  the frozen manifest. Commands are in `REPRODUCE.md`.
+  de-identified ratings, feedback-score databases, FAISS index binaries (without
+  title metadata), splits and the frozen manifest. Commands are in `REPRODUCE.md`.
 - **On premises**: the full pipeline requires the raw source corpus, which is not
-  included in this repository.
+  included in this repository. Retrieval panels also require the text-bearing FAISS
+  metadata; the public index binaries are for provenance and inspection.
 - **New API calls**: regeneration and re-judging require hosted API access and are
   subject to model drift; the regime and prompt hashes are pinned.
 

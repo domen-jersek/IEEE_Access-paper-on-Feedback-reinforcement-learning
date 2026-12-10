@@ -49,6 +49,11 @@ deterministic: rerunning without `--overwrite` must not change a byte. `21_`
 evaluates history-only retrieval panels and writes a private run directory.
 Neither script calls a model or the API.
 
+**Public-repository boundary.** Steps 1–4 use the raw ticket table,
+`data/processed/dataset.parquet`, the text-bearing FAISS metadata and local run
+directories. Those files are not in the public repository. They run on premises;
+the committed aggregate tables are the public record.
+
 ### 2. Dev selection and ablation (no API calls)
 
 ```powershell
@@ -101,6 +106,15 @@ Any later change to retrieval, answers, sample or A/B assignment requires a new
 study version.
 
 ### 5. Aggregates, diagnostics and figures (no API calls)
+
+Most commands in this section read the local per-ticket `*_details.json` files or
+the local revision parquet tables produced in steps 1–4; they are not runnable
+from the public repository alone. `36_revision_figures.py` is the public aggregate
+step: it reads the committed tables under
+`revision_ieee_access/01_data_protocol/tables/` and rebuilds the article figures.
+`40_reorder_bibliography.py` is also standalone. The removed per-ticket JSONs and
+FAISS metadata are not needed for the public aggregate figures; judge caches are
+regenerable and are not needed by any aggregate step.
 
 ```powershell
 python experiments/28_matched_retrievers.py
@@ -172,6 +186,8 @@ The human-eval tests are `tests/test_human_eval.py`; the data-boundary tests are
 - All aggregate tables and figures from the committed CSVs.
 - The human-evaluation analysis from aggregate or raw ratings on premises.
 - The unit tests and the synthetic data-protocol validation.
+- The FAISS index binaries are public, but their title metadata is not; retrieval
+  panels require the source corpus on premises.
 - The full pipeline and generated panels only on premises with the corpus; new
   API calls may hit hosted-model drift, so the regime and hashes are pinned
   rather than claiming bit-level reproducibility.

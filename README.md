@@ -14,11 +14,11 @@
 > and are not claims of the revised paper.
 
 > **Artifact status.** This repository contains the code, configurations, prompts,
-> aggregate tables, figures, run manifests, feedback-score databases, retrieval
-> indices, evaluation outputs and de-identified human-study ratings. The raw source
-> ticket table, per-ticket generated-answer files and raw human-study exports are
-> not included. See `REVIEWER_GUIDE.md` for the artifact map and reproduction
-> levels.
+> aggregate tables, figures, run manifests, feedback-score databases, FAISS index
+> binaries (without their text-bearing title metadata), evaluation outputs and
+> de-identified human-study ratings. The raw source ticket table, per-ticket
+> generated-answer files and raw human-study exports are not included. See
+> `REVIEWER_GUIDE.md` for the artifact map and reproduction levels.
 
 > **Reviewers:** start with [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) for the
 > claim-to-artifact map, reproduction levels and what is intentionally local-only.
