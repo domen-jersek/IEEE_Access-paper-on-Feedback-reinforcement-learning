@@ -4,8 +4,9 @@ This repository contains the code and numerical artifacts behind the IEEE Access
 resubmission **When Blind Feedback Harms: Evidence Density, Procedure Overlap, and
 the Data Boundary in RAG for IT Support**.
 
-- Manuscript: `access_revision.tex` (compiled `paper.pdf`, 19 pages)
-- Supplement: `revision_ieee_access/03_manuscript/supplementary/`
+- Publication files (manuscript PDF, manuscript LaTeX, supplementary PDF/source,
+  response letter and cover letter) are maintained locally and are not hosted in
+  this repository.
 - Reproduction: `REPRODUCE.md`; claim-to-artifact map below.
 
 ## Claim-to-artifact map
@@ -79,6 +80,7 @@ and `STUDY_DESIGN.md`. Preference agreement is 31.4 % (Cohen's κ = 0.105).
 ## Not included
 
 The raw source ticket table, per-ticket generated-answer files, raw human-study
-exports, private correspondence, response letter and cover letter are not included
-in this repository. The released evaluation artifacts and feedback-score databases
+exports, publication PDFs and LaTeX sources, submission staging files, private
+correspondence, response letter and cover letter are not included in this
+repository. The released evaluation artifacts and feedback-score databases
 contain identifiers, scores and labels but no ticket text.

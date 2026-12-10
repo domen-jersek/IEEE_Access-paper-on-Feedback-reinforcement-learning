@@ -110,6 +110,17 @@ notebooks/retrieval_quality_*.csv
 revision_ieee_access/03_manuscript/COVER_LETTER_DRAFT.md
 revision_ieee_access/03_manuscript/RESPONSE_TO_REVIEWERS_DRAFT.md
 
+# Publication and submission files are local-only. The public repository is a
+# research code and reproducibility repository, not document storage.
+paper.pdf
+access_revision.tex
+access.tex
+build_access_revision.py
+revision_ieee_access/03_manuscript/
+experiments/37_flatten_submission.py
+experiments/40_reorder_bibliography.py
+experiments/43_format_generated_table.py
+
 # Local submission materials and verification bundles.
 READY_TO_UPLOAD/
 READY_TO_UPLOAD*.zip

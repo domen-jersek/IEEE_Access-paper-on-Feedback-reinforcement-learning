@@ -4,10 +4,16 @@ The current paper is the IEEE Access revision. Its commands are in **Revision**
 below. The P0–P6 sections document the submitted study and are kept for
 provenance; they are not the revision pipeline.
 
-The revised manuscript is `access_revision.tex`, assembled from
-`revision_ieee_access/03_manuscript/revised/` by `build_access_revision.py`.
-Do not edit `access_revision.tex` directly:
-run the build script, then compile with pdfLaTeX using the official IEEE Access class. The class, Formata fonts and journal logos are not redistributed here; obtain them from the IEEE Author Center template. The article-level tables and figures are rendered and checked from the committed aggregate tables.
+This file reproduces the research artifacts. The manuscript PDF, supplementary
+publication PDF, response letter, cover letter and submission bundles are
+maintained in the local project but are **not** hosted in this repository. Section
+and supplementary-table references below point to the publication documents; the
+aggregate tables and scripts that produce them are in this repository.
+
+The research code is assembled from `experiments/`, `src/`, `notebooks/` and
+`revision_ieee_access/01_data_protocol/`. Publication LaTeX lives outside the
+repository. The article-level tables and figures are rendered and checked from the
+committed aggregate tables.
 
 All commands run from `paper_ieee_access/`. Every script writes an immutable
 `manifest_<run_id>.json`, updates `manifest_latest.json`, and appends a row to
@@ -16,22 +22,6 @@ importing TensorFlow (PowerShell: `$env:USE_TF='0'`). Install the dependencies
 once with `python -m pip install -e ".[dev]"`.
 
 ## Revision — IEEE Access resubmission
-
-### 0. Assemble and compile the manuscript
-
-```powershell
-python build_access_revision.py
-pdflatex -interaction=nonstopmode access_revision.tex
-pdflatex -interaction=nonstopmode access_revision.tex
-cd revision_ieee_access/03_manuscript/supplementary
-pdflatex -interaction=nonstopmode supplementary.tex
-pdflatex -interaction=nonstopmode supplementary.tex
-```
-
-The official IEEE Access class, maps and fonts are not redistributed here. Obtain
-them from the IEEE Author Center template and place them on the TeX search path.
-The section files are the source of truth; the assembled `access_revision.tex` is
-generated.
 
 ### 1. Data layer (no API calls)
 
@@ -90,8 +80,9 @@ The generated configuration ablation for R1-M2/R2-13 uses the eval panels and th
 tags `legacy_eval`, `tuned_eval`, `ebpool_eval`, `ebpool_team_eval` and
 `lap_backoff_eval`; the EB-absolute finalist is the untagged run. It covers six
 configurations, both protocols, and the familiar and strict panels. The exact
-commands and the dev-selected tuned parameters are in
-`revision_ieee_access/03_manuscript/GENERATED_ABLATION_PLAN.md`.
+commands and the dev-selected tuned parameters are recorded with the local
+manuscript build notes; the aggregate result is
+`revision_ieee_access/01_data_protocol/tables/generated_ablation.csv`.
 
 ### 4. Freeze before the human study
 
@@ -112,9 +103,9 @@ the local revision parquet tables produced in steps 1–4; they are not runnable
 from the public repository alone. `36_revision_figures.py` is the public aggregate
 step: it reads the committed tables under
 `revision_ieee_access/01_data_protocol/tables/` and rebuilds the article figures.
-`40_reorder_bibliography.py` is also standalone. The removed per-ticket JSONs and
-FAISS metadata are not needed for the public aggregate figures; judge caches are
-regenerable and are not needed by any aggregate step.
+The removed per-ticket JSONs and FAISS metadata are not needed for the public
+aggregate figures; judge caches are regenerable and are not needed by any
+aggregate step.
 
 ```powershell
 python experiments/28_matched_retrievers.py
@@ -125,10 +116,7 @@ python experiments/49_subgroup_class_composition.py
 python experiments/30_decision_and_cost.py
 python experiments/34_lift_diagnostics.py --panel disjoint_prefix
 python experiments/36_revision_figures.py
-python experiments/37_flatten_submission.py
-python experiments/40_reorder_bibliography.py
 python experiments/38_generated_ablation.py --panels legacy_random disjoint_prefix
-python experiments/43_format_generated_table.py
 python experiments/45_overlap_evidence.py
 # independent answer metric (BGE cosine; CPU, no API calls):
 python experiments/42_rescore_secondary.py --panels familiar strict
