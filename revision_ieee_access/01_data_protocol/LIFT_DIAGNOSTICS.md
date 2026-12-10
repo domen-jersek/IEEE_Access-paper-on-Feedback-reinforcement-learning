@@ -94,16 +94,3 @@ about 0.27, which is the scale argument in R1-M3.
 π_s is far from 0.5 in every scope, and team/intersection scopes are strongly
 negative. Centring the prior at 0.5 is therefore a modelling error, not a neutral
 default; EB’s per-scope π_s is estimated from the same allowed rows.
-
-## 6. What this changes in the manuscript
-
-- Eq. 1 and Eq. 2 must show the clamp explicitly and state that m, cap, κ, λ and
-  π_s are separate parameters.
-- The two-vote paragraph must state the symmetry first, then the empirical
-  negative skew, with the measured cap frequencies.
-- “Standard” for the Laplace construction needs a citation or must be dropped.
-- Saturation percentages are measured, not exact; the wording in the paper should
-  say so.
-- The lift-to-score ratio is not a constant: report 1.31 for the legacy cell and
-  0.27 for pooled scaling on the strict panel, and explain that the submitted
-  1.9–2.2 refers to a different data regime.
