@@ -1,0 +1,5 @@
+#!/bin/sh
+# Reject pushes that contain paths which must stay private.
+# Enable once per clone with: git config core.hooksPath .githooks
+set -e
+python tools/check_public_release.py --tree

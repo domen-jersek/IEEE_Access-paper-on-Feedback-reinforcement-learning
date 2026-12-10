@@ -111,9 +111,30 @@ revision_ieee_access/03_manuscript/RESPONSE_TO_REVIEWERS_DRAFT.md
 
 # Local submission materials and verification bundles.
 READY_TO_UPLOAD/
+READY_TO_UPLOAD*.zip
 SUBMISSION_PRIVATE/
 SUBMISSION_README.md
 access.tex
 build_submission_assets.py
 build_final_package.py
 highlight_manuscript.py
+IEEE_Access_Final_Resubmission_and_Verification/
+IEEE_Access_Final_Resubmission_and_Verification.zip
+paper_ieee_access.egg-info/
+
+# Ad hoc page screenshots and unrelated PDFs used only for local layout checks.
+cov-1.png
+p[0-9]*-*.png
+pg*-*.png
+IEEE_Access (14).pdf
+Predicting_Users_Mobility_Using_Monte_Carlo_Simulations.pdf
+The Same Reranking, the Opposite Sign_Final.pdf
+
+# Historical draft exports that embedded ticket titles.
+notebooks/00_retrieval_and_data_analysis.md
+notebooks/08_paper_companion.ipynb
+notebooks/companion_foundations.py
+
+# Study packages and per-rater exports keyed by a real name.
+revision_ieee_access/02_human_study/packages/
+revision_ieee_access/02_human_study/results/e1/
