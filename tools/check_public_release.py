@@ -68,6 +68,7 @@ def paths(mode: str) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--staged", action="store_true", help="check the index instead of HEAD")
+    parser.add_argument("--tree", action="store_true", help="check HEAD (the default)")
     args = parser.parse_args()
     mode = "staged" if args.staged else "tree"
 
