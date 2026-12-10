@@ -17,7 +17,7 @@ Outputs: `results/revision/lift_diagnostics/<run>/`; aggregate copies in
 | Protocol | Rows | Mean | Median | 10th | 90th | ≤0.4 | ≥0.8 | Neutral | Exactly 0.5 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | conditioned | 58,826 | 0.305 | 0.2 | 0.0 | 0.8 | **62.9 %** | **12.1 %** | 25.0 % | 20.0 % |
-| blind | 58,826 | 0.338 | 0.4 | 0.0 | 0.7 | 57.3 % | 7.9 % | 34.9 % | 17.3 % |
+| blind | 58,826 | 0.338 | 0.4 | 0.0 | 0.7 | 57.3 % | 7.8 % | 34.9 % | 17.3 % |
 
 The judge is zero-inflated and negative-skewed. One in five conditioned scores is
 exactly 0.5.
@@ -41,7 +41,7 @@ Two positives reach the cap exactly as two negatives do. The observed asymmetry
 comes from the vote distribution above: negative evidence is five times more
 common than positive evidence.
 
-## 3. How often the cap is actually reached
+## 3. How often the cap is reached in a simulated vote draw
 
 Resampling n votes with replacement from the empirical score distribution:
 
@@ -57,9 +57,10 @@ Resampling n votes with replacement from the empirical score distribution:
 | blind | 10 | 6.7 % | 0.0 % | −0.107 |
 
 At realistic evidence counts the negative cap is reached for one in eight
-candidates, the positive cap almost never. The “two negative votes reach the cap”
+simulated draws, the positive cap almost never. The “two negative votes reach the cap”
 sentence must be paired with the symmetric positive statement and with these
-measured frequencies.
+simulated probabilities; they are not the measured candidate-level cap shares in
+Table~5 of the manuscript.
 
 ## 4. Lift scale relative to retrieval scores (strict panel, intersection)
 
