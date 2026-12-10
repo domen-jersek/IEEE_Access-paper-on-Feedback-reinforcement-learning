@@ -41,6 +41,7 @@ FORBIDDEN = [
     (r"^SUBMISSION_PRIVATE/", "private submission material"),
     (r"^SUBMISSION_README\.md$", "submission instructions"),
     (r"^(paper|access_revision|access)\.(pdf|tex)$", "manuscript file"),
+    (r"(^|/)(ieeeaccess|IEEEtran)\.(cls|bst)$", "IEEE publication class"),
     (r"(^|/)(supplementary|response_to_reviewers|cover_letter)\.(tex|pdf)$", "publication file"),
     (r"^IEEE_Access_(Final|Verification)", "submission or verification bundle"),
     (r"^(IEEE_Access \(14\)|Predicting_Users_Mobility|The Same Reranking).*\.pdf$", "unrelated PDF"),

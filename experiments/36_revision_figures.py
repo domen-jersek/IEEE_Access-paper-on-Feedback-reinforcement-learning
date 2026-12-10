@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""36_revision_figures.py — main figures for the IEEE Access revision.
+"""36_revision_figures.py — scientific figures for the revision.
 
 Reads only committed aggregate tables and generates vector PDFs. No model or API
-call. The figure numbers follow the planned structure in FIGURE_PLAN.md.
+call. The manuscript figure numbering is maintained with the local publication
+files.
 
-Outputs (revision_ieee_access/03_manuscript/figures/):
+Outputs (results/revision/figures/):
     fig2_generated_effects.pdf
     fig3_expert_evaluation.pdf
     fig4_lift_saturation.pdf
@@ -26,7 +27,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "revision_ieee_access" / "01_data_protocol" / "tables"
 HUMAN = ROOT / "revision_ieee_access" / "02_human_study" / "results" / "combined_full"
-OUT = ROOT / "revision_ieee_access" / "03_manuscript" / "figures"
+OUT = ROOT / "results" / "revision" / "figures"
 
 PANEL_LABELS = {
     "legacy_random": "Familiar\n(random split)",

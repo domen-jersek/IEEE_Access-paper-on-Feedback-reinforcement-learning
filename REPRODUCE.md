@@ -102,7 +102,8 @@ Most commands in this section read the local per-ticket `*_details.json` files o
 the local revision parquet tables produced in steps 1–4; they are not runnable
 from the public repository alone. `36_revision_figures.py` is the public aggregate
 step: it reads the committed tables under
-`revision_ieee_access/01_data_protocol/tables/` and rebuilds the article figures.
+`revision_ieee_access/01_data_protocol/tables/` and writes scientific figures to
+`results/revision/figures/`.
 The removed per-ticket JSONs and FAISS metadata are not needed for the public
 aggregate figures; judge caches are regenerable and are not needed by any
 aggregate step.

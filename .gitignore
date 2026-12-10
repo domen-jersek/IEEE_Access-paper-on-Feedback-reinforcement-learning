@@ -115,6 +115,9 @@ revision_ieee_access/03_manuscript/RESPONSE_TO_REVIEWERS_DRAFT.md
 paper.pdf
 access_revision.tex
 access.tex
+ieeeaccess.cls
+IEEEtran.cls
+IEEEtran.bst
 build_access_revision.py
 revision_ieee_access/03_manuscript/
 experiments/37_flatten_submission.py
